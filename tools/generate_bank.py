@@ -1,5 +1,5 @@
-"""Generate the RHCP candidate bank locally from a native user-owned backup.
-Separate recipe data; only the observed NEON DST layout is supported here.
+"""Generate candidate banks locally from a native user-owned backup.
+Separate recipe data; supported templates and target slots are explicitly whitelisted.
 No hardware I/O. Never redistribute factory model files.
 """
 import argparse
@@ -24,11 +24,16 @@ def generate(backup, bank_file, output):
     bank = json.loads(bank_file.read_text(encoding="utf-8"))
     config = bank["template"]
     recipes = bank["recipes"]
-    require(config == dict(name="NEON DST", slot=30,
-                           chain_order=list(range(8)), fx2_slot=33,
-                           fx2_variant=3), "Unsupported template")
+    allowed = [
+        (dict(name="NEON DST", slot=30, chain_order=list(range(8)),
+              fx2_slot=33, fx2_variant=3), [57,58,59]),
+        (dict(name="GunsNRos", slot=16, chain_order=[0,7,1,2,3,4,5,6],
+              fx2_slot=30, fx2_variant=0), [60,61,62]),
+    ]
+    target = next((slots for template,slots in allowed if template==config), None)
+    require(target is not None, "Unsupported template")
     require(len(recipes) == 3, "Expected exactly three channels")
-    require([r["slot"] for r in recipes] == [57, 58, 59], "Unexpected target slots")
+    require([r["slot"] for r in recipes] == target, "Unexpected target slots")
     require(len({r["name"] for r in recipes}) == 3, "Duplicate names")
     output.mkdir(parents=True, exist_ok=True)
     paths = []
@@ -47,11 +52,19 @@ def generate(backup, bank_file, output):
         slots = native["slots"]
         require([s["effectId"] for s in slots] == [7,8,1,2,5,4,3,6],
                 "Unexpected block layout")
-        require(native["fx2Slot"] == 33 and [s["variant"] for s in slots[:4]] ==
-                [0,3,0,0], "Unexpected variants")
+        require(native["fx2Slot"] == config["fx2_slot"] and [s["variant"] for s in slots[:4]] ==
+                [0,config["fx2_variant"],0,0], "Unexpected variants")
         require([len(s["params"]) for s in slots[:4]] == [1,3,5,3],
                 "Unexpected parameter layout")
         occupied = {x["slot"] for x in manifest["presets"]}
+        room = None
+        if any(r.get("room", False) for r in recipes):
+            require(config["name"]=="GunsNRos", "Room not supported with this template")
+            room_p = next(x["preset"] for x in manifest["presets"]
+                          if x["slot"]==28 and x["name"]=="ComWarm")
+            room = next(s for s in room_p["slots"] if s["effectId"]==3)
+            require(room_p["version"]==8 and room["variant"]==0 and room["enabled"]
+                    and len(room["params"])==6, "Unexpected native room")
         for r in recipes:
             require(r["slot"] not in occupied, "Target occupied in source backup")
             require(re.fullmatch(r"[A-Z0-9 ]{1,12}", r["name"]), "Invalid name")
@@ -79,6 +92,9 @@ def generate(backup, bank_file, output):
             s[3].update(enabled=True,params=[norm(low,20,500,True),norm(high,2000,20000,True),norm(l,0,100)])
             for block in s[4:]:
                 block["enabled"] = False
+            require(type(r.get("room", False)) is bool, "Invalid room flag")
+            if r.get("room", False):
+                s[6] = copy.deepcopy(room)
             require(all(math.isfinite(v) and 0 <= v <= 1 for block in s for v in block["params"]),
                     "Invalid normalized parameter")
             # Preserve the native TLVs and disabled block parameters, rather than constructing new ones.
