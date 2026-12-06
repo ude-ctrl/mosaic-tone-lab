@@ -17,6 +17,13 @@
   },
   "banks": [
     {
+      "id": "multiuse-foundation",
+      "status": "planned",
+      "priority": 1,
+      "note": "Em calibração: clean, crunch, distorção rock; expandir a heavy, lead e efeitos somente após referência auditiva.",
+      "docs": "docs/calibration-multiuse.md"
+    },
+    {
       "id": "pilot-general",
       "version": "0.1",
       "status": "candidate",
@@ -143,5 +150,39 @@
     }
   ],
   "slot_policy": "Não rotular lotes por posições físicas. Os slots internos das receitas são índices de origem exigidos pelo formato .npreset; usuário escolhe qualquer posição livre durante a importação. Catálogo virtual independente da pedaleira.",
-  "binary_policy": "Não publicar backups nem EAD/IR proprietários; gerar bundles localmente com backup do usuário. A receita JSON, versão e gerador reproduzem configurações e selecionam os assets originais do usuário."
+  "binary_policy": "Não publicar backups nem EAD/IR proprietários; gerar bundles localmente com backup do usuário. A receita JSON, versão e gerador reproduzem configurações e selecionam os assets originais do usuário.",
+  "phase": {
+    "id": "multiuse-calibration",
+    "priority": "Calibrar timbres fundamentais com a guitarra e a saída reais antes de avançar para artistas.",
+    "status": "in_progress",
+    "artist_lots": "paused_pending_baseline",
+    "native_controls": [
+      {
+        "role": "clean",
+        "name": "ComWarm",
+        "amp": "Fd65Dk",
+        "cab": "FdTR212"
+      },
+      {
+        "role": "crunch",
+        "name": "Pop OD",
+        "amp": "Fd59Bm",
+        "cab": "Fd59BM410"
+      },
+      {
+        "role": "rock distortion",
+        "name": "ClassRhy",
+        "amp": "MarDSL2",
+        "cab": "Mar412A"
+      },
+      {
+        "role": "high gain comparison",
+        "name": "FF DST",
+        "amp": "MesR2",
+        "cab": "Mes412A",
+        "optional": true
+      }
+    ],
+    "audio_approval": "none_assumed"
+  }
 }
