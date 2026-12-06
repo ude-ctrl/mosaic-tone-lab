@@ -1,0 +1,406 @@
+{
+  "id": "foo-fighters-calibration",
+  "version": "0.1",
+  "status": "candidate",
+  "profile": {
+    "guitar": "HSS",
+    "tuning": "E Standard",
+    "output": "Party"
+  },
+  "technical_note": "Current native reference: FF OV uses VXAC30, not the older Mar8001. Change only confirmed CAB filters; all other parameters, enabled states, assets, volume and opaque TLVs unchanged. No audio approval. Internal indices only.",
+  "recipes": [
+    {
+      "name": "FF CL2",
+      "slot": 60,
+      "role": "Clean",
+      "pickup": "single braço ou braço+meio",
+      "volume": 100,
+      "template_name": "FF CL",
+      "template_slot": 48,
+      "template_sha256": "75e1cd7e784ee01cd7e320466c9efdd9e249313bdac7bc26b77b6d2c262a40cc",
+      "amp": "VXAC30",
+      "cab": "AC30212",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "patch": {
+        "2": {
+          "params": {
+            "1": 0.6766936096248666
+          }
+        }
+      },
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": true,
+          "params": [
+            0.29499998688697815,
+            0.492000013589859,
+            0.05299999937415123,
+            0.25999999046325684,
+            0.10000000149011612,
+            0.1550000011920929,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 2
+        },
+        {
+          "effectId": 8,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.2800000011920929,
+            0.5,
+            0.41499999165534973,
+            0.5950000286102295,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.4399999976158142,
+            0.6766936096248666,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": false,
+          "params": [
+            0.1599999964237213,
+            0.5049999952316284,
+            0.6499999761581421,
+            0.3799999952316284,
+            0.0
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 4,
+          "enabled": true,
+          "params": [
+            0.15000000596046448,
+            0.44999998807907104,
+            0.30000001192092896,
+            0.14000000059604645
+          ],
+          "tempoSync": [],
+          "variant": 11
+        },
+        {
+          "effectId": 3,
+          "enabled": true,
+          "params": [
+            0.061000000685453415,
+            0.12800000607967377,
+            0.5450000166893005,
+            0.0,
+            0.15000000596046448
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 2
+        }
+      ]
+    },
+    {
+      "name": "FF OV2",
+      "slot": 61,
+      "role": "Overdrive",
+      "pickup": "HB ponte",
+      "volume": 100,
+      "template_name": "FF OV",
+      "template_slot": 49,
+      "template_sha256": "19d1d781e5353cfa31748fd3ff4851016e3ecba8d2ead09dbc905709664c87f3",
+      "amp": "VXAC30",
+      "cab": "Mar412A",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "patch": {
+        "2": {
+          "params": {
+            "1": 0.6127838567197355
+          }
+        }
+      },
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": true,
+          "params": [
+            0.4050000011920929,
+            0.4740000069141388
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 8,
+          "enabled": true,
+          "params": [
+            0.18000000715255737,
+            0.5799999833106995,
+            0.7549999952316284
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.550000011920929,
+            0.44999998807907104,
+            0.6499999761581421,
+            0.5450000166893005,
+            0.7450000047683716
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.4699999988079071,
+            0.6127838567197355,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": true,
+          "params": [
+            0.032999999821186066,
+            0.15700000524520874,
+            0.1550000011920929,
+            0.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 4,
+          "enabled": false,
+          "params": [
+            0.6039999723434448,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": true,
+          "params": [
+            0.061000000685453415,
+            0.11800000071525574,
+            0.5099999904632568,
+            0.10000000149011612,
+            0.10000000149011612
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 6,
+          "enabled": true,
+          "params": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5649999976158142,
+            0.5649999976158142,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 2
+        }
+      ]
+    },
+    {
+      "name": "FF DST2",
+      "slot": 62,
+      "role": "Distorção",
+      "pickup": "HB ponte",
+      "volume": 100,
+      "template_name": "FF DST",
+      "template_slot": 50,
+      "template_sha256": "8f5b14e40afe747a521edc742ec1fcb5fb17b1b0d5dac78adb22694fd3a21eaf",
+      "amp": "MesR2",
+      "cab": "Mes412A",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "patch": {
+        "2": {
+          "params": {
+            "0": 0.44951065578790095,
+            "1": 0.6532125137753436
+          }
+        }
+      },
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": true,
+          "params": [
+            0.5149999856948853,
+            0.4740000069141388
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 8,
+          "enabled": true,
+          "params": [
+            0.05000000074505806,
+            0.6100000143051147,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.699999988079071,
+            0.42500001192092896,
+            0.6549999713897705,
+            0.550000011920929,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.44951065578790095,
+            0.6532125137753436,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": true,
+          "params": [
+            0.03500000014901161,
+            0.12200000137090683,
+            0.07000000029802322,
+            0.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 4,
+          "enabled": false,
+          "params": [
+            0.6039999723434448,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": true,
+          "params": [
+            0.026000000536441803,
+            0.06300000101327896,
+            0.45500001311302185,
+            0.0,
+            0.08500000089406967
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 6,
+          "enabled": true,
+          "params": [
+            0.5,
+            0.4350000023841858,
+            0.5,
+            0.5,
+            0.5649999976158142,
+            0.5669999718666077,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 2
+        }
+      ]
+    }
+  ]
+}
