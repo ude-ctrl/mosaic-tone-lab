@@ -20,3 +20,6 @@
 
 ## Prioridade atual — calibração
 Antes de retomar bancos de artistas, concluir a calibração dos timbres multiuso com controles nativos e o ambiente real, conforme [protocolo de calibração](calibration-multiuse.md).
+
+### Entregável do protótipo 01
+Entregar os oito presets multiuso importáveis diretamente; controles nativos são base interna de construção, não tarefa obrigatória ao usuário. Colher feedback dos candidatos, preservar versões e manter artistas pausados.
