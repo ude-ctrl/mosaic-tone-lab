@@ -17,3 +17,6 @@
 - O estado do catálogo é atualizado por lote e por resultado de teste, sem presumir aprovação.
 
 **Identificação:** não utilizar P19/P20/P21 ou qualquer número físico para nomear ou identificar lotes na documentação atual ou interface. O slot interno do manifesto é apenas origem técnica; o usuário remapeia livremente o destino.
+
+## Prioridade atual — calibração
+Antes de retomar bancos de artistas, concluir a calibração dos timbres multiuso com controles nativos e o ambiente real, conforme [protocolo de calibração](calibration-multiuse.md).
