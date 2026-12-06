@@ -1,0 +1,114 @@
+{
+  "id": "rhcp-early2000s",
+  "version": "0.1",
+  "status": "candidate",
+  "artist": "Red Hot Chili Peppers",
+  "guitarist": "John Frusciante",
+  "reference_period": "2002–2006; rig de palco e sonoridade geral, não settings de gravação",
+  "profile": {
+    "guitar": "HSS",
+    "tuning": "E Standard",
+    "output": "Party",
+    "amp_cab": true
+  },
+  "template": {
+    "name": "NEON DST",
+    "slot": 30,
+    "chain_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fx2_slot": 33,
+    "fx2_variant": 3
+  },
+  "recipes": [
+    {
+      "name": "RHCP CLN",
+      "slot": 57,
+      "role": "Clean dinâmico",
+      "reference_track": "The Zephyr Song (base; referência auditiva)",
+      "pickup": "single braço ou braço+meio",
+      "amp": "Mar8001",
+      "cab": "Mar96412B",
+      "gate": false,
+      "threshold": null,
+      "drive": false,
+      "fx2": null,
+      "amp_knobs": [
+        0.15,
+        -0.5,
+        0.5,
+        1,
+        70
+      ],
+      "cab_knobs": [
+        85,
+        7500,
+        80
+      ],
+      "volume": 65
+    },
+    {
+      "name": "RHCP CRN",
+      "slot": 58,
+      "role": "Edge of breakup / funk-rock",
+      "reference_track": "Can't Stop (base ao vivo; referência auditiva)",
+      "pickup": "single meio ou braço",
+      "amp": "Mar8001",
+      "cab": "Mar96412B",
+      "gate": false,
+      "threshold": null,
+      "drive": false,
+      "fx2": null,
+      "amp_knobs": [
+        0.32,
+        -1,
+        1.5,
+        1,
+        62
+      ],
+      "cab_knobs": [
+        95,
+        7200,
+        80
+      ],
+      "volume": 65
+    },
+    {
+      "name": "RHCP LED",
+      "slot": 59,
+      "role": "Lead com distorção",
+      "reference_track": "Stadium Arcadium (linguagem geral dos leads; não solo específico)",
+      "pickup": "single braço; HB ponte se precisar de ganho",
+      "amp": "Mar8001",
+      "cab": "Mar96412B",
+      "gate": true,
+      "threshold": -80,
+      "drive": true,
+      "fx2": [
+        0.55,
+        52,
+        50
+      ],
+      "amp_knobs": [
+        0.22,
+        -1.5,
+        2,
+        0.5,
+        58
+      ],
+      "cab_knobs": [
+        105,
+        6800,
+        80
+      ],
+      "volume": 65
+    }
+  ]
+}
