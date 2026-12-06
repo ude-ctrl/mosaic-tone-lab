@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-06",
+  "purpose": "Índice versionado de desenvolvimento; não confundir candidato com áudio aprovado.",
+  "profile": {
+    "guitar": "HSS",
+    "tuning": "E Standard",
+    "output": "Party"
+  },
+  "status_definitions": {
+    "planned": "Pesquisa ainda não concluída",
+    "candidate": "Receita documentada e arquivo gerado; validação física pendente",
+    "imported": "Importação confirmada pelo usuário",
+    "tested": "Teste auditivo realizado; sem aprovação ainda",
+    "needs_revision": "Testado e não aprovado; revisão pendente",
+    "approved": "Aprovação sonora explícita do usuário"
+  },
+  "banks": [
+    {
+      "id": "pilot-general",
+      "version": "0.1",
+      "status": "candidate",
+      "bank_suggested": "P19",
+      "state": "archive",
+      "note": "Proposta genérica arquivada; não é a versão pessoal.",
+      "docs": "docs/pilot-v0.1.md",
+      "generator": "tools/generate_pilot.py",
+      "presets": [
+        "MTL CLEAN",
+        "MTL CRUNCH",
+        "MTL HEAVY"
+      ]
+    },
+    {
+      "id": "private-signature",
+      "bank_suggested": "P19",
+      "state": "private",
+      "note": "Banco reservado; arquivos e avaliações pessoais não distribuídos no repositório público."
+    },
+    {
+      "id": "rhcp-early2000s",
+      "lot": 1,
+      "version": "0.1",
+      "status": "candidate",
+      "bank_suggested": "P20",
+      "recipe": "data/banks/rhcp-v0.1.json",
+      "docs": "docs/rhcp-v0.1.md",
+      "presets": [
+        "RHCP CLN",
+        "RHCP CRN",
+        "RHCP LED"
+      ],
+      "validation": {
+        "structure": "passed",
+        "import": "pending",
+        "audio": "pending"
+      }
+    },
+    {
+      "id": "classic-southern",
+      "lot": 2,
+      "version": "0.1",
+      "status": "candidate",
+      "bank_suggested": "P21",
+      "recipe": "data/banks/classic-southern-v0.1.json",
+      "docs": "docs/classic-southern-v0.1.md",
+      "presets": [
+        "SKY CLN",
+        "WOLF CRN",
+        "SKY LEAD"
+      ],
+      "validation": {
+        "structure": "passed",
+        "import": "pending",
+        "audio": "pending"
+      }
+    },
+    {
+      "id": "hard-rock",
+      "lot": 3,
+      "status": "planned",
+      "bank_suggested": "P22",
+      "artists": [
+        "Guns N' Roses",
+        "Whitesnake"
+      ]
+    },
+    {
+      "id": "alternative-rock",
+      "lot": 4,
+      "status": "planned",
+      "bank_suggested": "P23",
+      "artists": [
+        "Foo Fighters",
+        "Pearl Jam"
+      ]
+    },
+    {
+      "id": "grunge",
+      "lot": 5,
+      "status": "planned",
+      "bank_suggested": "P24",
+      "artists": [
+        "Nirvana"
+      ]
+    },
+    {
+      "id": "punk-pop-punk",
+      "status": "planned",
+      "artists": [
+        "Green Day",
+        "The Offspring",
+        "CPM 22"
+      ]
+    },
+    {
+      "id": "metal-thrash",
+      "status": "planned",
+      "artists": [
+        "Metallica"
+      ]
+    },
+    {
+      "id": "nu-metal",
+      "status": "planned",
+      "artists": [
+        "Linkin Park",
+        "Slipknot",
+        "System of a Down"
+      ]
+    },
+    {
+      "id": "rock-br",
+      "status": "planned",
+      "artists": [
+        "Capital Inicial",
+        "Detonautas"
+      ]
+    },
+    {
+      "id": "hardcore-rock-br",
+      "status": "planned",
+      "artists": [
+        "Charlie Brown Jr.",
+        "Raimundos"
+      ]
+    }
+  ],
+  "slot_policy": "Destinos são sugeridos, não exclusivos; catálogo virtual pode exceder a capacidade física. Confirmar posições livres e respeitar remapeamento no ToneCommand. Não sobrescrever presets ou assets sem intenção.",
+  "binary_policy": "Não publicar backups nem EAD/IR proprietários; gerar bundles localmente com backup do usuário. A receita JSON, versão e gerador reproduzem configurações e selecionam os assets originais do usuário."
+}
