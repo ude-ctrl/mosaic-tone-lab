@@ -20,8 +20,18 @@
       "id": "multiuse-foundation",
       "status": "planned",
       "priority": 1,
-      "note": "Em calibração: clean, crunch, distorção rock; expandir a heavy, lead e efeitos somente após referência auditiva.",
-      "docs": "docs/calibration-multiuse.md"
+      "note": "SD-001: calibração documental dos quatro controles nativos concluída; aguarda feedback auditivo. Oito timbres fundamentais planejados; artistas pausados.",
+      "docs": "docs/calibration-multiuse.md",
+      "planned_tones": [
+        "Clean",
+        "Clean Ambient",
+        "Edge of Breakup",
+        "Creamy Overdrive",
+        "Classic Crunch",
+        "Hard Rock",
+        "High Gain",
+        "Lead"
+      ]
     },
     {
       "id": "pilot-general",
@@ -179,10 +189,11 @@
         "role": "high gain comparison",
         "name": "FF DST",
         "amp": "MesR2",
-        "cab": "Mes412A",
-        "optional": true
+        "cab": "Mes412A"
       }
     ],
-    "audio_approval": "none_assumed"
+    "audio_approval": "none_assumed",
+    "mission": "SD-001",
+    "checkpoint": "documentary_calibration_complete_audio_pending"
   }
 }
