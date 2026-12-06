@@ -26,3 +26,6 @@ python tools/generate_bank.py BACKUP.npreset data/banks/classic-southern-v0.2.js
 Nenhum backup nativo completo, modelo AMP/IR proprietário ou banco pessoal privado é publicado aqui. Os arquivos de importação são gerados localmente a partir de um backup compatível fornecido pelo usuário. Projeto independente, sem vínculo oficial com a LIVTRA.
 
 Os lotes são identificados pelo estilo/nome, não por posição física do pedal. Escolha o destino livre na janela de importação.
+
+### Prioridade atual
+A produção de novos bancos de artistas está pausada até a validação dos timbres multiuso. Consulte o [protocolo de calibração](docs/calibration-multiuse.md). Os lotes anteriores permanecem preservados.
