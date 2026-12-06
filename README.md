@@ -8,6 +8,7 @@ Biblioteca independente de timbres para LIVTRA MOSAIC, com presets, equipamentos
 
 | Banco | Receita / documentação | Situação inicial |
 |---|---|---|
+| Multiuso (protótipo 01) | [Dados](data/banks/multiuse-v0.1.json) · [Documentação](docs/multiuse-v0.1.md) | Candidato |
 | Piloto genérico | [Piloto v0.1](docs/pilot-v0.1.md) | Arquivado |
 | RHCP | [Dados](data/banks/rhcp-v0.1.json) · [Documentação](docs/rhcp-v0.1.md) | Candidato |
 | Classic/Southern Rock | [Dados v0.2](data/banks/classic-southern-v0.2.json) · [Documentação v0.2](docs/classic-southern-v0.2.md) | Candidato |
@@ -29,3 +30,5 @@ Os lotes são identificados pelo estilo/nome, não por posição física do peda
 
 ### Prioridade atual
 A produção de novos bancos de artistas está pausada até a validação dos timbres multiuso. Consulte o [protocolo de calibração](docs/calibration-multiuse.md). Os lotes anteriores permanecem preservados.
+
+Protótipo 01: oito timbres multiuso, gerados a partir de backups compatíveis: `python tools/generate_multiuse.py BACKUP.npreset data/banks/multiuse-v0.1.json pasta_nova`.
