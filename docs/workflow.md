@@ -15,3 +15,5 @@
 - Não tratar destinos de bancos como fixos. O catálogo virtual pode ter mais timbres que a capacidade física. Confirmar posições antes de importar; não substituir modelos AMP/IR inadvertidamente.
 - Nenhuma comunicação direta com firmware, USB ou MIDI no projeto atual.
 - O estado do catálogo é atualizado por lote e por resultado de teste, sem presumir aprovação.
+
+**Identificação:** não utilizar P19/P20/P21 ou qualquer número físico para nomear ou identificar lotes na documentação atual ou interface. O slot interno do manifesto é apenas origem técnica; o usuário remapeia livremente o destino.
