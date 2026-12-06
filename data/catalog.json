@@ -18,10 +18,10 @@
   "banks": [
     {
       "id": "multiuse-foundation",
-      "status": "planned",
+      "status": "candidate",
       "priority": 1,
-      "note": "SD-001: calibração documental dos quatro controles nativos concluída; aguarda feedback auditivo. Oito timbres fundamentais planejados; artistas pausados.",
-      "docs": "docs/calibration-multiuse.md",
+      "note": "Primeiro protótipo entregue; avaliação auditiva direta. Nomes sem posição física.",
+      "docs": "docs/multiuse-v0.1.md",
       "planned_tones": [
         "Clean",
         "Clean Ambient",
@@ -31,7 +31,26 @@
         "Hard Rock",
         "High Gain",
         "Lead"
-      ]
+      ],
+      "version": "0.1",
+      "recipe": "data/banks/multiuse-v0.1.json",
+      "generator": "tools/generate_multiuse.py",
+      "presets": [
+        "MU CLEAN",
+        "MU AMBIENT",
+        "MU EDGE",
+        "MU CREAM",
+        "MU CRUNCH",
+        "MU ROCK",
+        "MU HEAVY",
+        "MU LEAD"
+      ],
+      "validation": {
+        "structure": "passed",
+        "reproduction": "passed two backups",
+        "import": "pending",
+        "audio": "pending"
+      }
     },
     {
       "id": "pilot-general",
@@ -162,9 +181,9 @@
   "slot_policy": "Não rotular lotes por posições físicas. Os slots internos das receitas são índices de origem exigidos pelo formato .npreset; usuário escolhe qualquer posição livre durante a importação. Catálogo virtual independente da pedaleira.",
   "binary_policy": "Não publicar backups nem EAD/IR proprietários; gerar bundles localmente com backup do usuário. A receita JSON, versão e gerador reproduzem configurações e selecionam os assets originais do usuário.",
   "phase": {
-    "id": "multiuse-calibration",
-    "priority": "Calibrar timbres fundamentais com a guitarra e a saída reais antes de avançar para artistas.",
-    "status": "in_progress",
+    "id": "multiuse-prototype",
+    "priority": "Entrega e refinamento da biblioteca multiuso; depois retomar bancos artistas.",
+    "status": "candidate_delivered",
     "artist_lots": "paused_pending_baseline",
     "native_controls": [
       {
@@ -194,6 +213,6 @@
     ],
     "audio_approval": "none_assumed",
     "mission": "SD-001",
-    "checkpoint": "documentary_calibration_complete_audio_pending"
+    "checkpoint": "8 presets generated; structure and reproduction validated; user audio test pending"
   }
 }
