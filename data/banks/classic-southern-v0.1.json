@@ -1,0 +1,14 @@
+{
+  "id": "classic-southern",
+  "version": "0.1",
+  "status": "candidate",
+  "artist": "Steppenwolf / Lynyrd Skynyrd",
+  "reference_period": "1968–1970s; referências de estúdio e palco documentadas, sem alegar settings exatos",
+  "profile": {"guitar": "HSS", "tuning": "E Standard", "output": "Party", "amp_cab": true},
+  "template": {"name": "GunsNRos", "slot": 16, "chain_order": [0,7,1,2,3,4,5,6], "fx2_slot": 30, "fx2_variant": 0},
+  "recipes": [
+    {"name":"SKY CLN","slot":60,"role":"Clean Southern","reference_track":"Sweet Home Alabama (Ed King)","pickup":"single meio ou braço+meio","amp":"Mar8001","cab":"Mar96412B","gate":false,"threshold":null,"drive":false,"fx2":null,"amp_knobs":[0.20,-0.5,0.8,1.5,70],"cab_knobs":[85,8000,80],"volume":65,"room":true},
+    {"name":"WOLF CRN","slot":61,"role":"Crunch vintage de amp","reference_track":"Born to Be Wild (Michael Monarch)","pickup":"HB ponte com volume reduzido, ou single meio para ataque mais fino","amp":"Fd59Bm","cab":"Fd59BM410","gate":false,"threshold":null,"drive":false,"fx2":null,"amp_knobs":[0.74,-0.5,1.5,0.5,58],"cab_knobs":[95,7200,80],"volume":65,"room":false},
+    {"name":"SKY LEAD","slot":62,"role":"Southern lead","reference_track":"Free Bird / Simple Man (linguagem geral, não settings exatos)","pickup":"HB ponte","amp":"Mar8001","cab":"Mar412A","gate":false,"threshold":null,"drive":false,"fx2":null,"amp_knobs":[0.68,-0.5,2.0,0.8,55],"cab_knobs":[95,7000,80],"volume":65,"room":true}
+  ]
+}
