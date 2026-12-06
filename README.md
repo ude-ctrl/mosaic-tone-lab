@@ -1,2 +1,26 @@
 # mosaic-tone-lab
 Biblioteca independente de timbres para LIVTRA MOSAIC, com presets, equipamentos, efeitos e laboratório de sound design.
+
+## Catálogo e controle de qualidade
+
+- [Índice versionado de bancos](data/catalog.json): famílias, receitas, documentos, versões e estados de validação.
+- [Fluxo de desenvolvimento e testes](docs/workflow.md): como pesquisar, gerar, testar, corrigir e aprovar.
+
+| Banco | Receita / documentação | Situação inicial |
+|---|---|---|
+| Piloto genérico | [Piloto v0.1](docs/pilot-v0.1.md) | Arquivado |
+| RHCP (P20) | [Dados](data/banks/rhcp-v0.1.json) · [Documentação](docs/rhcp-v0.1.md) | Candidato |
+| Classic/Southern Rock (P21) | [Dados](data/banks/classic-southern-v0.1.json) · [Documentação](docs/classic-southern-v0.1.md) | Candidato |
+
+O índice é a fonte de verdade do estado atual. Um arquivo gerado não é um preset sonoramente aprovado.
+
+### Reproduzir os arquivos
+
+Com Python 3 e seu próprio backup nativo da Mosaic:
+
+```bash
+python tools/generate_bank.py BACKUP.npreset data/banks/rhcp-v0.1.json pasta_rhcp
+python tools/generate_bank.py BACKUP.npreset data/banks/classic-southern-v0.1.json pasta_classic
+```
+
+Nenhum backup nativo completo, modelo AMP/IR proprietário ou banco pessoal privado é publicado aqui. Os arquivos de importação são gerados localmente a partir de um backup compatível fornecido pelo usuário. Projeto independente, sem vínculo oficial com a LIVTRA.
