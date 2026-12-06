@@ -20,7 +20,6 @@
       "id": "pilot-general",
       "version": "0.1",
       "status": "candidate",
-      "bank_suggested": "P19",
       "state": "archive",
       "note": "Proposta genérica arquivada; não é a versão pessoal.",
       "docs": "docs/pilot-v0.1.md",
@@ -33,7 +32,6 @@
     },
     {
       "id": "private-signature",
-      "bank_suggested": "P19",
       "state": "private",
       "note": "Banco reservado; arquivos e avaliações pessoais não distribuídos no repositório público."
     },
@@ -42,7 +40,6 @@
       "lot": 1,
       "version": "0.1",
       "status": "candidate",
-      "bank_suggested": "P20",
       "recipe": "data/banks/rhcp-v0.1.json",
       "docs": "docs/rhcp-v0.1.md",
       "presets": [
@@ -59,11 +56,10 @@
     {
       "id": "classic-southern",
       "lot": 2,
-      "version": "0.1",
+      "version": "0.2",
       "status": "candidate",
-      "bank_suggested": "P21",
-      "recipe": "data/banks/classic-southern-v0.1.json",
-      "docs": "docs/classic-southern-v0.1.md",
+      "recipe": "data/banks/classic-southern-v0.2.json",
+      "docs": "docs/classic-southern-v0.2.md",
       "presets": [
         "SKY CLN",
         "WOLF CRN",
@@ -73,13 +69,15 @@
         "structure": "passed",
         "import": "pending",
         "audio": "pending"
-      }
+      },
+      "previous_recipe": "data/banks/classic-southern-v0.1.json",
+      "previous_docs": "docs/classic-southern-v0.1.md",
+      "revision_note": "Lead v0.1 necessita mais corpo e rasgado; v0.2 candidato, A/B preservados."
     },
     {
       "id": "hard-rock",
       "lot": 3,
       "status": "planned",
-      "bank_suggested": "P22",
       "artists": [
         "Guns N' Roses",
         "Whitesnake"
@@ -89,7 +87,6 @@
       "id": "alternative-rock",
       "lot": 4,
       "status": "planned",
-      "bank_suggested": "P23",
       "artists": [
         "Foo Fighters",
         "Pearl Jam"
@@ -99,7 +96,6 @@
       "id": "grunge",
       "lot": 5,
       "status": "planned",
-      "bank_suggested": "P24",
       "artists": [
         "Nirvana"
       ]
@@ -146,6 +142,6 @@
       ]
     }
   ],
-  "slot_policy": "Destinos são sugeridos, não exclusivos; catálogo virtual pode exceder a capacidade física. Confirmar posições livres e respeitar remapeamento no ToneCommand. Não sobrescrever presets ou assets sem intenção.",
+  "slot_policy": "Não rotular lotes por posições físicas. Os slots internos das receitas são índices de origem exigidos pelo formato .npreset; usuário escolhe qualquer posição livre durante a importação. Catálogo virtual independente da pedaleira.",
   "binary_policy": "Não publicar backups nem EAD/IR proprietários; gerar bundles localmente com backup do usuário. A receita JSON, versão e gerador reproduzem configurações e selecionam os assets originais do usuário."
 }
