@@ -176,6 +176,26 @@
         "Charlie Brown Jr.",
         "Raimundos"
       ]
+    },
+    {
+      "id": "foo-fighters-calibration",
+      "version": "0.1",
+      "status": "candidate",
+      "note": "Calibração pontual da referência existente; não retoma os lotes artísticos. Apenas filtros CAB alterados.",
+      "recipe": "data/banks/foo-fighters-calibration-v0.1.json",
+      "docs": "docs/foo-fighters-calibration-v0.1.md",
+      "generator": "tools/generate_foo_calibration.py",
+      "presets": [
+        "FF CL2",
+        "FF OV2",
+        "FF DST2"
+      ],
+      "validation": {
+        "structure": "passed",
+        "reproduction": "identical preset manifests across three backups; EAD exports differ",
+        "import": "pending",
+        "audio": "pending"
+      }
     }
   ],
   "slot_policy": "Não rotular lotes por posições físicas. Os slots internos das receitas são índices de origem exigidos pelo formato .npreset; usuário escolhe qualquer posição livre durante a importação. Catálogo virtual independente da pedaleira.",
