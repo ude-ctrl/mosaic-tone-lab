@@ -1,0 +1,1502 @@
+{
+  "source": "Manual MOSAIC em inglês, referência original; conferir firmware atual",
+  "source_url": "https://www.livtramusic.com/downloads",
+  "amps": [
+    {
+      "name": "BogXTC1",
+      "equipment": "Bogner XTC 1"
+    },
+    {
+      "name": "BogXTC2",
+      "equipment": "Bogner XTC 2"
+    },
+    {
+      "name": "ENGP1",
+      "equipment": "ENGL Powerball E645 1"
+    },
+    {
+      "name": "ENGP2",
+      "equipment": "ENGL Powerball E645 2"
+    },
+    {
+      "name": "Fd59Bm",
+      "equipment": "Fender 59 Bassman"
+    },
+    {
+      "name": "Fd65Dk",
+      "equipment": "Fender 65 Darkface"
+    },
+    {
+      "name": "Hiw103",
+      "equipment": "Hiwatt DR103"
+    },
+    {
+      "name": "MarDSL1",
+      "equipment": "Marshall DSL50 1"
+    },
+    {
+      "name": "MarDSL2",
+      "equipment": "Marshall DSL50 2"
+    },
+    {
+      "name": "Mar8001",
+      "equipment": "Marshall JCM800 1"
+    },
+    {
+      "name": "Mar8002",
+      "equipment": "Marshall JCM800 2"
+    },
+    {
+      "name": "MesR1",
+      "equipment": "Mesa Boogie Rectifier 1"
+    },
+    {
+      "name": "MesR2",
+      "equipment": "Mesa Boogie Rectifier 2"
+    },
+    {
+      "name": "MesR3",
+      "equipment": "Mesa Boogie Rectifier 3"
+    },
+    {
+      "name": "OgG120",
+      "equipment": "Orange Graphic 120"
+    },
+    {
+      "name": "Pey51501",
+      "equipment": "Peavey 5150 1"
+    },
+    {
+      "name": "Pey51502",
+      "equipment": "Peavey 5150 2"
+    },
+    {
+      "name": "Pey6505",
+      "equipment": "Peavey 6505"
+    },
+    {
+      "name": "RanT21",
+      "equipment": "Randall T2 1"
+    },
+    {
+      "name": "RanT22",
+      "equipment": "Randall T2 2"
+    },
+    {
+      "name": "RoJC120",
+      "equipment": "Roland JC-120"
+    },
+    {
+      "name": "SLO1001",
+      "equipment": "Soldano SLO-100 1"
+    },
+    {
+      "name": "SLO1002",
+      "equipment": "Soldano SLO-100 2"
+    },
+    {
+      "name": "SLO1003",
+      "equipment": "Soldano SLO-100 3"
+    },
+    {
+      "name": "VXAC30",
+      "equipment": "Vox AC30"
+    },
+    {
+      "name": "ApSVTVR",
+      "equipment": "Ampeg SVT VR"
+    },
+    {
+      "name": "ApSVTCL",
+      "equipment": "Ampeg SVT-CL"
+    },
+    {
+      "name": "Adn900",
+      "equipment": "Ashdown ABM900 EVO II"
+    },
+    {
+      "name": "Hiw320",
+      "equipment": "Hiwatt Jupiter 320"
+    },
+    {
+      "name": "MarSup",
+      "equipment": "Marshall Super Bass"
+    }
+  ],
+  "cabs": [
+    {
+      "name": "Bog412A",
+      "equipment": "Bogner 4x12 A"
+    },
+    {
+      "name": "Bog412B",
+      "equipment": "Bogner 4x12 B"
+    },
+    {
+      "name": "Eng412A",
+      "equipment": "ENGL E412 Pro V30 A"
+    },
+    {
+      "name": "Eng412B",
+      "equipment": "ENGL E412 Pro V30 B"
+    },
+    {
+      "name": "FdTR212",
+      "equipment": "Fender Twin Reverb Darkface 2x12"
+    },
+    {
+      "name": "Fd59BM410",
+      "equipment": "Fender 1959 Bassman 4x10"
+    },
+    {
+      "name": "Hiw412",
+      "equipment": "Hiwatt Brilliant 4x12"
+    },
+    {
+      "name": "Mar412A",
+      "equipment": "Marshall V30 4x12 A"
+    },
+    {
+      "name": "Mar412B",
+      "equipment": "Marshall V30 4x12 B"
+    },
+    {
+      "name": "Mar96412A",
+      "equipment": "Marshall 1960B 4x12 A"
+    },
+    {
+      "name": "Mar96412B",
+      "equipment": "Marshall 1960B 4x12 B"
+    },
+    {
+      "name": "Mes412A",
+      "equipment": "Mesa Oversized V30 4x12 A"
+    },
+    {
+      "name": "Mes412B",
+      "equipment": "Mesa Oversized V30 4x12 B"
+    },
+    {
+      "name": "Mes412C",
+      "equipment": "Mesa Oversized V30 4x12 C"
+    },
+    {
+      "name": "Og412",
+      "equipment": "Orange V30 4x12"
+    },
+    {
+      "name": "pey412A",
+      "equipment": "Peavey 5150 4x12 A"
+    },
+    {
+      "name": "pey412B",
+      "equipment": "Peavey 5150 4x12 B"
+    },
+    {
+      "name": "peyVk412",
+      "equipment": "Peavey Valveking 4x12"
+    },
+    {
+      "name": "Ran112A",
+      "equipment": "Randall RD112 1x12 A"
+    },
+    {
+      "name": "Ran112B",
+      "equipment": "Randall RD112 1x12 B"
+    },
+    {
+      "name": "Ran112C",
+      "equipment": "Randall RD112 1x12 C"
+    },
+    {
+      "name": "SLO412A",
+      "equipment": "Soldano SLO412 A"
+    },
+    {
+      "name": "SLO412B",
+      "equipment": "Soldano SLO412 B"
+    },
+    {
+      "name": "SLO412C",
+      "equipment": "Soldano SLO412 C"
+    },
+    {
+      "name": "AC30212",
+      "equipment": "Vox AC30 2x12"
+    },
+    {
+      "name": "AP810",
+      "equipment": "Ampeg 8x10"
+    },
+    {
+      "name": "Ap410",
+      "equipment": "Ampeg SVT 4x10"
+    },
+    {
+      "name": "Adn410",
+      "equipment": "Ashdown 4x10"
+    },
+    {
+      "name": "HiwB410",
+      "equipment": "Hiwatt B410 4x10"
+    },
+    {
+      "name": "Mar412",
+      "equipment": "Marshall 4x12"
+    }
+  ],
+  "modules": {
+    "FX1": [
+      {
+        "name": "gate",
+        "parameters": [
+          {
+            "name": "Threshold",
+            "min": -100,
+            "max": 0,
+            "unit": "dB"
+          }
+        ],
+        "description": null
+      },
+      {
+        "name": "auto gate",
+        "parameters": [],
+        "description": null
+      },
+      {
+        "name": "NG-Com",
+        "parameters": [
+          {
+            "name": "Gate",
+            "min": -100,
+            "max": 0,
+            "unit": "dB"
+          },
+          {
+            "name": "Threshold",
+            "min": -60,
+            "max": 0,
+            "unit": "dB"
+          },
+          {
+            "name": "Ratio",
+            "min": 1.1,
+            "max": 20,
+            "unit": ":1"
+          },
+          {
+            "name": "Knee",
+            "min": 0,
+            "max": 24,
+            "unit": "dB"
+          },
+          {
+            "name": "Attack",
+            "min": 0,
+            "max": 200,
+            "unit": "ms"
+          },
+          {
+            "name": "Release",
+            "min": 0,
+            "max": 1000,
+            "unit": "ms"
+          },
+          {
+            "name": "Makeup",
+            "min": -24,
+            "max": 24,
+            "unit": "dB"
+          }
+        ],
+        "description": null
+      },
+      {
+        "name": "compressor",
+        "parameters": [
+          {
+            "name": "Threshold",
+            "min": -60,
+            "max": 0,
+            "unit": "dB"
+          },
+          {
+            "name": "Ratio",
+            "min": 1.1,
+            "max": 20,
+            "unit": ":1"
+          },
+          {
+            "name": "Knee",
+            "min": 0,
+            "max": 24,
+            "unit": "dB"
+          },
+          {
+            "name": "Attack",
+            "min": 0,
+            "max": 200,
+            "unit": "ms"
+          },
+          {
+            "name": "Release",
+            "min": 0,
+            "max": 1000,
+            "unit": "ms"
+          },
+          {
+            "name": "Makeup",
+            "min": -24,
+            "max": 24,
+            "unit": "dB"
+          }
+        ],
+        "description": null
+      }
+    ],
+    "FX2": [
+      {
+        "name": "scream",
+        "parameters": [
+          {
+            "name": "Gain",
+            "min": 0,
+            "max": 1,
+            "unit": ""
+          },
+          {
+            "name": "Tone",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Level",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": "Ibanez TS9"
+      },
+      {
+        "name": "Klone",
+        "parameters": [
+          {
+            "name": "Gain",
+            "min": 0,
+            "max": 1,
+            "unit": ""
+          },
+          {
+            "name": "Tone",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Level",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": "Ryra The Klone"
+      },
+      {
+        "name": "OCD",
+        "parameters": [
+          {
+            "name": "Gain",
+            "min": 0,
+            "max": 1,
+            "unit": ""
+          },
+          {
+            "name": "Tone",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Level",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": "Fulltone OCD"
+      },
+      {
+        "name": "DS2",
+        "parameters": [
+          {
+            "name": "Gain",
+            "min": 0,
+            "max": 1,
+            "unit": ""
+          },
+          {
+            "name": "Tone",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Level",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": "Boss DS-2"
+      },
+      {
+        "name": "PIFUZZ",
+        "parameters": [
+          {
+            "name": "Gain",
+            "min": 0,
+            "max": 1,
+            "unit": ""
+          },
+          {
+            "name": "Tone",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Level",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": "EHX Big Muff Pi"
+      },
+      {
+        "name": "Range",
+        "parameters": [
+          {
+            "name": "Gain",
+            "min": 0,
+            "max": 1,
+            "unit": ""
+          },
+          {
+            "name": "Tone",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Level",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": "Dallas-Arbiter Rangemaster"
+      },
+      {
+        "name": "XAC",
+        "parameters": [
+          {
+            "name": "Gain",
+            "min": 0,
+            "max": 1,
+            "unit": ""
+          },
+          {
+            "name": "Tone",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Level",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": "Xotic AC Booster"
+      },
+      {
+        "name": "Fiman",
+        "parameters": [
+          {
+            "name": "Boost",
+            "min": 0,
+            "max": 1,
+            "unit": ""
+          }
+        ],
+        "description": "Friedman Marty Friedman pedal"
+      },
+      {
+        "name": "Pitch",
+        "parameters": [
+          {
+            "name": "Pitch",
+            "min": -12,
+            "max": 12,
+            "unit": "st"
+          },
+          {
+            "name": "Fine",
+            "min": -1,
+            "max": 1,
+            "unit": ""
+          },
+          {
+            "name": "Mix",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": null
+      },
+      {
+        "name": "env wah",
+        "parameters": [
+          {
+            "name": "Freq",
+            "min": 10,
+            "max": 20000,
+            "unit": "Hz"
+          },
+          {
+            "name": "Env",
+            "min": 0,
+            "max": 20000,
+            "unit": "Hz"
+          },
+          {
+            "name": "Q",
+            "min": 0.1,
+            "max": 20,
+            "unit": ""
+          },
+          {
+            "name": "Mix",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": null
+      },
+      {
+        "name": "auto wah",
+        "parameters": [
+          {
+            "name": "Freq",
+            "min": 163,
+            "max": 3500,
+            "unit": "Hz"
+          },
+          {
+            "name": "Sweep",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Rate",
+            "min": 0,
+            "max": 8,
+            "unit": "Hz"
+          },
+          {
+            "name": "Shape",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Mix",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": null
+      }
+    ],
+    "AMP": [
+      {
+        "name": "AMP",
+        "parameters": [
+          {
+            "name": "Gain",
+            "min": 0,
+            "max": 1,
+            "unit": ""
+          },
+          {
+            "name": "Bass",
+            "min": -10,
+            "max": 10,
+            "unit": "dB"
+          },
+          {
+            "name": "Mid",
+            "min": -10,
+            "max": 10,
+            "unit": "dB"
+          },
+          {
+            "name": "Treble",
+            "min": -10,
+            "max": 10,
+            "unit": "dB"
+          },
+          {
+            "name": "Level",
+            "min": -10,
+            "max": 10,
+            "unit": "dB"
+          }
+        ],
+        "description": null
+      }
+    ],
+    "CAB": [
+      {
+        "name": "IR",
+        "parameters": [
+          {
+            "name": "Low Cut",
+            "min": 20,
+            "max": 500,
+            "unit": "Hz"
+          },
+          {
+            "name": "High Cut",
+            "min": 2000,
+            "max": 20000,
+            "unit": "Hz"
+          }
+        ],
+        "description": null
+      }
+    ],
+    "DEL": [
+      {
+        "name": "bbd",
+        "parameters": [
+          {
+            "name": "Delay",
+            "min": 1,
+            "max": 2000,
+            "unit": "ms"
+          },
+          {
+            "name": "Feedback",
+            "min": 0,
+            "max": 95,
+            "unit": ""
+          },
+          {
+            "name": "Age",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Mix",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": null
+      },
+      {
+        "name": "digital",
+        "parameters": [
+          {
+            "name": "Time",
+            "min": 0.1,
+            "max": 3000,
+            "unit": "ms"
+          },
+          {
+            "name": "Feedback",
+            "min": 0,
+            "max": 95,
+            "unit": ""
+          },
+          {
+            "name": "Mix",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": null
+      },
+      {
+        "name": "duck",
+        "parameters": [
+          {
+            "name": "Time",
+            "min": 0.1,
+            "max": 3000,
+            "unit": "ms"
+          },
+          {
+            "name": "Feedback",
+            "min": 0,
+            "max": 95,
+            "unit": ""
+          },
+          {
+            "name": "Filter",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": null
+      },
+      {
+        "name": "Ice",
+        "parameters": [
+          {
+            "name": "Time",
+            "min": 0.1,
+            "max": 3000,
+            "unit": "ms"
+          },
+          {
+            "name": "Feedback",
+            "min": 0,
+            "max": 95,
+            "unit": ""
+          },
+          {
+            "name": "Interval",
+            "min": -12,
+            "max": 12,
+            "unit": "st"
+          },
+          {
+            "name": "Mix",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": null
+      },
+      {
+        "name": "reverse",
+        "parameters": [
+          {
+            "name": "Time",
+            "min": 0.1,
+            "max": 3000,
+            "unit": "ms"
+          },
+          {
+            "name": "Feedback",
+            "min": 0,
+            "max": 95,
+            "unit": ""
+          },
+          {
+            "name": "Mix",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": null
+      },
+      {
+        "name": "lofi",
+        "parameters": [
+          {
+            "name": "Time",
+            "min": 2,
+            "max": 3000,
+            "unit": "ms"
+          },
+          {
+            "name": "Feedback",
+            "min": 0,
+            "max": 95,
+            "unit": ""
+          },
+          {
+            "name": "Bit Depth",
+            "min": 4,
+            "max": 16,
+            "unit": "b"
+          },
+          {
+            "name": "LoFi Mix",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Mix",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": null
+      },
+      {
+        "name": "smear",
+        "parameters": [
+          {
+            "name": "Time",
+            "min": 0.1,
+            "max": 3000,
+            "unit": "ms"
+          },
+          {
+            "name": "Feedback",
+            "min": 0,
+            "max": 95,
+            "unit": ""
+          },
+          {
+            "name": "Smear",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Filter",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Mix",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": null
+      },
+      {
+        "name": "mod",
+        "parameters": [
+          {
+            "name": "Time",
+            "min": 0.1,
+            "max": 3000,
+            "unit": "ms"
+          },
+          {
+            "name": "Feedback",
+            "min": 0,
+            "max": 95,
+            "unit": ""
+          },
+          {
+            "name": "Mod Depth",
+            "min": 0,
+            "max": 20,
+            "unit": "ms"
+          },
+          {
+            "name": "Mod Rate",
+            "min": 0.05,
+            "max": 5,
+            "unit": "Hz"
+          },
+          {
+            "name": "Mix",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": null
+      }
+    ],
+    "MOD": [
+      {
+        "name": "chorus",
+        "parameters": [
+          {
+            "name": "Rate",
+            "min": 0.1,
+            "max": 3.74,
+            "unit": "Hz"
+          },
+          {
+            "name": "Depth",
+            "min": 0,
+            "max": 1,
+            "unit": "ms"
+          }
+        ],
+        "description": null
+      },
+      {
+        "name": "phaser",
+        "parameters": [
+          {
+            "name": "Rate",
+            "min": 0.05,
+            "max": 5,
+            "unit": "Hz"
+          },
+          {
+            "name": "Feedback",
+            "min": -95,
+            "max": 95,
+            "unit": ""
+          },
+          {
+            "name": "Mix",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": null
+      },
+      {
+        "name": "flanger",
+        "parameters": [
+          {
+            "name": "Rate",
+            "min": 0.05,
+            "max": 5,
+            "unit": "Hz"
+          },
+          {
+            "name": "Feedback",
+            "min": -95,
+            "max": 95,
+            "unit": ""
+          },
+          {
+            "name": "Mix",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": null
+      },
+      {
+        "name": "tremolo",
+        "parameters": [
+          {
+            "name": "Rate",
+            "min": 0.01,
+            "max": 20,
+            "unit": "Hz"
+          },
+          {
+            "name": "Depth",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Wave",
+            "options": [
+              "Sine",
+              "Triangle",
+              "Square",
+              "Saw"
+            ]
+          },
+          {
+            "name": "Smooth",
+            "min": 0,
+            "max": 40,
+            "unit": "Hz"
+          },
+          {
+            "name": "Mix",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": null
+      },
+      {
+        "name": "vibrato",
+        "parameters": [
+          {
+            "name": "Rate",
+            "min": 0.01,
+            "max": 20,
+            "unit": "Hz"
+          },
+          {
+            "name": "Depth",
+            "min": 0,
+            "max": 20,
+            "unit": "ms"
+          },
+          {
+            "name": "Wave",
+            "options": [
+              "Sine",
+              "Triangle",
+              "Square",
+              "Saw"
+            ]
+          },
+          {
+            "name": "Mix",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": null
+      }
+    ],
+    "REV": [
+      {
+        "name": "room",
+        "parameters": [
+          {
+            "name": "Decay",
+            "min": 0.5,
+            "max": 12,
+            "unit": "s"
+          },
+          {
+            "name": "Pre Delay",
+            "min": 0,
+            "max": 80,
+            "unit": "ms"
+          },
+          {
+            "name": "Tone",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Mod",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Mix",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": null
+      },
+      {
+        "name": "plate",
+        "parameters": [
+          {
+            "name": "Decay",
+            "min": 0,
+            "max": 12,
+            "unit": "s"
+          },
+          {
+            "name": "Pre Delay",
+            "min": 5,
+            "max": 80,
+            "unit": "ms"
+          },
+          {
+            "name": "Crossover",
+            "min": 800,
+            "max": 8000,
+            "unit": "Hz"
+          },
+          {
+            "name": "Mod",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Mix",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": null
+      },
+      {
+        "name": "hall",
+        "parameters": [
+          {
+            "name": "Decay",
+            "min": 0.5,
+            "max": 12,
+            "unit": "s"
+          },
+          {
+            "name": "Pre Delay",
+            "min": 0,
+            "max": 80,
+            "unit": "ms"
+          },
+          {
+            "name": "HF Damp",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Mod",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Mix",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": null
+      },
+      {
+        "name": "concert",
+        "parameters": [
+          {
+            "name": "Decay",
+            "min": 0.5,
+            "max": 12,
+            "unit": "s"
+          },
+          {
+            "name": "Pre Delay",
+            "min": 0,
+            "max": 80,
+            "unit": "ms"
+          },
+          {
+            "name": "Tone",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "LF Damp",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Mix",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": null
+      },
+      {
+        "name": "spring",
+        "parameters": [
+          {
+            "name": "Decay",
+            "min": 0.5,
+            "max": 12,
+            "unit": "s"
+          },
+          {
+            "name": "Pre Delay",
+            "min": 0,
+            "max": 80,
+            "unit": "ms"
+          },
+          {
+            "name": "Tone",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Mod",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Mix",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": null
+      },
+      {
+        "name": "shimmer",
+        "parameters": [
+          {
+            "name": "Decay",
+            "min": 0,
+            "max": 12,
+            "unit": "s"
+          },
+          {
+            "name": "Pre Delay",
+            "min": 5,
+            "max": 120,
+            "unit": "ms"
+          },
+          {
+            "name": "Tone",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Pitch",
+            "min": -24,
+            "max": 24,
+            "unit": "st"
+          },
+          {
+            "name": "Mix",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": null
+      },
+      {
+        "name": "cloud",
+        "parameters": [
+          {
+            "name": "Decay",
+            "min": 1,
+            "max": 100,
+            "unit": "s"
+          },
+          {
+            "name": "Tone",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Mod Depth",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          },
+          {
+            "name": "Mod Rate",
+            "min": 0.02,
+            "max": 0.25,
+            "unit": "Hz"
+          },
+          {
+            "name": "Mix",
+            "min": 0,
+            "max": 100,
+            "unit": ""
+          }
+        ],
+        "description": null
+      }
+    ],
+    "EQ": [
+      {
+        "name": "eq3",
+        "parameters": [
+          {
+            "name": "Low",
+            "min": -15,
+            "max": 15,
+            "unit": "dB"
+          },
+          {
+            "name": "Mid",
+            "min": -15,
+            "max": 15,
+            "unit": "dB"
+          },
+          {
+            "name": "High",
+            "min": -15,
+            "max": 15,
+            "unit": "dB"
+          }
+        ],
+        "description": null
+      },
+      {
+        "name": "eq6",
+        "parameters": [
+          {
+            "name": "B2 (120)",
+            "min": -15,
+            "max": 15,
+            "unit": "dB"
+          },
+          {
+            "name": "B3 (250)",
+            "min": -15,
+            "max": 15,
+            "unit": "dB"
+          },
+          {
+            "name": "B4 (500)",
+            "min": -15,
+            "max": 15,
+            "unit": "dB"
+          },
+          {
+            "name": "B5 (1K)",
+            "min": -15,
+            "max": 15,
+            "unit": "dB"
+          },
+          {
+            "name": "B6 (2K)",
+            "min": -15,
+            "max": 15,
+            "unit": "dB"
+          },
+          {
+            "name": "B7 (4K)",
+            "min": -15,
+            "max": 15,
+            "unit": "dB"
+          }
+        ],
+        "description": null
+      },
+      {
+        "name": "eq8",
+        "parameters": [
+          {
+            "name": "B1 (60)",
+            "min": -15,
+            "max": 15,
+            "unit": "dB"
+          },
+          {
+            "name": "B2 (120)",
+            "min": -15,
+            "max": 15,
+            "unit": "dB"
+          },
+          {
+            "name": "B3 (250)",
+            "min": -15,
+            "max": 15,
+            "unit": "dB"
+          },
+          {
+            "name": "B4 (500)",
+            "min": -15,
+            "max": 15,
+            "unit": "dB"
+          },
+          {
+            "name": "B5 (1K)",
+            "min": -15,
+            "max": 15,
+            "unit": "dB"
+          },
+          {
+            "name": "B6 (2K)",
+            "min": -15,
+            "max": 15,
+            "unit": "dB"
+          },
+          {
+            "name": "B7 (4K)",
+            "min": -15,
+            "max": 15,
+            "unit": "dB"
+          },
+          {
+            "name": "B8 (8K)",
+            "min": -15,
+            "max": 15,
+            "unit": "dB"
+          }
+        ],
+        "description": null
+      }
+    ]
+  },
+  "hardware": {
+    "preset_locations_manual": 75,
+    "factory_presets_manual": 48,
+    "bank": "A/B/C selecionam preset; A+B banco anterior, B+C próximo",
+    "stomp": "segurar A+B abre STOMP; segurar SELECTOR para mapear, escolher módulo e pressionar A/B/C; segurar SELECTOR para sair; salvar preset",
+    "tuner": "segurar B+C; referência 400–480 Hz, padrão 440",
+    "save": "Tela principal: segurar MASTER até mudar cor do banco, girar SELECTOR para destino, pressionar SELECTOR, escolher REPLACE ou SWAP e confirmar. Fora da tela principal, segurar MASTER salva parâmetros atuais. REPLACE substitui destino; SWAP troca posições. Backup antes de substituir.",
+    "global": [
+      {
+        "name": "Input Gain",
+        "min": -20,
+        "max": 20,
+        "unit": "dB"
+      },
+      {
+        "name": "USB Volume",
+        "min": 0,
+        "max": 100,
+        "unit": ""
+      },
+      {
+        "name": "BT Volume",
+        "min": 0,
+        "max": 100,
+        "unit": ""
+      },
+      {
+        "name": "MIDI Channel",
+        "min": 0,
+        "max": 16,
+        "unit": ""
+      },
+      {
+        "name": "Loopback",
+        "options": [
+          "OFF",
+          "ON"
+        ]
+      },
+      {
+        "name": "Firmware",
+        "description": "versão instalada"
+      }
+    ],
+    "master": "volume total; faixa não confirmada no manual textual",
+    "preset_volume": "volume individual, separado do Master; 0–100 observado no backup"
+  },
+  "firmware_notes": [
+    "Manual do AMP Level diz -10 a +10 dB; editor mostra escala numérica aparentemente 0–100. Não converter para dB.",
+    "CAB Level não consta no manual antigo; escala 0–100 inferida.",
+    "Gate Release observado no editor mas faixa não consta no manual do Gate.",
+    "MOD variant 11 e parâmetros adicionais dos backups não identificados.",
+    "Capacidade física do firmware atual não confirmada; 75 no manual; índices dos bundles novos sempre 60–74, independentes.",
+    "Modelos descritos no manual não são necessariamente presentes no backup."
+  ]
+}

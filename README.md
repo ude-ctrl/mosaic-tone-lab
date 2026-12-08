@@ -28,7 +28,15 @@ Nenhum backup nativo completo, modelo AMP/IR proprietário ou banco pessoal priv
 
 Os lotes são identificados pelo estilo/nome, não por posição física do pedal. Escolha o destino livre na janela de importação.
 
-### Prioridade atual
-A produção de novos bancos de artistas está pausada até a validação dos timbres multiuso. Consulte o [protocolo de calibração](docs/calibration-multiuse.md). Os lotes anteriores permanecem preservados.
+### Coleção v0.1 — protótipo completo
 
-Protótipo 01: oito timbres multiuso, gerados a partir de backups compatíveis: `python tools/generate_multiuse.py BACKUP.npreset data/banks/multiuse-v0.1.json pasta_nova`.
+40 presets únicos, 19 bandas, 57 associações, 8 multiuso. Todos candidatos; aprovação de áudio pendente. 
+
+- [Catálogo para o site](data/site-catalog-v0.1.json)
+- [Inventário do manual](data/manual-reference-v0.1.json)
+- [Documentação da coleção](docs/artist-collection-v0.1.md)
+- [Missão para Codex](docs/CODEX-MISSAO-001.md)
+
+Gerar 23 novos candidatos com backup compatível: python tools/generate_artist_collection.py BACKUP.npreset data/banks/artist-collection-v0.1.json pasta_nova.
+
+Os 17 anteriores continuam com suas versões/geradores próprios. Os arquivos binários são privados, gerados a partir de backup do usuário; não são distribuídos neste repositório público.

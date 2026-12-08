@@ -1,0 +1,3248 @@
+{
+  "id": "artist-collection",
+  "version": "0.1",
+  "status": "candidate",
+  "profile": {
+    "guitar": "HSS",
+    "tuning": "E Standard",
+    "output": "Party"
+  },
+  "recipes": [
+    {
+      "name": "GNR RTH",
+      "slot": 60,
+      "role": "Hard rock britânico; médios e ataque de palheta",
+      "pickup": "HB ponte; single se necessário com ganho ajustado",
+      "volume": 85,
+      "template_name": "GunsNRos",
+      "template_slot": 16,
+      "template_sha256": "786261c3380782b2a3994f08545951621d17c1648774baddab0c08cc9ac1d571",
+      "amp": "MarDSL2",
+      "cab": "Mar412A",
+      "chain_order": [
+        0,
+        7,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "amp_knobs": [
+        0.72,
+        -0.5,
+        2.2,
+        1.7,
+        62
+      ],
+      "cab_knobs": [
+        85,
+        7900,
+        80
+      ],
+      "fx2_knobs": [
+        0.04,
+        55,
+        85
+      ],
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": true,
+          "params": [
+            0.20000000298023224
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 8,
+          "enabled": true,
+          "params": [
+            0.04,
+            0.55,
+            0.85
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.72,
+            0.475,
+            0.61,
+            0.585,
+            0.62
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.44951065578790095,
+            0.5965970956264602,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": false,
+          "params": [
+            0.15800000727176666,
+            0.2639999985694885,
+            0.5,
+            0.47600001096725464,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 4,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": false,
+          "params": [
+            0.550000011920929,
+            0.75,
+            0.4000000059604645,
+            0.25999999046325684,
+            0.5,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 6
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.46700000762939453,
+            0.6110000014305115,
+            0.5899999737739563,
+            0.5049999952316284,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 0
+        }
+      ],
+      "source_status": "candidate",
+      "notes": "Hipótese de calibração; não é regulagem original nem áudio aprovado."
+    },
+    {
+      "name": "GNR LD",
+      "slot": 61,
+      "role": "Solo cantado; médios e delay discreto",
+      "pickup": "HB ponte; single se necessário com ganho ajustado",
+      "volume": 85,
+      "template_name": "BoostLd",
+      "template_slot": 21,
+      "template_sha256": "dd18a0670aee0cefda4d5ebbc6e03acfd324098bbb2b392885309df03d340a98",
+      "amp": "Mar8002",
+      "cab": "Mar412B",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "amp_knobs": [
+        0.77,
+        0.0,
+        3.4,
+        1.1,
+        65
+      ],
+      "cab_knobs": [
+        80,
+        7600,
+        80
+      ],
+      "fx2_knobs": [
+        0.16,
+        55,
+        72
+      ],
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": true,
+          "params": [
+            0.4300000071525574
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 8,
+          "enabled": true,
+          "params": [
+            0.16,
+            0.55,
+            0.72
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.77,
+            0.5,
+            0.67,
+            0.5549999999999999,
+            0.65
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.43067655807339306,
+            0.57978359661681,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": true,
+          "params": [
+            0.28999999165534973,
+            0.1720000058412552,
+            0.8899999856948853,
+            0.15,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 4,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": false,
+          "params": [
+            0.0989999994635582,
+            0.10999999940395355,
+            0.6000000238418579,
+            0.0,
+            0.17000000178813934,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 0
+        }
+      ],
+      "source_status": "candidate",
+      "notes": "Hipótese de calibração; não é regulagem original nem áudio aprovado."
+    },
+    {
+      "name": "WSN LD",
+      "slot": 62,
+      "role": "Lead hard rock dos anos 80; sustain e ambiência",
+      "pickup": "HB ponte; single se necessário com ganho ajustado",
+      "volume": 85,
+      "template_name": "Nova Dst",
+      "template_slot": 36,
+      "template_sha256": "a22073851e1b832bbf5bb66935e6d018864baf71134a2f9b4c8bc4c162d2e204",
+      "amp": "Mar8002",
+      "cab": "Mar412B",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "amp_knobs": [
+        0.83,
+        0.1,
+        2.6,
+        2.0,
+        64
+      ],
+      "cab_knobs": [
+        85,
+        8300,
+        80
+      ],
+      "fx2_knobs": [
+        0.14,
+        58,
+        75
+      ],
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": true,
+          "params": [
+            0.4320000112056732
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 8,
+          "enabled": true,
+          "params": [
+            0.14,
+            0.58,
+            0.75
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.83,
+            0.505,
+            0.63,
+            0.6,
+            0.64
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.44951065578790095,
+            0.6180480967120927,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": true,
+          "params": [
+            0.1340000033378601,
+            0.1420000046491623,
+            0.09399999678134918,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 4,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": true,
+          "params": [
+            0.15399999916553497,
+            0.15199999511241913,
+            0.4099999964237213,
+            0.09000000357627869,
+            0.17000000178813934,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 0
+        }
+      ],
+      "source_status": "candidate",
+      "notes": "Hipótese de calibração; não é regulagem original nem áudio aprovado."
+    },
+    {
+      "name": "PJ CL",
+      "slot": 63,
+      "role": "Clean Bassman aberto; dinâmica sem compressão",
+      "pickup": "single braço/meio ou HB com volume reduzido",
+      "volume": 85,
+      "template_name": "ComWarm",
+      "template_slot": 28,
+      "template_sha256": "23bf29658d9490c40a3e659b13fa4cee02dd35b81f46dbd607df65ccfdc8498c",
+      "amp": "Fd59Bm",
+      "cab": "FdTR212",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "amp_knobs": [
+        0.24,
+        0.1,
+        0.8,
+        1.4,
+        80
+      ],
+      "cab_knobs": [
+        75,
+        9800,
+        80
+      ],
+      "fx2_knobs": null,
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": false,
+          "params": [
+            0.6570000052452087,
+            0.050999999046325684,
+            0.23000000417232513,
+            0.28700000047683716,
+            0.3370000123977661,
+            0.652999997138977
+          ],
+          "tempoSync": [],
+          "variant": 3
+        },
+        {
+          "effectId": 8,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.24,
+            0.505,
+            0.54,
+            0.5700000000000001,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.4106265391695996,
+            0.6901960800285136,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": false,
+          "params": [
+            0.15000000596046448,
+            0.6320000290870667,
+            0.5,
+            0.6000000238418579,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 4,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": true,
+          "params": [
+            0.07400000095367432,
+            0.06400000303983688,
+            0.37700000405311584,
+            0.09300000220537186,
+            0.15800000727176666,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 0
+        }
+      ],
+      "source_status": "candidate",
+      "notes": "Hipótese de calibração; não é regulagem original nem áudio aprovado."
+    },
+    {
+      "name": "PJ CRN",
+      "slot": 64,
+      "role": "Crunch roots; dinâmica e médios",
+      "pickup": "HB ponte; single se necessário com ganho ajustado",
+      "volume": 85,
+      "template_name": "FF OV",
+      "template_slot": 49,
+      "template_sha256": "19d1d781e5353cfa31748fd3ff4851016e3ecba8d2ead09dbc905709664c87f3",
+      "amp": "Mar8001",
+      "cab": "Mar412A",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "amp_knobs": [
+        0.48,
+        0.5,
+        2.1,
+        0.7,
+        72
+      ],
+      "cab_knobs": [
+        75,
+        8800,
+        80
+      ],
+      "fx2_knobs": [
+        0.12,
+        48,
+        74
+      ],
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": true,
+          "params": [
+            0.4050000011920929,
+            0.4740000069141388
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 8,
+          "enabled": true,
+          "params": [
+            0.12,
+            0.48,
+            0.74
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.48,
+            0.525,
+            0.605,
+            0.5349999999999999,
+            0.72
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.4106265391695996,
+            0.6434526764861874,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": false,
+          "params": [
+            0.032999999821186066,
+            0.15700000524520874,
+            0.1550000011920929,
+            0.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 4,
+          "enabled": false,
+          "params": [
+            0.6039999723434448,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": true,
+          "params": [
+            0.061000000685453415,
+            0.11800000071525574,
+            0.5099999904632568,
+            0.10000000149011612,
+            0.10000000149011612
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5649999976158142,
+            0.5649999976158142,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 2
+        }
+      ],
+      "source_status": "candidate",
+      "notes": "Hipótese de calibração; não é regulagem original nem áudio aprovado."
+    },
+    {
+      "name": "PJ DST",
+      "slot": 65,
+      "role": "Rock alternativo denso e orgânico",
+      "pickup": "HB ponte; single se necessário com ganho ajustado",
+      "volume": 85,
+      "template_name": "ClassRhy",
+      "template_slot": 32,
+      "template_sha256": "8d58530450972ec054b89ea9e2d9a1e413f34bf68a1227e2335fa77419ec188b",
+      "amp": "MarDSL2",
+      "cab": "Mar412A",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "amp_knobs": [
+        0.67,
+        0.7,
+        2.3,
+        1.3,
+        65
+      ],
+      "cab_knobs": [
+        80,
+        8000,
+        80
+      ],
+      "fx2_knobs": null,
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": true,
+          "params": [],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 8,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.67,
+            0.5349999999999999,
+            0.615,
+            0.5650000000000001,
+            0.65
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.43067655807339306,
+            0.6020599913279623,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": false,
+          "params": [
+            0.15000000596046448,
+            0.6320000290870667,
+            0.5,
+            0.6000000238418579,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 4,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": false,
+          "params": [
+            0.0989999994635582,
+            0.10999999940395355,
+            0.6000000238418579,
+            0.0,
+            0.17000000178813934,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 0
+        }
+      ],
+      "source_status": "candidate",
+      "notes": "Hipótese de calibração; não é regulagem original nem áudio aprovado."
+    },
+    {
+      "name": "NIR CHO",
+      "slot": 66,
+      "role": "Clean chorus; movimento aquático",
+      "pickup": "single braço/meio ou HB com volume reduzido",
+      "volume": 85,
+      "template_name": "SoftCho",
+      "template_slot": 29,
+      "template_sha256": "b9b4f002b8576867edfae6a5b08594e5ee6023567f8a91b1ba5d2b5e0bad8d0d",
+      "amp": "Fd59Bm",
+      "cab": "Fd59BM410",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "amp_knobs": [
+        0.24,
+        0.3,
+        -0.7,
+        1.7,
+        80
+      ],
+      "cab_knobs": [
+        85,
+        9600,
+        80
+      ],
+      "fx2_knobs": null,
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": false,
+          "params": [
+            0.20000000298023224
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 8,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.24,
+            0.515,
+            0.465,
+            0.585,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.44951065578790095,
+            0.6812412373755872,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": false,
+          "params": [
+            0.15000000596046448,
+            0.6320000290870667,
+            0.5,
+            0.6000000238418579,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 4,
+          "enabled": true,
+          "params": [
+            0.2980000078678131,
+            0.5,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": false,
+          "params": [
+            0.15800000727176666,
+            0.1379999965429306,
+            0.5170000195503235,
+            0.2750000059604645,
+            0.25,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 0
+        }
+      ],
+      "source_status": "candidate",
+      "notes": "Hipótese de calibração; não é regulagem original nem áudio aprovado."
+    },
+    {
+      "name": "NIR DS",
+      "slot": 67,
+      "role": "Pedal DS2 sobre amp relativamente limpo",
+      "pickup": "HB ponte; single se necessário com ganho ajustado",
+      "volume": 85,
+      "template_name": "Nirvana",
+      "template_slot": 17,
+      "template_sha256": "f48a8c201a8320252ecdb357651ea0dfc4cd738b392741949342e2c9e078713c",
+      "amp": "Fd59Bm",
+      "cab": "Fd59BM410",
+      "chain_order": [
+        0,
+        7,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "amp_knobs": [
+        0.31,
+        0.1,
+        1.0,
+        1.1,
+        76
+      ],
+      "cab_knobs": [
+        85,
+        7900,
+        80
+      ],
+      "fx2_knobs": [
+        0.68,
+        49,
+        72
+      ],
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": false,
+          "params": [
+            0.20000000298023224
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 8,
+          "enabled": true,
+          "params": [
+            0.68,
+            0.49,
+            0.72
+          ],
+          "tempoSync": [],
+          "variant": 3
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.31,
+            0.505,
+            0.55,
+            0.5549999999999999,
+            0.76
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.44951065578790095,
+            0.5965970956264602,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": false,
+          "params": [
+            0.10300000011920929,
+            0.11400000005960464,
+            0.12200000137090683,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 4,
+          "enabled": false,
+          "params": [
+            0.6200000047683716,
+            0.5,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": false,
+          "params": [
+            0.1120000034570694,
+            0.25,
+            0.6000000238418579,
+            0.2879999876022339,
+            0.35199999809265137,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            1.0,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 0
+        }
+      ],
+      "source_status": "candidate",
+      "notes": "Hipótese de calibração; não é regulagem original nem áudio aprovado."
+    },
+    {
+      "name": "NIR FUZ",
+      "slot": 68,
+      "role": "Fuzz Big Muff para contraste e corpo",
+      "pickup": "HB ponte; single se necessário com ganho ajustado",
+      "volume": 85,
+      "template_name": "Fuzz",
+      "template_slot": 8,
+      "template_sha256": "6370b15b4b1a758bdeb75c8d57617a05153a7164b9f02a7cc1a67497a1ee618f",
+      "amp": "Fd59Bm",
+      "cab": "Fd59BM410",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        6
+      ],
+      "amp_knobs": [
+        0.29,
+        0.1,
+        0.8,
+        0.5,
+        76
+      ],
+      "cab_knobs": [
+        90,
+        7500,
+        80
+      ],
+      "fx2_knobs": [
+        0.55,
+        46,
+        69
+      ],
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": false,
+          "params": [
+            0.4169999957084656
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 8,
+          "enabled": true,
+          "params": [
+            0.55,
+            0.46,
+            0.69
+          ],
+          "tempoSync": [],
+          "variant": 4
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.29,
+            0.505,
+            0.54,
+            0.525,
+            0.76
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.4672679154492888,
+            0.5740312677277188,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": false,
+          "params": [
+            0.15000000596046448,
+            0.6320000290870667,
+            0.5,
+            0.6000000238418579,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 4,
+          "enabled": false,
+          "params": [
+            1.0,
+            0.5,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": false,
+          "params": [
+            0.1599999964237213,
+            0.15399999916553497,
+            0.6000000238418579,
+            0.5,
+            0.3160000145435333,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.13099999725818634,
+            0.49399998784065247,
+            0.6019999980926514,
+            0.5220000147819519,
+            0.49300000071525574,
+            0.5619999766349792,
+            0.6330000162124634,
+            0.4359999895095825,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 0
+        }
+      ],
+      "source_status": "candidate",
+      "notes": "Hipótese de calibração; não é regulagem original nem áudio aprovado."
+    },
+    {
+      "name": "GD RTH",
+      "slot": 69,
+      "role": "Punk seco; médios e ataque, evitando ganho excessivo",
+      "pickup": "HB ponte; single se necessário com ganho ajustado",
+      "volume": 85,
+      "template_name": "Poppunk",
+      "template_slot": 3,
+      "template_sha256": "9fa4f68c884e273f7c0aea13d2ae594ff531be76c5c0bd7ed92bfe938ccb3513",
+      "amp": "Mar8001",
+      "cab": "Mar96412B",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "amp_knobs": [
+        0.72,
+        -0.3,
+        2.2,
+        2.0,
+        68
+      ],
+      "cab_knobs": [
+        90,
+        8500,
+        80
+      ],
+      "fx2_knobs": null,
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": true,
+          "params": [],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 8,
+          "enabled": false,
+          "params": [
+            0.4000000059604645,
+            0.699999988079071,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.72,
+            0.485,
+            0.61,
+            0.6,
+            0.68
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.4672679154492888,
+            0.6283889300503115,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": false,
+          "params": [
+            0.11999999731779099,
+            0.30799999833106995,
+            0.25,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 4,
+          "enabled": false,
+          "params": [
+            0.1899999976158142,
+            0.10000000149011612,
+            0.0,
+            0.10999999940395355,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 4
+        },
+        {
+          "effectId": 3,
+          "enabled": false,
+          "params": [
+            0.15299999713897705,
+            0.20000000298023224,
+            0.6579999923706055,
+            0.3529999852180481,
+            0.20000000298023224,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 7
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 0
+        }
+      ],
+      "source_status": "candidate",
+      "notes": "Hipótese de calibração; não é regulagem original nem áudio aprovado."
+    },
+    {
+      "name": "OFF RTH",
+      "slot": 70,
+      "role": "Punk moderno com boost e graves contidos",
+      "pickup": "HB ponte; single se necessário com ganho ajustado",
+      "volume": 85,
+      "template_name": "FF OV",
+      "template_slot": 49,
+      "template_sha256": "19d1d781e5353cfa31748fd3ff4851016e3ecba8d2ead09dbc905709664c87f3",
+      "amp": "BogXTC2",
+      "cab": "Bog412B",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "amp_knobs": [
+        0.72,
+        -0.8,
+        1.3,
+        1.6,
+        66
+      ],
+      "cab_knobs": [
+        95,
+        8500,
+        80
+      ],
+      "fx2_knobs": [
+        0.06,
+        56,
+        83
+      ],
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": true,
+          "params": [
+            0.4050000011920929,
+            0.4740000069141388
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 8,
+          "enabled": true,
+          "params": [
+            0.06,
+            0.56,
+            0.83
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.72,
+            0.45999999999999996,
+            0.5650000000000001,
+            0.58,
+            0.66
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.4840648421441822,
+            0.6283889300503115,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": false,
+          "params": [
+            0.032999999821186066,
+            0.15700000524520874,
+            0.1550000011920929,
+            0.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 4,
+          "enabled": false,
+          "params": [
+            0.6039999723434448,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": false,
+          "params": [
+            0.061000000685453415,
+            0.11800000071525574,
+            0.5099999904632568,
+            0.10000000149011612,
+            0.10000000149011612
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5649999976158142,
+            0.5649999976158142,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 2
+        }
+      ],
+      "source_status": "candidate",
+      "notes": "Hipótese de calibração; não é regulagem original nem áudio aprovado."
+    },
+    {
+      "name": "PUNK LD",
+      "slot": 71,
+      "role": "Lead punk/pop-punk curto e articulado",
+      "pickup": "HB ponte; single se necessário com ganho ajustado",
+      "volume": 85,
+      "template_name": "Nova Dst",
+      "template_slot": 36,
+      "template_sha256": "a22073851e1b832bbf5bb66935e6d018864baf71134a2f9b4c8bc4c162d2e204",
+      "amp": "Mar8002",
+      "cab": "Mar412B",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "amp_knobs": [
+        0.74,
+        -0.2,
+        2.7,
+        1.6,
+        68
+      ],
+      "cab_knobs": [
+        85,
+        8500,
+        80
+      ],
+      "fx2_knobs": [
+        0.1,
+        55,
+        72
+      ],
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": true,
+          "params": [
+            0.4320000112056732
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 8,
+          "enabled": true,
+          "params": [
+            0.1,
+            0.55,
+            0.72
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.74,
+            0.49000000000000005,
+            0.635,
+            0.58,
+            0.68
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.44951065578790095,
+            0.6283889300503115,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": true,
+          "params": [
+            0.1340000033378601,
+            0.1420000046491623,
+            0.09399999678134918,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 4,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": false,
+          "params": [
+            0.15399999916553497,
+            0.15199999511241913,
+            0.4099999964237213,
+            0.09000000357627869,
+            0.17000000178813934,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 0
+        }
+      ],
+      "source_status": "candidate",
+      "notes": "Hipótese de calibração; não é regulagem original nem áudio aprovado."
+    },
+    {
+      "name": "MET CL",
+      "slot": 72,
+      "role": "Clean cristalino com chorus",
+      "pickup": "single braço/meio ou HB com volume reduzido",
+      "volume": 85,
+      "template_name": "SoftCho",
+      "template_slot": 29,
+      "template_sha256": "b9b4f002b8576867edfae6a5b08594e5ee6023567f8a91b1ba5d2b5e0bad8d0d",
+      "amp": "RoJC120",
+      "cab": "FdTR212",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "amp_knobs": [
+        0.22,
+        0.0,
+        -0.5,
+        1.7,
+        80
+      ],
+      "cab_knobs": [
+        85,
+        9000,
+        80
+      ],
+      "fx2_knobs": null,
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": false,
+          "params": [
+            0.20000000298023224
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 8,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.22,
+            0.5,
+            0.475,
+            0.585,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.44951065578790095,
+            0.6532125137753436,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": false,
+          "params": [
+            0.15000000596046448,
+            0.6320000290870667,
+            0.5,
+            0.6000000238418579,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 4,
+          "enabled": true,
+          "params": [
+            0.2980000078678131,
+            0.5,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": true,
+          "params": [
+            0.15800000727176666,
+            0.1379999965429306,
+            0.5170000195503235,
+            0.2750000059604645,
+            0.25,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 0
+        }
+      ],
+      "source_status": "candidate",
+      "notes": "Hipótese de calibração; não é regulagem original nem áudio aprovado."
+    },
+    {
+      "name": "MET RTH",
+      "slot": 73,
+      "role": "Thrash firme; scoop moderado, não Mark IIC+ exato",
+      "pickup": "HB ponte; single se necessário com ganho ajustado",
+      "volume": 85,
+      "template_name": "FF DST",
+      "template_slot": 50,
+      "template_sha256": "8f5b14e40afe747a521edc742ec1fcb5fb17b1b0d5dac78adb22694fd3a21eaf",
+      "amp": "MesR2",
+      "cab": "Mes412A",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "amp_knobs": [
+        0.68,
+        -1.7,
+        -2.2,
+        2.1,
+        69
+      ],
+      "cab_knobs": [
+        90,
+        8200,
+        80
+      ],
+      "fx2_knobs": [
+        0.025,
+        61,
+        83
+      ],
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": true,
+          "params": [
+            0.5149999856948853,
+            0.4740000069141388
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 8,
+          "enabled": true,
+          "params": [
+            0.025,
+            0.61,
+            0.83
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.68,
+            0.41500000000000004,
+            0.39,
+            0.605,
+            0.69
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.4672679154492888,
+            0.6127838567197355,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": false,
+          "params": [
+            0.03500000014901161,
+            0.12200000137090683,
+            0.07000000029802322,
+            0.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 4,
+          "enabled": false,
+          "params": [
+            0.6039999723434448,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": false,
+          "params": [
+            0.026000000536441803,
+            0.06300000101327896,
+            0.45500001311302185,
+            0.0,
+            0.08500000089406967
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.4350000023841858,
+            0.5,
+            0.5,
+            0.5649999976158142,
+            0.5669999718666077,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 2
+        }
+      ],
+      "source_status": "candidate",
+      "notes": "Hipótese de calibração; não é regulagem original nem áudio aprovado."
+    },
+    {
+      "name": "MET LD",
+      "slot": 74,
+      "role": "Solo de metal com médios recuperados e delay",
+      "pickup": "HB ponte; single se necessário com ganho ajustado",
+      "volume": 85,
+      "template_name": "Nova Dst",
+      "template_slot": 36,
+      "template_sha256": "a22073851e1b832bbf5bb66935e6d018864baf71134a2f9b4c8bc4c162d2e204",
+      "amp": "MesR2",
+      "cab": "Mes412A",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "amp_knobs": [
+        0.73,
+        -0.8,
+        1.6,
+        1.6,
+        69
+      ],
+      "cab_knobs": [
+        90,
+        8200,
+        80
+      ],
+      "fx2_knobs": [
+        0.08,
+        57,
+        73
+      ],
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": true,
+          "params": [
+            0.4320000112056732
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 8,
+          "enabled": true,
+          "params": [
+            0.08,
+            0.57,
+            0.73
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.73,
+            0.45999999999999996,
+            0.58,
+            0.58,
+            0.69
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.4672679154492888,
+            0.6127838567197355,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": true,
+          "params": [
+            0.1340000033378601,
+            0.1420000046491623,
+            0.09399999678134918,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 4,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": true,
+          "params": [
+            0.15399999916553497,
+            0.15199999511241913,
+            0.4099999964237213,
+            0.09000000357627869,
+            0.17000000178813934,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 0
+        }
+      ],
+      "source_status": "candidate",
+      "notes": "Hipótese de calibração; não é regulagem original nem áudio aprovado."
+    },
+    {
+      "name": "LP RTH",
+      "slot": 60,
+      "role": "Alt-metal moderno; aproximação ENGL, sem subgraves artificiais",
+      "pickup": "HB ponte; single se necessário com ganho ajustado",
+      "volume": 85,
+      "template_name": "FF DST",
+      "template_slot": 50,
+      "template_sha256": "8f5b14e40afe747a521edc742ec1fcb5fb17b1b0d5dac78adb22694fd3a21eaf",
+      "amp": "ENGP2",
+      "cab": "Eng412A",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "amp_knobs": [
+        0.69,
+        -1.6,
+        0.3,
+        1.8,
+        67
+      ],
+      "cab_knobs": [
+        95,
+        8400,
+        80
+      ],
+      "fx2_knobs": [
+        0.025,
+        59,
+        83
+      ],
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": true,
+          "params": [
+            0.5149999856948853,
+            0.4740000069141388
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 8,
+          "enabled": true,
+          "params": [
+            0.025,
+            0.59,
+            0.83
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.69,
+            0.42000000000000004,
+            0.515,
+            0.5900000000000001,
+            0.67
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.4840648421441822,
+            0.6232492903979004,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": false,
+          "params": [
+            0.03500000014901161,
+            0.12200000137090683,
+            0.07000000029802322,
+            0.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 4,
+          "enabled": false,
+          "params": [
+            0.6039999723434448,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": false,
+          "params": [
+            0.026000000536441803,
+            0.06300000101327896,
+            0.45500001311302185,
+            0.0,
+            0.08500000089406967
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.4350000023841858,
+            0.5,
+            0.5,
+            0.5649999976158142,
+            0.5669999718666077,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 2
+        }
+      ],
+      "source_status": "candidate",
+      "notes": "Hipótese de calibração; não é regulagem original nem áudio aprovado."
+    },
+    {
+      "name": "SLIP RTH",
+      "slot": 61,
+      "role": "High gain com médio agressivo; Orange CAB, não Rockerverb exato",
+      "pickup": "HB ponte; single se necessário com ganho ajustado",
+      "volume": 85,
+      "template_name": "FF DST",
+      "template_slot": 50,
+      "template_sha256": "8f5b14e40afe747a521edc742ec1fcb5fb17b1b0d5dac78adb22694fd3a21eaf",
+      "amp": "ENGP2",
+      "cab": "Og412",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "amp_knobs": [
+        0.73,
+        -1.4,
+        1.8,
+        1.4,
+        67
+      ],
+      "cab_knobs": [
+        95,
+        8000,
+        80
+      ],
+      "fx2_knobs": [
+        0.03,
+        58,
+        82
+      ],
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": true,
+          "params": [
+            0.5149999856948853,
+            0.4740000069141388
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 8,
+          "enabled": true,
+          "params": [
+            0.03,
+            0.58,
+            0.82
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.73,
+            0.43,
+            0.5900000000000001,
+            0.5700000000000001,
+            0.67
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.4840648421441822,
+            0.6020599913279623,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": false,
+          "params": [
+            0.03500000014901161,
+            0.12200000137090683,
+            0.07000000029802322,
+            0.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 4,
+          "enabled": false,
+          "params": [
+            0.6039999723434448,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": false,
+          "params": [
+            0.026000000536441803,
+            0.06300000101327896,
+            0.45500001311302185,
+            0.0,
+            0.08500000089406967
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.4350000023841858,
+            0.5,
+            0.5,
+            0.5649999976158142,
+            0.5669999718666077,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 2
+        }
+      ],
+      "source_status": "candidate",
+      "notes": "Hipótese de calibração; não é regulagem original nem áudio aprovado."
+    },
+    {
+      "name": "SOAD RTH",
+      "slot": 62,
+      "role": "Metal alternativo; médios secos e ataque",
+      "pickup": "HB ponte; single se necessário com ganho ajustado",
+      "volume": 85,
+      "template_name": "FF DST",
+      "template_slot": 50,
+      "template_sha256": "8f5b14e40afe747a521edc742ec1fcb5fb17b1b0d5dac78adb22694fd3a21eaf",
+      "amp": "MarDSL2",
+      "cab": "Mar412A",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "amp_knobs": [
+        0.75,
+        -1.2,
+        2.0,
+        2.1,
+        65
+      ],
+      "cab_knobs": [
+        85,
+        8500,
+        80
+      ],
+      "fx2_knobs": null,
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": true,
+          "params": [
+            0.5149999856948853,
+            0.4740000069141388
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 8,
+          "enabled": false,
+          "params": [
+            0.05000000074505806,
+            0.6100000143051147,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.75,
+            0.44000000000000006,
+            0.6,
+            0.605,
+            0.65
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.44951065578790095,
+            0.6283889300503115,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": false,
+          "params": [
+            0.03500000014901161,
+            0.12200000137090683,
+            0.07000000029802322,
+            0.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 4,
+          "enabled": false,
+          "params": [
+            0.6039999723434448,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": false,
+          "params": [
+            0.026000000536441803,
+            0.06300000101327896,
+            0.45500001311302185,
+            0.0,
+            0.08500000089406967
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.4350000023841858,
+            0.5,
+            0.5,
+            0.5649999976158142,
+            0.5669999718666077,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 2
+        }
+      ],
+      "source_status": "candidate",
+      "notes": "Hipótese de calibração; não é regulagem original nem áudio aprovado."
+    },
+    {
+      "name": "NU LEAD",
+      "slot": 63,
+      "role": "Lead moderno; compartilhado por função, não rig idêntico",
+      "pickup": "HB ponte; single se necessário com ganho ajustado",
+      "volume": 85,
+      "template_name": "Nova Dst",
+      "template_slot": 36,
+      "template_sha256": "a22073851e1b832bbf5bb66935e6d018864baf71134a2f9b4c8bc4c162d2e204",
+      "amp": "ENGP2",
+      "cab": "Eng412A",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "amp_knobs": [
+        0.67,
+        -1,
+        2.2,
+        1.2,
+        66
+      ],
+      "cab_knobs": [
+        95,
+        8500,
+        80
+      ],
+      "fx2_knobs": [
+        0.08,
+        54,
+        72
+      ],
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": true,
+          "params": [
+            0.4320000112056732
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 8,
+          "enabled": true,
+          "params": [
+            0.08,
+            0.54,
+            0.72
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.67,
+            0.45,
+            0.61,
+            0.5599999999999999,
+            0.66
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.4840648421441822,
+            0.6283889300503115,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": true,
+          "params": [
+            0.1340000033378601,
+            0.1420000046491623,
+            0.09399999678134918,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 4,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": false,
+          "params": [
+            0.15399999916553497,
+            0.15199999511241913,
+            0.4099999964237213,
+            0.09000000357627869,
+            0.17000000178813934,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 0
+        }
+      ],
+      "source_status": "candidate",
+      "notes": "Hipótese de calibração; não é regulagem original nem áudio aprovado."
+    },
+    {
+      "name": "BR CRN",
+      "slot": 64,
+      "role": "Rock nacional; crunch cantável",
+      "pickup": "HB ponte; single se necessário com ganho ajustado",
+      "volume": 85,
+      "template_name": "FF OV",
+      "template_slot": 49,
+      "template_sha256": "19d1d781e5353cfa31748fd3ff4851016e3ecba8d2ead09dbc905709664c87f3",
+      "amp": "Mar8001",
+      "cab": "Mar412A",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "amp_knobs": [
+        0.47,
+        0.1,
+        1.8,
+        1.4,
+        70
+      ],
+      "cab_knobs": [
+        85,
+        8900,
+        80
+      ],
+      "fx2_knobs": [
+        0.1,
+        52,
+        75
+      ],
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": true,
+          "params": [
+            0.4050000011920929,
+            0.4740000069141388
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 8,
+          "enabled": true,
+          "params": [
+            0.1,
+            0.52,
+            0.75
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.47,
+            0.505,
+            0.5900000000000001,
+            0.5700000000000001,
+            0.7
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.44951065578790095,
+            0.6483600109809315,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": false,
+          "params": [
+            0.032999999821186066,
+            0.15700000524520874,
+            0.1550000011920929,
+            0.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 4,
+          "enabled": false,
+          "params": [
+            0.6039999723434448,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": true,
+          "params": [
+            0.061000000685453415,
+            0.11800000071525574,
+            0.5099999904632568,
+            0.10000000149011612,
+            0.10000000149011612
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5649999976158142,
+            0.5649999976158142,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 2
+        }
+      ],
+      "source_status": "candidate",
+      "notes": "Hipótese de calibração; não é regulagem original nem áudio aprovado."
+    },
+    {
+      "name": "BR RTH",
+      "slot": 65,
+      "role": "Refrão de rock nacional, acordes definidos",
+      "pickup": "HB ponte; single se necessário com ganho ajustado",
+      "volume": 85,
+      "template_name": "ClassRhy",
+      "template_slot": 32,
+      "template_sha256": "8d58530450972ec054b89ea9e2d9a1e413f34bf68a1227e2335fa77419ec188b",
+      "amp": "MarDSL2",
+      "cab": "Mar412A",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "amp_knobs": [
+        0.67,
+        -0.2,
+        1.7,
+        1.5,
+        66
+      ],
+      "cab_knobs": [
+        85,
+        8200,
+        80
+      ],
+      "fx2_knobs": null,
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": true,
+          "params": [],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 8,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.67,
+            0.49000000000000005,
+            0.585,
+            0.575,
+            0.66
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.44951065578790095,
+            0.6127838567197355,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": false,
+          "params": [
+            0.15000000596046448,
+            0.6320000290870667,
+            0.5,
+            0.6000000238418579,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 4,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": false,
+          "params": [
+            0.0989999994635582,
+            0.10999999940395355,
+            0.6000000238418579,
+            0.0,
+            0.17000000178813934,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 0
+        }
+      ],
+      "source_status": "candidate",
+      "notes": "Hipótese de calibração; não é regulagem original nem áudio aprovado."
+    },
+    {
+      "name": "CB CRN",
+      "slot": 66,
+      "role": "Crunch de skate rock; alternância com clean",
+      "pickup": "HB ponte; single se necessário com ganho ajustado",
+      "volume": 85,
+      "template_name": "Pop OD",
+      "template_slot": 1,
+      "template_sha256": "5d9bec1777faffe02429325b1a944bf9a5922b29e12fada34dbeb4d29c3e5692",
+      "amp": "Fd59Bm",
+      "cab": "Fd59BM410",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        5,
+        4,
+        6
+      ],
+      "amp_knobs": [
+        0.38,
+        -0.2,
+        1.8,
+        1.2,
+        74
+      ],
+      "cab_knobs": [
+        80,
+        9000,
+        80
+      ],
+      "fx2_knobs": [
+        0.24,
+        48,
+        73
+      ],
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": false,
+          "params": [
+            0.6629999876022339,
+            0.0,
+            1.0,
+            0.05000000074505806,
+            0.10000000149011612,
+            0.5080000162124634
+          ],
+          "tempoSync": [],
+          "variant": 3
+        },
+        {
+          "effectId": 8,
+          "enabled": true,
+          "params": [
+            0.24,
+            0.48,
+            0.73
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.38,
+            0.49000000000000005,
+            0.5900000000000001,
+            0.5599999999999999,
+            0.74
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.43067655807339306,
+            0.6532125137753436,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": false,
+          "params": [
+            0.15000000596046448,
+            0.26600000262260437,
+            0.1340000033378601,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 4,
+          "enabled": false,
+          "params": [
+            0.0,
+            0.0,
+            0.800000011920929
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": false,
+          "params": [
+            0.08399999886751175,
+            0.25,
+            0.6000000238418579,
+            0.24400000274181366,
+            0.09600000083446503,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.46299999952316284,
+            0.5220000147819519,
+            0.5540000200271606,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 0
+        }
+      ],
+      "source_status": "candidate",
+      "notes": "Hipótese de calibração; não é regulagem original nem áudio aprovado."
+    },
+    {
+      "name": "RAI RTH",
+      "slot": 67,
+      "role": "Punk/hardcore rasgado; médios robustos",
+      "pickup": "HB ponte; single se necessário com ganho ajustado",
+      "volume": 85,
+      "template_name": "FF DST",
+      "template_slot": 50,
+      "template_sha256": "8f5b14e40afe747a521edc742ec1fcb5fb17b1b0d5dac78adb22694fd3a21eaf",
+      "amp": "MarDSL2",
+      "cab": "Mar412A",
+      "chain_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "amp_knobs": [
+        0.82,
+        -1.2,
+        2.2,
+        1.8,
+        67
+      ],
+      "cab_knobs": [
+        95,
+        8200,
+        80
+      ],
+      "fx2_knobs": [
+        0.065,
+        59,
+        82
+      ],
+      "expected_slots": [
+        {
+          "effectId": 7,
+          "enabled": true,
+          "params": [
+            0.5149999856948853,
+            0.4740000069141388
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 8,
+          "enabled": true,
+          "params": [
+            0.065,
+            0.59,
+            0.82
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 1,
+          "enabled": true,
+          "params": [
+            0.82,
+            0.44000000000000006,
+            0.61,
+            0.5900000000000001,
+            0.67
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 2,
+          "enabled": true,
+          "params": [
+            0.4840648421441822,
+            0.6127838567197355,
+            0.8
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 5,
+          "enabled": false,
+          "params": [
+            0.03500000014901161,
+            0.12200000137090683,
+            0.07000000029802322,
+            0.0
+          ],
+          "tempoSync": [],
+          "variant": 1
+        },
+        {
+          "effectId": 4,
+          "enabled": false,
+          "params": [
+            0.6039999723434448,
+            1.0
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 3,
+          "enabled": false,
+          "params": [
+            0.026000000536441803,
+            0.06300000101327896,
+            0.45500001311302185,
+            0.0,
+            0.08500000089406967
+          ],
+          "tempoSync": [],
+          "variant": 0
+        },
+        {
+          "effectId": 6,
+          "enabled": false,
+          "params": [
+            0.5,
+            0.4350000023841858,
+            0.5,
+            0.5,
+            0.5649999976158142,
+            0.5669999718666077,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "tempoSync": [],
+          "variant": 2
+        }
+      ],
+      "source_status": "candidate",
+      "notes": "Hipótese de calibração; não é regulagem original nem áudio aprovado."
+    }
+  ]
+}

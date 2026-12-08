@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-06",
+  "updated": "2026-12-08",
   "purpose": "Índice versionado de desenvolvimento; não confundir candidato com áudio aprovado.",
   "profile": {
     "guitar": "HSS",
@@ -9,7 +9,7 @@
   },
   "status_definitions": {
     "planned": "Pesquisa ainda não concluída",
-    "candidate": "Receita documentada e arquivo gerado; validação física pendente",
+    "candidate": "Receita/cobertura candidata documentada e arquivo gerado; validação física e auditiva pendentes",
     "imported": "Importação confirmada pelo usuário",
     "tested": "Teste auditivo realizado; sem aprovação ainda",
     "needs_revision": "Testado e não aprovado; revisão pendente",
@@ -113,69 +113,125 @@
     {
       "id": "hard-rock",
       "lot": 3,
-      "status": "planned",
+      "status": "candidate",
       "artists": [
         "Guns N' Roses",
         "Whitesnake"
-      ]
+      ],
+      "note": "Cobertura por associações compartilhadas e candidatos novos; consulte site-catalog-v0.1.json; não representa aprovação sonora.",
+      "site_catalog": "data/site-catalog-v0.1.json",
+      "validation": {
+        "structure": "passed",
+        "import": "pending",
+        "audio": "pending"
+      }
     },
     {
       "id": "alternative-rock",
       "lot": 4,
-      "status": "planned",
+      "status": "candidate",
       "artists": [
         "Foo Fighters",
         "Pearl Jam"
-      ]
+      ],
+      "note": "Cobertura por associações compartilhadas e candidatos novos; consulte site-catalog-v0.1.json; não representa aprovação sonora.",
+      "site_catalog": "data/site-catalog-v0.1.json",
+      "validation": {
+        "structure": "passed",
+        "import": "pending",
+        "audio": "pending"
+      }
     },
     {
       "id": "grunge",
       "lot": 5,
-      "status": "planned",
+      "status": "candidate",
       "artists": [
         "Nirvana"
-      ]
+      ],
+      "note": "Cobertura por associações compartilhadas e candidatos novos; consulte site-catalog-v0.1.json; não representa aprovação sonora.",
+      "site_catalog": "data/site-catalog-v0.1.json",
+      "validation": {
+        "structure": "passed",
+        "import": "pending",
+        "audio": "pending"
+      }
     },
     {
       "id": "punk-pop-punk",
-      "status": "planned",
+      "status": "candidate",
       "artists": [
         "Green Day",
         "The Offspring",
         "CPM 22"
-      ]
+      ],
+      "note": "Cobertura por associações compartilhadas e candidatos novos; consulte site-catalog-v0.1.json; não representa aprovação sonora.",
+      "site_catalog": "data/site-catalog-v0.1.json",
+      "validation": {
+        "structure": "passed",
+        "import": "pending",
+        "audio": "pending"
+      }
     },
     {
       "id": "metal-thrash",
-      "status": "planned",
+      "status": "candidate",
       "artists": [
         "Metallica"
-      ]
+      ],
+      "note": "Cobertura por associações compartilhadas e candidatos novos; consulte site-catalog-v0.1.json; não representa aprovação sonora.",
+      "site_catalog": "data/site-catalog-v0.1.json",
+      "validation": {
+        "structure": "passed",
+        "import": "pending",
+        "audio": "pending"
+      }
     },
     {
       "id": "nu-metal",
-      "status": "planned",
+      "status": "candidate",
       "artists": [
         "Linkin Park",
         "Slipknot",
         "System of a Down"
-      ]
+      ],
+      "note": "Cobertura por associações compartilhadas e candidatos novos; consulte site-catalog-v0.1.json; não representa aprovação sonora.",
+      "site_catalog": "data/site-catalog-v0.1.json",
+      "validation": {
+        "structure": "passed",
+        "import": "pending",
+        "audio": "pending"
+      }
     },
     {
       "id": "rock-br",
-      "status": "planned",
+      "status": "candidate",
       "artists": [
         "Capital Inicial",
         "Detonautas"
-      ]
+      ],
+      "note": "Cobertura por associações compartilhadas e candidatos novos; consulte site-catalog-v0.1.json; não representa aprovação sonora.",
+      "site_catalog": "data/site-catalog-v0.1.json",
+      "validation": {
+        "structure": "passed",
+        "import": "pending",
+        "audio": "pending"
+      }
     },
     {
       "id": "hardcore-rock-br",
-      "status": "planned",
+      "status": "candidate",
       "artists": [
         "Charlie Brown Jr.",
         "Raimundos"
-      ]
+      ],
+      "note": "Cobertura por associações compartilhadas e candidatos novos; consulte site-catalog-v0.1.json; não representa aprovação sonora.",
+      "site_catalog": "data/site-catalog-v0.1.json",
+      "validation": {
+        "structure": "passed",
+        "import": "pending",
+        "audio": "pending"
+      }
     },
     {
       "id": "foo-fighters-calibration",
@@ -196,15 +252,29 @@
         "import": "pending",
         "audio": "pending"
       }
+    },
+    {
+      "id": "artist-collection",
+      "version": "0.1",
+      "status": "candidate",
+      "recipe": "data/banks/artist-collection-v0.1.json",
+      "docs": "docs/artist-collection-v0.1.md",
+      "generator": "tools/generate_artist_collection.py",
+      "validation": {
+        "structure": "passed",
+        "reproduction": "23 manifests reproduced across two compatible backups; EAD bytes can vary",
+        "import": "pending",
+        "audio": "pending"
+      }
     }
   ],
   "slot_policy": "Não rotular lotes por posições físicas. Os slots internos das receitas são índices de origem exigidos pelo formato .npreset; usuário escolhe qualquer posição livre durante a importação. Catálogo virtual independente da pedaleira.",
   "binary_policy": "Não publicar backups nem EAD/IR proprietários; gerar bundles localmente com backup do usuário. A receita JSON, versão e gerador reproduzem configurações e selecionam os assets originais do usuário.",
   "phase": {
-    "id": "multiuse-prototype",
-    "priority": "Entrega e refinamento da biblioteca multiuso; depois retomar bancos artistas.",
-    "status": "candidate_delivered",
-    "artist_lots": "paused_pending_baseline",
+    "id": "catalog-prototype",
+    "priority": "Protótipo da página por bandas e timbres; calibração auditiva posterior",
+    "status": "candidate_collection_generated",
+    "artist_lots": "candidate_coverage_complete",
     "native_controls": [
       {
         "role": "clean",
@@ -232,7 +302,10 @@
       }
     ],
     "audio_approval": "none_assumed",
-    "mission": "SD-001",
-    "checkpoint": "8 presets generated; structure and reproduction validated; user audio test pending"
+    "mission": "CODEX-001",
+    "checkpoint": "40 arquivos únicos; 19 bandas; 57 associações; 23 novos manifests reproduzidos em dois backups; áudio pendente",
+    "site_catalog": "data/site-catalog-v0.1.json",
+    "manual_reference": "data/manual-reference-v0.1.json",
+    "handoff": "docs/CODEX-MISSAO-001.md"
   }
 }
