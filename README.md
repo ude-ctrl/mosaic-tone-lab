@@ -40,3 +40,9 @@ Os lotes são identificados pelo estilo/nome, não por posição física do peda
 Gerar 23 novos candidatos com backup compatível: python tools/generate_artist_collection.py BACKUP.npreset data/banks/artist-collection-v0.1.json pasta_nova.
 
 Os 17 anteriores continuam com suas versões/geradores próprios. Os arquivos binários são privados, gerados a partir de backup do usuário; não são distribuídos neste repositório público.
+
+## Consultar o protótipo navegável
+
+Na raiz do repositório, execute `python3 -m http.server 3000 --bind 127.0.0.1` e abra `http://127.0.0.1:3000/` no navegador. O catálogo é estático e lê os JSONs versionados em `data/`. Cada ficha oferece a receita pública do banco e o histórico técnico. As ilustrações de amplificador, caixas, pedais e controles foram desenhadas para este projeto e seguem a licença do repositório.
+
+Execute `python3 tools/validate_site_catalog.py` para verificar o contrato dos dados. Com Playwright para Python e Chromium disponíveis, execute `python3 tools/test_site_ui.py http://127.0.0.1:3000/` com o servidor ativo. Para incluir a auditoria de acessibilidade, acrescente `--axe /caminho/para/axe.min.js` (axe-core 4.10.3). A opção `--screenshots DIRETORIO` captura a página inicial em desktop e celular.
