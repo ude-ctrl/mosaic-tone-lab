@@ -1,3 +1,4 @@
+import { ampLibraryPage, ampDetailPage } from "./amp-library.js";
 // All catalogue text is inserted as text nodes. Navigation uses relative hash routes.
 const main = document.querySelector("main");
 const el = (tag, props = {}, ...children) => {
@@ -28,7 +29,7 @@ const src = (path) =>
     if (!response.ok) throw Error(response.status);
     return response.json();
   });
-let site, manual, catalog, artists, presets;
+let site, manual, catalog, ampLibrary, artists, presets;
 
 function icon(kind) {
   const shapes = {
@@ -116,6 +117,7 @@ function home() {
       card("Por timbre", "Modelos, controles e cadeia de efeitos", "#/timbres"),
       card("Por banda", "Músicas, fontes e aproximações", "#/bandas", "amp"),
       card("Multiuso", "Coleção de timbres de base", "#/multiuso", "cab"),
+      card("Amplificadores", "30 modelos · equipamentos reais, artistas e fontes", "#/amplificadores", "amp"),
     ]),
     el(
       "p",
@@ -355,6 +357,9 @@ function presetPage(p) {
         p.cab_reference +
         ")",
     ),
+    ampLibrary.families.some((f) => f.slots.includes(p.amp))
+      ? link("Consultar amplificador de referência", "#/amplificadores/" + ampLibrary.families.find((f) => f.slots.includes(p.amp)).id)
+      : null,
     para("Volume individual do preset: " + p.preset_volume),
     section("Cadeia de efeitos", p.modules.map(modulePanel)),
     section(
@@ -441,6 +446,7 @@ function manualPage() {
     link("Downloads oficiais LIVTRA", manual.source_url),
     section(
       "Inventário",
+      link("Abrir biblioteca ilustrada de amplificadores", "#/amplificadores"),
       inventory("Amplificadores", manual.amps, "amp"),
       inventory("Caixas", manual.cabs, "cab"),
     ),
@@ -506,6 +512,9 @@ function render() {
     body = artistPage(artists.get(id));
   else if (page === "timbre" && presets.has(id))
     body = presetPage(presets.get(id));
+  else if (page === "amplificadores" && !id) body = ampLibraryPage(ampLibrary, new URLSearchParams(query));
+  else if (page === "amplificadores" && ampLibrary.families.some(f => f.id === id))
+    body = ampDetailPage(ampLibrary, ampLibrary.families.find(f => f.id === id), site.presets);
   else if (page === "manual") body = manualPage();
   else
     body = [
@@ -525,11 +534,12 @@ document.querySelector(".skip").onclick = (e) => {
   main.focus();
 };
 try {
-  [site, manual, catalog] = await Promise.all(
+  [site, manual, catalog, ampLibrary] = await Promise.all(
     [
       "site-catalog-v0.1.json",
       "manual-reference-v0.1.json",
       "catalog.json",
+      "amp-library-v0.1.json",
     ].map(src),
   );
   artists = new Map(site.artists.map((a) => [a.id, a]));
