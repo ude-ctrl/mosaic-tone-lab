@@ -14,6 +14,7 @@ parser.add_argument("--axe", type=Path, help="Optional axe-core 4.x bundle")
 parser.add_argument("--screenshots", type=Path, help="Evidence directory")
 args = parser.parse_args()
 site = json.loads((ROOT / "data/site-catalog-v0.1.json").read_text())
+amps = json.loads((ROOT / "data/amp-library-v0.1.json").read_text())
 errors = []
 
 
@@ -32,7 +33,10 @@ with sync_playwright() as playwright:
             ("", "Biblioteca de timbres"), ("bandas", "Bandas"),
             ("banda/nirvana", "Nirvana"), ("timbres", "Timbres"),
             ("multiuso", "Multiuso"), ("timbre/ff-ov2", "FF OV2"),
-            ("manual", "Equipamentos e manual")
+            ("manual", "Equipamentos e manual"),
+            ("amplificadores", "Amplificadores"),
+            ("amplificadores/marshall-jcm800", "Marshall JCM800"),
+            ("amplificadores/hiwatt-jupiter", "Hiwatt Jupiter 320")
         ]:
             visit(route, title)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (route, width)
@@ -45,6 +49,38 @@ with sync_playwright() as playwright:
                 args.screenshots.mkdir(parents=True, exist_ok=True)
                 page.screenshot(path=str(args.screenshots / f"catalog-{width}.png"), full_page=True)
 
+    visit("amplificadores", "Amplificadores")
+    expect(page.locator(".amp-card")).to_have_count(20)
+    expect(page.locator(".amp-drawing")).to_have_count(20)
+    expect(page.get_by_role("status")).to_have_text("20 de 20 referências · 30 modelos MOSAIC")
+    page.get_by_label("Instrumento", exact=True).select_option(label="Contrabaixo")
+    expect(page.locator(".amp-card")).to_have_count(5)
+    page.get_by_role("button", name="Limpar").click()
+    page.get_by_label("Marca", exact=True).select_option(label="Marshall")
+    expect(page.locator(".amp-card")).to_have_count(3)
+    page.get_by_role("button", name="Limpar").click()
+    page.get_by_role("searchbox").fill("Marty Friedman")
+    expect(page.locator(".amp-card")).to_have_count(1)
+    page.get_by_role("button", name="Limpar").click()
+    page.get_by_role("searchbox").fill("Mar8002")
+    expect(page.locator(".amp-card")).to_have_count(1)
+    page.get_by_role("link", name="Ver ficha e fontes").click()
+    expect(page.get_by_role("heading", level=1)).to_have_text("Marshall JCM800")
+    expect(page.locator(".amp-mosaic-slot")).to_have_count(2)
+    page.get_by_role("link", name="Ver presets com Mar8002").click()
+    expect(page.get_by_role("heading", level=1)).to_have_text("Timbres")
+    expect(page.get_by_role("searchbox")).to_have_value("Mar8002")
+    for family in amps["families"]:
+        visit("amplificadores/" + family["id"], family["brand"] + " " + family["reference"])
+        assert page.locator(".amp-mosaic-slot strong").all_text_contents() == family["slots"]
+        assert page.locator(".amp-evidence article").count() == len(family["artists"])
+        if family["artists"]:
+            assert page.locator(".amp-evidence article a").count() == len(family["artists"])
+    visit("amplificadores/hiwatt-jupiter", "Hiwatt Jupiter 320")
+    expect(page.locator("main")).to_contain_text("Nenhuma associação comprovada")
+    visit("timbre/ff-ov2", "FF OV2")
+    page.get_by_role("link", name="Consultar amplificador de referência").click()
+    expect(page.get_by_role("heading", level=1)).to_have_text("Vox AC30")
     for artist in site["artists"]:
         visit("banda/" + artist["id"], artist["name"])
         assert page.locator(".card").count() == len(artist["reference_tracks"])
@@ -92,4 +128,4 @@ with sync_playwright() as playwright:
     expect(page.get_by_role("heading", level=1)).to_have_text("Falha ao carregar o catálogo")
     assert not errors, errors
     browser.close()
-print("PASS — 4 larguras, 19 bandas, 40 fichas e receitas, filtros, teclado e falha de carga.")
+print("PASS — 4 larguras, 20 referências / 30 amps, 19 bandas, 40 fichas e receitas, filtros, teclado e falha de carga.")

@@ -46,3 +46,11 @@ Os 17 anteriores continuam com suas versões/geradores próprios. Os arquivos bi
 Na raiz do repositório, execute `python3 -m http.server 3000 --bind 127.0.0.1` e abra `http://127.0.0.1:3000/` no navegador. O catálogo é estático e lê os JSONs versionados em `data/`. Cada ficha oferece a receita pública do banco e o histórico técnico. As ilustrações de amplificador, caixas, pedais e controles foram desenhadas para este projeto e seguem a licença do repositório.
 
 Execute `python3 tools/validate_site_catalog.py` para verificar o contrato dos dados. Com Playwright para Python e Chromium disponíveis, execute `python3 tools/test_site_ui.py http://127.0.0.1:3000/` com o servidor ativo. Para incluir a auditoria de acessibilidade, acrescente `--axe /caminho/para/axe.min.js` (axe-core 4.10.3). A opção `--screenshots DIRETORIO` captura a página inicial em desktop e celular.
+
+### Biblioteca de referências AMP (v0.1)
+
+Na navegação, **Amplificadores** agrupa os 30 códigos de fábrica (25 guitarra, 5 baixo) em 20 fichas documentais. A seção permite pesquisa por marca, código MOSAIC, artista ou perfil sonoro; filtros por instrumento e marca; e ligação de cada ficha aos presets candidatos que usam seus códigos. O guia de escolha apresenta hipóteses de aplicação, não presets aprovados.
+
+- [Dados da biblioteca](data/amp-library-v0.1.json): correspondência com o manual, fontes de equipamentos/artistas e graus de certeza.
+- [Documentação e critérios](docs/amp-library-v0.1.md)
+- Desenhos vetoriais originais em [site/amp-library.js](site/amp-library.js). Sem fotografias, recursos externos ou arquivos proprietários.
