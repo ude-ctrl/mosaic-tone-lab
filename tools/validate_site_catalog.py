@@ -22,3 +22,14 @@ for p in d['presets']:
   assert all(k['name'] not in ('Presence','Master') for k in b['knobs'])
  assert set(p['artists'])=={a['id'] for a in d['artists'] if any(t['preset_id']==p['id'] for t in a['reference_tracks'])}
 print('PASS 40 unique presets, 19 artists, 57 links, 8 multiuse, known ranges, 30 amps/30 cabs')
+
+library=json.loads((root/'data/amp-library-v0.1.json').read_text())
+families=library['families']
+assert len(families)==20 and len({f['id'] for f in families})==20
+assert [s for f in families for s in f['slots']]==[a['name'] for a in manual['amps']]
+assert sum(len(f['slots']) for f in families if f['instrument']=='Guitarra')==25
+assert sum(len(f['slots']) for f in families if f['instrument']=='Contrabaixo')==5
+assert all(a['source'].startswith('https://') and a['relation'] in ('Modelo','Família','Variante relacionada') for f in families for a in f['artists'])
+assert all(f['artists'] or f['certainty']=='só manual' for f in families)
+assert next(f for f in families if f['id']=='hiwatt-jupiter')['artists']==[]
+print('PASS 20 referências, 30 códigos na ordem do manual, 25 guitarra / 5 contrabaixo, fontes e incertezas')
