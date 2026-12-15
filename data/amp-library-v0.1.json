@@ -1,0 +1,584 @@
+{
+  "version": "0.1",
+  "manual": "Manual oficial LIVTRA MOSAIC, seção AMP; nomes e ordem confirmados no inventário técnico do projeto.",
+  "source_url": "https://www.livtramusic.com/downloads",
+  "caveat": "As variantes numeradas são diferentes modelagens do pré-amplificador segundo o manual, que não identifica canais, revisões ou regulagens. Os perfis e sugestões se referem aos equipamentos reais e são hipóteses de aplicação na MOSAIC, não resultados auditivos. Artistas são exemplos históricos, não afirmações de uso atual ou reprodução exata do timbre.",
+  "families": [
+    {
+      "id": "bogner-ecstasy",
+      "brand": "Bogner",
+      "reference": "Ecstasy (XTC)",
+      "slots": [
+        "BogXTC1",
+        "BogXTC2"
+      ],
+      "instrument": "Guitarra",
+      "art": "bogner",
+      "character": "Saturação encorpada, médios expressivos e harmônicos abundantes; potencial para sustain musical.",
+      "uses": [
+        "Creamy Overdrive",
+        "Hard Rock",
+        "Lead"
+      ],
+      "artists": [
+        {
+          "names": "Steve Vai",
+          "relation": "Modelo",
+          "note": "Ecstasy documentado no equipamento das turnês de Sex & Religion (1993) e Fire Garden.",
+          "source": "https://www.vai.com/sr-gear/"
+        }
+      ],
+      "notes": "",
+      "certainty": "documentado"
+    },
+    {
+      "id": "engl-powerball",
+      "brand": "ENGL",
+      "reference": "Powerball E645",
+      "slots": [
+        "ENGP1",
+        "ENGP2"
+      ],
+      "instrument": "Guitarra",
+      "art": "engl",
+      "character": "Ganho elevado, graves firmes e ataque focado; candidato a riffs precisos e pesados.",
+      "uses": [
+        "High Gain",
+        "Lead"
+      ],
+      "artists": [
+        {
+          "names": "Marty Friedman (ex-Megadeth)",
+          "relation": "Família",
+          "note": "Entrevista identifica o uso de um Powerball, sem especificar a revisão E645.",
+          "source": "https://www.premierguitar.com/artists/marty-friedman-back-with-brutality"
+        }
+      ],
+      "notes": "",
+      "certainty": "documentado"
+    },
+    {
+      "id": "fender-bassman",
+      "brand": "Fender",
+      "reference": "’59 Bassman",
+      "slots": [
+        "Fd59Bm"
+      ],
+      "instrument": "Guitarra",
+      "art": "bassman",
+      "character": "Limpo quente e dinâmico, médios naturais e saturação progressiva quando exigido.",
+      "uses": [
+        "Clean quente",
+        "Edge of Breakup",
+        "Classic Crunch"
+      ],
+      "artists": [
+        {
+          "names": "Buddy Guy, Bruce Springsteen, Jimmie Vaughan",
+          "relation": "Família",
+          "note": "Usaram Bassman; o ano e o circuito exatos não são fixados por essa referência.",
+          "source": "https://www.vintageguitar.com/34259/history-of-the-fender-bassman/amp/"
+        },
+        {
+          "names": "Rory Gallagher",
+          "relation": "Família",
+          "note": "Relatou uso de Bassman tweed, não necessariamente o ’59.",
+          "source": "https://www.guitarplayer.com/guitarists/rory-gallagher-talks-the-blues-in-a-1978-Guitar-Player-cover-story"
+        },
+        {
+          "names": "Mike McCready (Pearl Jam)",
+          "relation": "Família",
+          "note": "Usou Bassman para clean; o rig de 2013 identifica uma versão blonde de 1963, não o ’59.",
+          "source": "https://www.premierguitar.com/artists/interview-mike-mccready-on-mad-season-reissue-and-new-pearl-jam"
+        }
+      ],
+      "notes": "",
+      "certainty": "documentado"
+    },
+    {
+      "id": "fender-blackface",
+      "brand": "Fender",
+      "reference": "’65 Blackface (provável Twin Reverb)",
+      "slots": [
+        "Fd65Dk"
+      ],
+      "instrument": "Guitarra",
+      "art": "blackface",
+      "character": "Limpo brilhante com bastante headroom, graves amplos e médios relativamente recuados.",
+      "uses": [
+        "Clean quente",
+        "Clean cristalino",
+        "Clean Ambient"
+      ],
+      "artists": [
+        {
+          "names": "Kurt Cobain (Nirvana)",
+          "relation": "Família",
+          "note": "Twin Reverb documentado em In Utero; o equipamento citado era uma versão posterior, não um ’65.",
+          "source": "https://www.guitarworld.com/features/nirvana-super-fuzz-big-muff"
+        },
+        {
+          "names": "Johnny Winter e Rick Derringer",
+          "relation": "Família",
+          "note": "Uso de combos Twin relatado; ano/circuito não especificado.",
+          "source": "https://origin.line6.com/data/6/0a0643391683555d3aa9aab48b/application/pdf/Model%20Packs%20Handbook%20%28%20Rev%20D%29.pdf"
+        }
+      ],
+      "notes": "O manual nomeia Fender 65 Darkface sem identificar Twin Reverb. A associação é provável, apoiada no gabinete FdTR212 do próprio inventário, não uma confirmação da Livtra.",
+      "certainty": "provável"
+    },
+    {
+      "id": "hiwatt-dr103",
+      "brand": "Hiwatt",
+      "reference": "DR103 Custom 100",
+      "slots": [
+        "Hiw103"
+      ],
+      "instrument": "Guitarra",
+      "art": "hiwatt",
+      "character": "Limpo firme, amplo headroom e definição; plataforma para drive e fuzz.",
+      "uses": [
+        "Clean cristalino",
+        "Clean Ambient",
+        "Edge of Breakup"
+      ],
+      "artists": [
+        {
+          "names": "David Gilmour (Pink Floyd)",
+          "relation": "Modelo",
+          "note": "DR103 identificado no histórico de equipamento.",
+          "source": "https://hiwatt.org/HiwattStory/index-10.html"
+        },
+        {
+          "names": "Pete Townshend (The Who)",
+          "relation": "Modelo",
+          "note": "Associado ao DR103 no histórico de modelagem da Line 6.",
+          "source": "https://l6c-acdn2.line6.net/data/6/0a060b316ac34f0593d2ca219/application/pdf/PODxt%20Live%20Manual%20-%20Version%203%20%28%20Rev%20C%29.pdf"
+        }
+      ],
+      "notes": "",
+      "certainty": "documentado"
+    },
+    {
+      "id": "marshall-dsl50",
+      "brand": "Marshall",
+      "reference": "JCM2000 DSL50",
+      "slots": [
+        "MarDSL1",
+        "MarDSL2"
+      ],
+      "instrument": "Guitarra",
+      "art": "dsl",
+      "character": "Versatilidade britânica: limpo, crunch e drive de maior ganho.",
+      "uses": [
+        "Classic Crunch",
+        "Hard Rock",
+        "Rock alternativo"
+      ],
+      "artists": [
+        {
+          "names": "Jeff Beck",
+          "relation": "Modelo",
+          "note": "JCM2000 DSL50 documentado em entrevista e descrição do rig.",
+          "source": "https://guitar.com/features/hot-rod-hero-jeff-beck-cars-guitars/"
+        }
+      ],
+      "notes": "",
+      "certainty": "documentado"
+    },
+    {
+      "id": "marshall-jcm800",
+      "brand": "Marshall",
+      "reference": "JCM800",
+      "slots": [
+        "Mar8001",
+        "Mar8002"
+      ],
+      "instrument": "Guitarra",
+      "art": "jcm",
+      "character": "Médios incisivos, drive rasgado e ataque direto; referência de rock pesado clássico.",
+      "uses": [
+        "Classic Crunch",
+        "Hard Rock",
+        "Lead"
+      ],
+      "artists": [
+        {
+          "names": "Zakk Wylde (Ozzy Osbourne/Black Label Society), Kerry King e Jeff Hanneman (Slayer)",
+          "relation": "Família",
+          "note": "A Marshall identifica o JCM800 2203 no equipamento desses guitarristas.",
+          "source": "https://www.marshall.com/dz/en/backstage/history-of/the-amps-that-changed-music-jcm800"
+        }
+      ],
+      "notes": "Slash é referência sonora de hard rock, mas o timbre de Appetite for Destruction foi associado a Marshalls modificados; não se deve atribuí-lo automaticamente a um JCM800 de fábrica.",
+      "certainty": "documentado",
+      "notes_source": "https://guitar.com/features/artist-rigs/the-gear-used-by-slash-guns-n-roses-appetite-for-destruction/"
+    },
+    {
+      "id": "mesa-rectifier",
+      "brand": "Mesa/Boogie",
+      "reference": "Rectifier",
+      "slots": [
+        "MesR1",
+        "MesR2",
+        "MesR3"
+      ],
+      "instrument": "Guitarra",
+      "art": "mesa",
+      "character": "Drive denso, graves volumosos e textura agressiva, útil para rock alternativo e metal.",
+      "uses": [
+        "Rock alternativo",
+        "Hard Rock",
+        "High Gain"
+      ],
+      "artists": [
+        {
+          "names": "Dave Grohl (Foo Fighters)",
+          "relation": "Família",
+          "note": "Dual/Triple Rectifier citados pelo músico ao descrever The Colour and the Shape.",
+          "source": "https://www.groundguitar.com/dave-grohl-gear/dave-grohls-mesa-boogie-dual-rectifier/"
+        },
+        {
+          "names": "Munky (Korn)",
+          "relation": "Família",
+          "note": "Referência da página oficial do Triple Rectifier.",
+          "source": "https://legacy.mesaboogie.com/amplifiers/electric/rectifier-series/triple-rectifier/index.html"
+        },
+        {
+          "names": "Mark Tremonti (Creed/Alter Bridge)",
+          "relation": "Família",
+          "note": "Uso de Triple Rectifier confirmado pela marca.",
+          "source": "https://subway.mesaboogie.com/artist/mark-tremonti.html"
+        }
+      ],
+      "notes": "O manual não especifica Dual versus Triple Rectifier nem revisões ou canais para as três variantes.",
+      "certainty": "documentado"
+    },
+    {
+      "id": "orange-or120",
+      "brand": "Orange",
+      "reference": "Graphic OR120",
+      "slots": [
+        "OgG120"
+      ],
+      "instrument": "Guitarra",
+      "art": "orange",
+      "character": "Saturação espessa, médios marcantes e textura granulada; rock setentista e stoner.",
+      "uses": [
+        "Classic Crunch",
+        "Edge of Breakup",
+        "Hard Rock"
+      ],
+      "artists": [
+        {
+          "names": "Jimmy Page (Led Zeppelin), Peter Green (Fleetwood Mac), Paul Kossoff (Free)",
+          "relation": "Modelo",
+          "note": "OR120 reconhecível em registros de época segundo a MusicRadar.",
+          "source": "https://www.musicradar.com/how-to/how-to-get-classic-orange-or120-tones-using-guitar-modelling"
+        }
+      ],
+      "notes": "",
+      "certainty": "documentado"
+    },
+    {
+      "id": "peavey-5150",
+      "brand": "Peavey",
+      "reference": "5150",
+      "slots": [
+        "Pey51501",
+        "Pey51502"
+      ],
+      "instrument": "Guitarra",
+      "art": "5150",
+      "character": "Ganho elevado, harmônicos densos e compressão; ataque e sustain para hard rock e metal.",
+      "uses": [
+        "Hard Rock",
+        "High Gain",
+        "Lead"
+      ],
+      "artists": [
+        {
+          "names": "Eddie Van Halen",
+          "relation": "Modelo",
+          "note": "5150 signature da Peavey lançado em 1992.",
+          "source": "https://www.uaudio.com/blogs/ua/the-history-of-the-peavey-5150"
+        }
+      ],
+      "notes": "Não confundir o Peavey 5150 original com a série EVH 5150 III.",
+      "certainty": "documentado"
+    },
+    {
+      "id": "peavey-6505",
+      "brand": "Peavey",
+      "reference": "6505",
+      "slots": [
+        "Pey6505"
+      ],
+      "instrument": "Guitarra",
+      "art": "6505",
+      "character": "Descendente do 5150 original, saturação intensa e definição para metal moderno.",
+      "uses": [
+        "High Gain",
+        "Lead"
+      ],
+      "artists": [
+        {
+          "names": "Trivium, Machine Head, Bullet For My Valentine",
+          "relation": "Família",
+          "note": "A marca cita essas bandas na família 6505.",
+          "source": "https://peavey.com/blogs/peavey-monitor-blog/peavey-6505-plus-112-guitar-amplifier-voted-best-new-amp-of-2010"
+        },
+        {
+          "names": "Andy Sneap",
+          "relation": "Família",
+          "note": "Listado pela Peavey na série 6505.",
+          "source": "https://peavey.com/pages/artists"
+        }
+      ],
+      "notes": "",
+      "certainty": "documentado"
+    },
+    {
+      "id": "randall-t2",
+      "brand": "Randall",
+      "reference": "T2",
+      "slots": [
+        "RanT21",
+        "RanT22"
+      ],
+      "instrument": "Guitarra",
+      "art": "randall",
+      "character": "Amplificação híbrida, ataque agressivo, adequada a riffs pesados.",
+      "uses": [
+        "High Gain"
+      ],
+      "artists": [
+        {
+          "names": "Gus G. (Firewind/ex-Ozzy Osbourne)",
+          "relation": "Variante relacionada",
+          "note": "O modelo signature Heaven & Hell é derivado do T2; não equivale ao T2 padrão.",
+          "source": "https://blabbermouth.net/news/firewind-namm-schedule-announced"
+        }
+      ],
+      "notes": "",
+      "certainty": "documentado"
+    },
+    {
+      "id": "roland-jc120",
+      "brand": "Roland",
+      "reference": "JC-120 Jazz Chorus",
+      "slots": [
+        "RoJC120"
+      ],
+      "instrument": "Guitarra",
+      "art": "roland",
+      "character": "Transistorizado, limpo transparente, agudos definidos; base para chorus e ambiência.",
+      "uses": [
+        "Clean cristalino",
+        "Clean Ambient"
+      ],
+      "artists": [
+        {
+          "names": "Andy Summers (The Police)",
+          "relation": "Modelo",
+          "note": "Depoimento do artista na Roland sobre seu uso do JC-120.",
+          "source": "https://www.roland.com/global/promos/jc_40_years/andy_summers/"
+        },
+        {
+          "names": "Wes Borland (Limp Bizkit)",
+          "relation": "Modelo",
+          "note": "Identificado no histórico publicado pela Roland.",
+          "source": "https://articles.roland.com/roland-jc-120-the-clean-sound-revolution/"
+        },
+        {
+          "names": "James Hetfield (Metallica)",
+          "relation": "Modelo",
+          "note": "JC-120 associado aos timbres limpos de Hetfield.",
+          "source": "https://www.loudersound.com/features/how-to-sound-like-metallicas-james-hetfield"
+        }
+      ],
+      "notes": "",
+      "certainty": "documentado"
+    },
+    {
+      "id": "soldano-slo100",
+      "brand": "Soldano",
+      "reference": "SLO-100",
+      "slots": [
+        "SLO1001",
+        "SLO1002",
+        "SLO1003"
+      ],
+      "instrument": "Guitarra",
+      "art": "soldano",
+      "character": "Saturação cremosa e harmônica, sustain e articulação; também permite sons limpos e crunch no amp real.",
+      "uses": [
+        "Creamy Overdrive",
+        "Hard Rock",
+        "Lead"
+      ],
+      "artists": [
+        {
+          "names": "Gary Moore, Eric Clapton, Mark Knopfler, Warren Haynes, Mick Mars (Mötley Crüe)",
+          "relation": "Modelo",
+          "note": "Uso do SLO-100 documentado pelo fabricante.",
+          "source": "https://www.soldano.com/products/classic/amplifiers/slo-100-rack/"
+        }
+      ],
+      "notes": "",
+      "certainty": "documentado"
+    },
+    {
+      "id": "vox-ac30",
+      "brand": "Vox",
+      "reference": "AC30",
+      "slots": [
+        "VXAC30"
+      ],
+      "instrument": "Guitarra",
+      "art": "vox",
+      "character": "Brilho britânico, dinâmica e compressão progressiva; crunch musical.",
+      "uses": [
+        "Clean Ambient",
+        "Edge of Breakup",
+        "Classic Crunch"
+      ],
+      "artists": [
+        {
+          "names": "Brian May (Queen), Chris Shiflett (Foo Fighters)",
+          "relation": "Modelo",
+          "note": "Depoimentos no site oficial da Vox sobre o AC30.",
+          "source": "https://voxamps.com/en-gb/"
+        },
+        {
+          "names": "Rory Gallagher",
+          "relation": "Modelo",
+          "note": "Uso declarado em entrevista à Guitar Player.",
+          "source": "https://www.guitarplayer.com/guitarists/rory-gallagher-talks-the-blues-in-a-1978-Guitar-Player-cover-story"
+        }
+      ],
+      "notes": "",
+      "certainty": "documentado"
+    },
+    {
+      "id": "ampeg-svtvr",
+      "brand": "Ampeg",
+      "reference": "SVT-VR",
+      "slots": [
+        "ApSVTVR"
+      ],
+      "instrument": "Contrabaixo",
+      "art": "svtvr",
+      "character": "Referência de baixo valvulado vintage, graves com corpo e médios marcantes.",
+      "uses": [
+        "Baixo limpo",
+        "Baixo saturado"
+      ],
+      "artists": [
+        {
+          "names": "Jon Button (The Who), Aden Bubeck",
+          "relation": "Modelo",
+          "note": "SVT-VR listado pela Ampeg nos equipamentos desses baixistas.",
+          "source": "https://ampeg.com/artists/"
+        }
+      ],
+      "notes": "",
+      "certainty": "documentado"
+    },
+    {
+      "id": "ampeg-svtcl",
+      "brand": "Ampeg",
+      "reference": "SVT-CL Classic",
+      "slots": [
+        "ApSVTCL"
+      ],
+      "instrument": "Contrabaixo",
+      "art": "svtcl",
+      "character": "Graves robustos e presença em conjunto; referência valvulada de baixo.",
+      "uses": [
+        "Baixo limpo",
+        "Baixo saturado"
+      ],
+      "artists": [
+        {
+          "names": "Hunter Burgan (AFI), Juan Calleros (Maná)",
+          "relation": "Modelo",
+          "note": "SVT-CL identificado pela Ampeg.",
+          "source": "https://ampeg.com/artists/"
+        }
+      ],
+      "notes": "",
+      "certainty": "documentado"
+    },
+    {
+      "id": "ashdown-abm900",
+      "brand": "Ashdown",
+      "reference": "ABM 900 EVO II",
+      "slots": [
+        "Adn900"
+      ],
+      "instrument": "Contrabaixo",
+      "art": "ashdown",
+      "character": "Base de baixo de grande corpo com possibilidade de textura valvulada.",
+      "uses": [
+        "Baixo limpo",
+        "Baixo saturado"
+      ],
+      "artists": [
+        {
+          "names": "Mark Briscoe",
+          "relation": "Modelo",
+          "note": "Depoimento direto na Ashdown sobre seu ABM EVO II 900.",
+          "source": "https://ashdownmusic.com/pages/mark-briscoe"
+        },
+        {
+          "names": "Martin Blunt (The Charlatans)",
+          "relation": "Modelo",
+          "note": "Modelo identificado em apresentação de Come Home Baby.",
+          "source": "https://equipboard.com/items/ashdown-engineering-abm-900-evo-ii"
+        }
+      ],
+      "notes": "",
+      "certainty": "documentado"
+    },
+    {
+      "id": "hiwatt-jupiter",
+      "brand": "Hiwatt",
+      "reference": "Jupiter 320",
+      "slots": [
+        "Hiw320"
+      ],
+      "instrument": "Contrabaixo",
+      "art": "unknown",
+      "character": "Identidade sonora independente ainda não confirmada.",
+      "uses": [],
+      "artists": [],
+      "notes": "O nome consta no manual. Não foi localizada confirmação independente do equipamento real ou de artistas que o utilizem; desenho conceitual sem pretensão de reconstrução.",
+      "certainty": "só manual"
+    },
+    {
+      "id": "marshall-super-bass",
+      "brand": "Marshall",
+      "reference": "Super Bass",
+      "slots": [
+        "MarSup"
+      ],
+      "instrument": "Contrabaixo",
+      "art": "superbass",
+      "character": "Timbre britânico de baixo, potencial de saturação áspera e médios fortes.",
+      "uses": [
+        "Baixo saturado"
+      ],
+      "artists": [
+        {
+          "names": "Lemmy Kilmister (Motörhead)",
+          "relation": "Família",
+          "note": "A Marshall baseou seu signature em um Super Bass 1992 do acervo do músico; 1992 é o número do modelo.",
+          "source": "https://www.fullcompass.com/common/files/13867-LemmyAmplifierHeadBrochure.pdf"
+        }
+      ],
+      "notes": "",
+      "certainty": "documentado"
+    }
+  ]
+}
