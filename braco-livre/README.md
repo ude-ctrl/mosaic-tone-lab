@@ -1,6 +1,6 @@
 # Braço Livre
 
-Área de estudo de guitarra e violão do Mosaic Tone Lab. O músico poderá relacionar o que toca no braço às notas da escala e aos acordes da base.
+Protótipo de estudo de guitarra e violão para a plataforma universal que reunirá Tone Lab e Pratic Lab. O músico poderá relacionar o que toca no braço às notas da escala e aos acordes da base.
 
 ## Estado em 23 de dezembro de 2026
 
@@ -14,9 +14,9 @@ A V20 e o Estúdio de Solos são protótipos independentes. O fundador incluiu n
 - [EI-001 · Arquitetura e integração](Braco_Livre_EI01_Contexto_v1.0.md)
 - [SD-001 · Áudio e sincronismo](Braco_Livre_SD01_Contexto_v1.0.md)
 
-## Proposta de unificação
+## Direção aprovada para a unificação
 
-- [Um site para escolher o timbre e praticar](DE-01/Unificacao.md) · nomes em discussão e primeiro percurso para testar.
+- [Um site para escolher o timbre e praticar](DE-01/Unificacao.md) · Tone Lab e Pratic Lab são os nomes preferidos das áreas. A marca principal segue em aberto.
 
 ## Estudo de viabilidade
 
