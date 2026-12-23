@@ -63,7 +63,7 @@ const Lab = (() => {
   // Diferença quadrática normalizada pelo acumulado (YIN), com interpolação local.
   function detector(rate){
     const stride=Math.max(1,Math.floor(rate/12000));
-    const sr=rate/stride, max=Math.ceil(sr/72), min=Math.max(2,Math.floor(sr/1150));
+    const sr=rate/stride, max=Math.ceil(sr/72), min=Math.max(2,Math.floor(sr/1400));
     const cost=new Float64Array(max+2);
     return function pitch(wave){
       const count=Math.floor(wave.length/stride)-max-2;
@@ -83,22 +83,27 @@ const Lab = (() => {
         const freq=sr/(lag-1+(den?(a-c)/den:0));
         const exact=69+12*Math.log2(freq/440);
         const midi=Math.round(exact);
-        if(!Number.isFinite(exact)||midi<39||midi>84)return null;
+        if(!Number.isFinite(exact)||midi<39||midi>88)return null;
         return {midi,cents:Math.round((exact-midi)*100),freq};
       }
       return null;
     };
   }
-  function tracker(){
-    let last=null,stable=0,emitted=null,silentAt=null;
-    return (p,quiet,now)=>{
+  function tracker(fast=false){
+    let last=null,stable=0,emitted=null,silentAt=null,prevLevel=0,lastAttack=-Infinity;
+    return (p,quiet,now,level=0)=>{
+      // Detect a second pick after a distinct trough, even without digital silence.
+      if(fast && !quiet && prevLevel>0 && level>prevLevel*2.6 && level>.011 && now-lastAttack>105){
+        emitted=null;stable=0;
+      }
+      prevLevel=level;
       if(quiet){
         if(silentAt===null)silentAt=now;
-        if(now-silentAt>65)emitted=null;
+        if(now-silentAt>(fast?28:65))emitted=null;
       }else silentAt=null;
       if(!p||quiet||Math.abs(p.cents)>43){stable=0;last=null;return null}
       if(last!==p.midi){last=p.midi;stable=0}
-      if(++stable>=3&&last!==emitted){emitted=last;return last}
+      if(++stable>=(fast?2:3)&&last!==emitted){lastAttack=now;emitted=last;return last}
       return null;
     };
   }
