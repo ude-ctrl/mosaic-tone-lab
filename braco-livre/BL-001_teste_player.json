@@ -1,0 +1,84 @@
+{
+  "id": "BL-001",
+  "finalidade": "Variação de teste do player, sem alteração da aula original",
+  "tom": "Dó maior",
+  "afinacao_midi_cordas_1_a_6": [
+    64,
+    59,
+    55,
+    50,
+    45,
+    40
+  ],
+  "formula": "4/4",
+  "unidade": "semínima",
+  "origem_ritmo": "definida pela Direção para o teste",
+  "bpm_referencia": 100,
+  "porcentagem_inicial": 60,
+  "eventos": [
+    {
+      "compasso": 1,
+      "acorde": "C",
+      "nota": "Mi",
+      "corda": 2,
+      "casa": 5,
+      "midi": 64,
+      "inicio_em_tempos": 0,
+      "duracao_em_tempos": 4
+    },
+    {
+      "compasso": 2,
+      "acorde": "G",
+      "nota": "Si",
+      "corda": 3,
+      "casa": 4,
+      "midi": 59,
+      "inicio_em_tempos": 4,
+      "duracao_em_tempos": 4
+    },
+    {
+      "compasso": 3,
+      "acorde": "Am",
+      "nota": "Dó",
+      "corda": 3,
+      "casa": 5,
+      "midi": 60,
+      "inicio_em_tempos": 8,
+      "duracao_em_tempos": 4
+    },
+    {
+      "compasso": 4,
+      "acorde": "F",
+      "nota": "Lá",
+      "corda": 3,
+      "casa": 2,
+      "midi": 57,
+      "inicio_em_tempos": 12,
+      "duracao_em_tempos": 4
+    }
+  ],
+  "repeticao": {
+    "inicio_inclusivo_em_tempos": 4,
+    "fim_exclusivo_em_tempos": 12,
+    "bpm_por_volta": [
+      60,
+      60,
+      60,
+      62,
+      64,
+      66,
+      66
+    ],
+    "teto_bpm": 66,
+    "duracoes_esperadas_segundos": [
+      8.0,
+      8.0,
+      8.0,
+      7.741935,
+      7.5,
+      7.272727,
+      7.272727
+    ],
+    "compasso_apos_saida": 4
+  }
+}
