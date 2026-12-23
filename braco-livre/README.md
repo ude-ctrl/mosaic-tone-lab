@@ -16,6 +16,8 @@ A V20 e o Estúdio de Solos são protótipos independentes. O fundador incluiu n
 
 ## Estudo de viabilidade
 
+- [Desafios com guitarra · Acerte a terça](DE-01/Desafios.md) · exercício manual em três fases e proposta para avaliação futura.
+
 - [Prática com guitarra e comparação de timbres](DE-01/Pratica-com-guitarra.md) · proposta de leitura de notas pelo áudio da interface, ainda sem implementação.
 
 ## Engenharia · EI-001
