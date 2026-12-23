@@ -8,6 +8,8 @@ O fundador definiu o **PraticLab** como primeira frente de desenvolvimento. Os t
 
 **[PL-001 · Estúdio de prática](PL-001/README.md)** · [Código da página](praticlab/index.html), exercícios em 12 tons, desafios, entrada de áudio e MIDI experimental. A validação com hardware e a publicação seguem pendentes.
 
+**[SD-002 · Parecer de áudio à Direção](SD-002/SD-002_Parecer_DE-01.md)** · [Ensaio de resposta](SD-002/resposta.cjs) com casos de perda de notas após a guia, repetição, acompanhamento e pontuação da versão PL-001. Validação física pendente.
+
 ## Estado em 23 de dezembro de 2026
 
 A V20 e o Estúdio de Solos são protótipos independentes. O fundador incluiu no escopo o player de tablaturas com avanço, repetição de trechos e velocidade ajustável. A Direção recebeu o diagnóstico musical e os ensaios de áudio. A Engenharia concluiu o diagnóstico EI-001 e verificou os dois P0 em cópia experimental. A revisão da Direção e a integração continuam pendentes.
