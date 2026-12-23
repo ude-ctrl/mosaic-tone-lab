@@ -16,7 +16,7 @@ A V20 e o Estúdio de Solos são protótipos independentes. O fundador incluiu n
 
 ## Direção aprovada para a unificação
 
-- [Um site para escolher o timbre e praticar](DE-01/Unificacao.md) · Tone Lab e Pratic Lab são os nomes preferidos das áreas. A marca principal segue em aberto.
+- [Um site para escolher o timbre e praticar](DE-01/Unificacao.md) · Tone Lab e Pratic Lab são os nomes preferidos das áreas. FretLab é a preferência inicial para a plataforma. A marca pública segue em avaliação.
 
 ## Estudo de viabilidade
 

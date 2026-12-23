@@ -6,7 +6,11 @@ A plataforma será universal para guitarristas e violonistas. A escolha do equip
 
 ## Identidade
 
-O fundador indicou **Tone Lab** e **Pratic Lab** como nomes preferidos das duas áreas. Usar essa grafia nos primeiros estudos de navegação. A marca principal permanece em aberto. Braço Livre continua identificando o protótipo V20 e sua pasta no repositório. As referências históricas a Mosaic Tone Lab permanecem válidas para o catálogo atual.
+O fundador indicou **Tone Lab** e **Pratic Lab** como nomes preferidos das duas áreas. Usar essa grafia nos primeiros estudos de navegação. O fundador indicou **FretLab** como nome preferido para a plataforma. A escolha da marca pública permanece em aberto. Braço Livre continua identificando o protótipo V20 e sua pasta no repositório. As referências históricas a Mosaic Tone Lab permanecem válidas para o catálogo atual.
+
+### FretLab · verificação preliminar de 23/12/2026
+
+A Direção recomenda reservar FretLab para uso interno enquanto se avalia uma identidade pública distinta. Há produtos com esse nome para o mesmo público. O [FretLab](https://fretlab.app/) oferece prática de guitarra com ajuste de velocidade e repetição de trechos. O [AGS FretLab](https://www.alienguitarsecrets.com.au/free-scale-finder) reúne escalas e acordes no braço interativo. As funções coincidem com parte da proposta do Pratic Lab, o que pode confundir músicos ao procurar a plataforma. A consulta verificou usos públicos. A disponibilidade para registro de marca não foi avaliada.
 
 ## Navegação proposta
 
