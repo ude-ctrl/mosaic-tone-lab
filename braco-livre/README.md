@@ -4,7 +4,7 @@
 
 ## Estado em 23 de dezembro de 2026
 
-A V20 e o Estúdio de Solos são protótipos independentes. O fundador incluiu no escopo o player de tablaturas com avanço, repetição de trechos e velocidade ajustável. A integração continua pendente. A Direção recebeu o diagnóstico musical e os ensaios de áudio. A entrega de Engenharia está pendente.
+A V20 e o Estúdio de Solos são protótipos independentes. O fundador incluiu no escopo o player de tablaturas com avanço, repetição de trechos e velocidade ajustável. A Direção recebeu o diagnóstico musical e os ensaios de áudio. A Engenharia concluiu o diagnóstico EI-001 e verificou os dois P0 em cópia experimental. A revisão da Direção e a integração continuam pendentes.
 
 **[Consolidação da V21 e encaminhamento a EI-01](DE-01/Consolidacao-V21.md)** · Dois defeitos reproduzidos na V20, critérios de aceite e documentação dos agentes.
 
@@ -13,6 +13,14 @@ A V20 e o Estúdio de Solos são protótipos independentes. O fundador incluiu n
 - [TM-001 · Auditoria musical](Braco_Livre_TM01_Contexto_v1.0.md)
 - [EI-001 · Arquitetura e integração](Braco_Livre_EI01_Contexto_v1.0.md)
 - [SD-001 · Áudio e sincronismo](Braco_Livre_SD01_Contexto_v1.0.md)
+
+## Engenharia · EI-001
+
+- [Parecer e integração](EI-001/EI-001_Integracao.md) · causas, correções experimentais, relógio, dados e sequência proposta.
+- [Contrato de eventos](EI-001/EI-001_Eventos.json) · aula BL-001 e tablatura com ritmo desconhecido.
+- [Testes e limites](EI-001/EI-001_Testes.md) · [resultados isolados](EI-001/resultado.json) e [captura em navegador](EI-001/navegador.json).
+
+Em `braco-livre/`, execute `node EI-001/aceite.cjs --conferir` para comparar V20 e cópia. O teste `node DE-01/reproduzir-p0.cjs` continua reproduzindo os dois defeitos da referência. A cópia é gerada fora dos HTMLs originais.
 
 ## Protótipos preservados
 

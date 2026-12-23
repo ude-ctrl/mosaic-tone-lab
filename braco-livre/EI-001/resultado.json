@@ -1,0 +1,646 @@
+{
+  "referencia": "d02106e93c0f7a79f725420e5511252ecaa0fbe58b2d85f2448c6c99d0a76f33",
+  "experimental": "b30769026ce34e39699be8d0b99733c0f4b709f5b7ab0f6aceb823f8dbb6e7b8",
+  "verificacoes": {
+    "acordes": 336,
+    "percursos": 2412,
+    "divergenciasNasDuasVersoes": 0,
+    "diagnosticoDE01Preservado": true
+  },
+  "oitavas": {
+    "configuracoesVozes": 672,
+    "rotulos": 3432,
+    "configuracoesBaixo": 336,
+    "antes": {
+      "configuracoesComErro": 42,
+      "rotulosComErro": 61,
+      "baixosComErro": 12
+    },
+    "depois": {
+      "configuracoesComErro": 0,
+      "rotulosComErro": 0,
+      "baixosComErro": 0,
+      "alteracoesDeEventos": 0
+    },
+    "limites": [
+      "B#3",
+      "Cb4",
+      "B3",
+      "C4",
+      "B##3",
+      "Cbb4",
+      "RangeError"
+    ],
+    "exemplo": {
+      "midi": [
+        59,
+        66,
+        71,
+        75
+      ],
+      "antes": [
+        "Cb3",
+        "Gb4",
+        "Cb4",
+        "Eb5"
+      ],
+      "depois": [
+        "Cb4",
+        "Gb4",
+        "Cb5",
+        "Eb5"
+      ],
+      "baixoAntes": "Cb2 ↔ Gb3 (5ª justa)",
+      "baixoDepois": "Cb3 ↔ Gb3 (5ª justa)"
+    }
+  },
+  "transporte": [
+    {
+      "bpm": 60,
+      "antesMs": [
+        60,
+        1060,
+        1060
+      ],
+      "depoisMs": [
+        60,
+        60,
+        60
+      ],
+      "acentosNoInicio": 1,
+      "entradaNaBaseAtivaMs": 1060,
+      "novoBpm": 100,
+      "atraso": {
+        "desvioOriginalMs": 290,
+        "desvioCandidataMs": 0,
+        "esperaGlobalMs": 290
+      },
+      "atrasoInverso": {
+        "desvioOriginalMs": 290,
+        "desvioCandidataMs": 0,
+        "esperaGlobalMs": 290
+      },
+      "cenariosConferidos": [
+        "tudo",
+        "entrada",
+        "base",
+        "escala",
+        "independente",
+        "pausa",
+        "velocidade",
+        "semClique",
+        "subdivisao",
+        "metro",
+        "atraso",
+        "atrasoInverso"
+      ]
+    },
+    {
+      "bpm": 100,
+      "antesMs": [
+        60,
+        660,
+        660
+      ],
+      "depoisMs": [
+        60,
+        60,
+        60
+      ],
+      "acentosNoInicio": 1,
+      "entradaNaBaseAtivaMs": 660,
+      "novoBpm": 80,
+      "atraso": {
+        "desvioOriginalMs": 190,
+        "desvioCandidataMs": 0,
+        "esperaGlobalMs": 190
+      },
+      "atrasoInverso": {
+        "desvioOriginalMs": 190,
+        "desvioCandidataMs": 0,
+        "esperaGlobalMs": 190
+      },
+      "cenariosConferidos": [
+        "tudo",
+        "entrada",
+        "base",
+        "escala",
+        "independente",
+        "pausa",
+        "velocidade",
+        "semClique",
+        "subdivisao",
+        "metro",
+        "atraso",
+        "atrasoInverso"
+      ]
+    },
+    {
+      "bpm": 200,
+      "antesMs": [
+        60,
+        360,
+        360
+      ],
+      "depoisMs": [
+        60,
+        60,
+        60
+      ],
+      "acentosNoInicio": 1,
+      "entradaNaBaseAtivaMs": 360,
+      "novoBpm": 100,
+      "atraso": {
+        "desvioOriginalMs": 265,
+        "desvioCandidataMs": 0,
+        "esperaGlobalMs": 265
+      },
+      "atrasoInverso": {
+        "desvioOriginalMs": 265,
+        "desvioCandidataMs": 0,
+        "esperaGlobalMs": 265
+      },
+      "cenariosConferidos": [
+        "tudo",
+        "entrada",
+        "base",
+        "escala",
+        "independente",
+        "pausa",
+        "velocidade",
+        "semClique",
+        "subdivisao",
+        "metro",
+        "atraso",
+        "atrasoInverso"
+      ]
+    }
+  ],
+  "contrato": {
+    "verificacoes": 32,
+    "filas": [
+      {
+        "volta": 1,
+        "bpm": 60,
+        "evento": "bl-e2",
+        "t": 0,
+        "duracao": 4,
+        "midi": 59
+      },
+      {
+        "volta": 1,
+        "bpm": 60,
+        "evento": "bl-e3",
+        "t": 4,
+        "duracao": 4,
+        "midi": 60
+      },
+      {
+        "volta": 2,
+        "bpm": 60,
+        "evento": "bl-e2",
+        "t": 8,
+        "duracao": 4,
+        "midi": 59
+      },
+      {
+        "volta": 2,
+        "bpm": 60,
+        "evento": "bl-e3",
+        "t": 12,
+        "duracao": 4,
+        "midi": 60
+      },
+      {
+        "volta": 3,
+        "bpm": 60,
+        "evento": "bl-e2",
+        "t": 16,
+        "duracao": 4,
+        "midi": 59
+      },
+      {
+        "volta": 3,
+        "bpm": 60,
+        "evento": "bl-e3",
+        "t": 20,
+        "duracao": 4,
+        "midi": 60
+      },
+      {
+        "volta": 4,
+        "bpm": 62,
+        "evento": "bl-e2",
+        "t": 24,
+        "duracao": 3.870967741935484,
+        "midi": 59
+      },
+      {
+        "volta": 4,
+        "bpm": 62,
+        "evento": "bl-e3",
+        "t": 27.870967741935484,
+        "duracao": 3.870967741935484,
+        "midi": 60
+      },
+      {
+        "volta": 5,
+        "bpm": 64,
+        "evento": "bl-e2",
+        "t": 31.741935483870968,
+        "duracao": 3.75,
+        "midi": 59
+      },
+      {
+        "volta": 5,
+        "bpm": 64,
+        "evento": "bl-e3",
+        "t": 35.49193548387097,
+        "duracao": 3.75,
+        "midi": 60
+      },
+      {
+        "volta": 6,
+        "bpm": 66,
+        "evento": "bl-e2",
+        "t": 39.24193548387097,
+        "duracao": 3.6363636363636362,
+        "midi": 59
+      },
+      {
+        "volta": 6,
+        "bpm": 66,
+        "evento": "bl-e3",
+        "t": 42.8782991202346,
+        "duracao": 3.6363636363636362,
+        "midi": 60
+      },
+      {
+        "volta": 7,
+        "bpm": 66,
+        "evento": "bl-e2",
+        "t": 46.51466275659824,
+        "duracao": 3.6363636363636362,
+        "midi": 59
+      },
+      {
+        "volta": 7,
+        "bpm": 66,
+        "evento": "bl-e3",
+        "t": 50.151026392961874,
+        "duracao": 3.6363636363636362,
+        "midi": 60
+      }
+    ],
+    "pulsos": 56,
+    "saida": {
+      "t": 53.787390029325515,
+      "midi": 57,
+      "evento": "bl-e4"
+    },
+    "inspetor": {
+      "shapes": [
+        4,
+        0,
+        4
+      ],
+      "pitch": 11,
+      "piano": "Cb3 – Gb4 – Cb4 – Eb5",
+      "bass": "Cb2 ↔ Gb3 (5ª justa)",
+      "compatible": false,
+      "linked": false
+    },
+    "resultados": [
+      {
+        "id": "I01",
+        "tipo": "atual",
+        "observado": 0
+      },
+      {
+        "id": "I02",
+        "tipo": "atual",
+        "observado": 1
+      },
+      {
+        "id": "I03",
+        "tipo": "atual",
+        "observado": 0
+      },
+      {
+        "id": "I04",
+        "tipo": "atual",
+        "observado": 2
+      },
+      {
+        "id": "I05",
+        "tipo": "atual",
+        "observado": 1
+      },
+      {
+        "id": "I06",
+        "tipo": "atual",
+        "observado": 0
+      },
+      {
+        "id": "I07",
+        "tipo": "atual",
+        "observado": 1
+      },
+      {
+        "id": "I08",
+        "tipo": "atual",
+        "observado": 1
+      },
+      {
+        "id": "I09",
+        "tipo": "atual",
+        "observado": "E7 Am\nP.M.---\ne|----0---|\nB|----5---|\nG|-10-----|\nD|--------|\nA|--------|\nE|--------|"
+      },
+      {
+        "id": "I10",
+        "tipo": "atual",
+        "observado": "e|0-10h12p10/14\\12b14r12~x-|"
+      },
+      {
+        "id": "I11",
+        "tipo": "atual",
+        "observado": [
+          2,
+          "Parte 1",
+          false
+        ]
+      },
+      {
+        "id": "D01",
+        "tipo": "atual",
+        "observado": [
+          2,
+          true
+        ]
+      },
+      {
+        "id": "D02",
+        "tipo": "atual",
+        "observado": [
+          true,
+          "A",
+          "Repetições: 1",
+          72
+        ]
+      },
+      {
+        "id": "D03",
+        "tipo": "atual",
+        "observado": [
+          true,
+          70,
+          true
+        ]
+      },
+      {
+        "id": "D04",
+        "tipo": "atual",
+        "observado": [
+          false,
+          "",
+          {},
+          "Repetições: 1"
+        ]
+      },
+      {
+        "id": "D05",
+        "tipo": "atual",
+        "observado": true
+      },
+      {
+        "id": "D06",
+        "tipo": "atual",
+        "observado": [
+          "Intro"
+        ]
+      },
+      {
+        "id": "D07",
+        "tipo": "atual",
+        "observado": 1
+      },
+      {
+        "id": "E-BL-001",
+        "tipo": "contrato",
+        "observado": [
+          [
+            [
+              4,
+              3,
+              2,
+              5
+            ]
+          ],
+          [
+            [
+              5,
+              8,
+              3,
+              4
+            ]
+          ],
+          [
+            [
+              5,
+              13,
+              3,
+              5
+            ]
+          ],
+          [
+            [
+              5,
+              18,
+              3,
+              2
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "E-txt-02",
+        "tipo": "contrato",
+        "observado": [
+          [
+            [
+              3,
+              4,
+              3,
+              10
+            ]
+          ],
+          [
+            [
+              1,
+              7,
+              1,
+              0
+            ],
+            [
+              2,
+              7,
+              2,
+              5
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "E03",
+        "tipo": "contrato",
+        "observado": [
+          [
+            null,
+            null,
+            [
+              65
+            ]
+          ],
+          [
+            null,
+            null,
+            [
+              64,
+              64
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "E04",
+        "tipo": "contrato",
+        "observado": [
+          [
+            1,
+            0,
+            4,
+            "C",
+            64
+          ],
+          [
+            2,
+            4,
+            4,
+            "G",
+            59
+          ],
+          [
+            3,
+            8,
+            4,
+            "Am",
+            60
+          ],
+          [
+            4,
+            12,
+            4,
+            "F",
+            57
+          ]
+        ]
+      },
+      {
+        "id": "M01",
+        "tipo": "atual",
+        "observado": [
+          4,
+          0,
+          4
+        ]
+      },
+      {
+        "id": "M02",
+        "tipo": "atual",
+        "observado": [
+          11,
+          "Cb3",
+          "Cb2"
+        ]
+      },
+      {
+        "id": "M03",
+        "tipo": "atual",
+        "observado": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "M04",
+        "tipo": "contrato",
+        "observado": [
+          4,
+          3,
+          3
+        ]
+      },
+      {
+        "id": "L01",
+        "tipo": "contrato",
+        "observado": [
+          59,
+          60,
+          59,
+          60,
+          59,
+          60,
+          59,
+          60,
+          59,
+          60,
+          59,
+          60,
+          59,
+          60
+        ]
+      },
+      {
+        "id": "L02",
+        "tipo": "contrato",
+        "observado": [
+          60,
+          60,
+          60,
+          62,
+          64,
+          66,
+          66
+        ]
+      },
+      {
+        "id": "L03",
+        "tipo": "contrato",
+        "observado": [
+          4,
+          57,
+          "53.787390"
+        ]
+      },
+      {
+        "id": "L04",
+        "tipo": "modelo",
+        "observado": 1
+      },
+      {
+        "id": "L05",
+        "tipo": "modelo",
+        "observado": [
+          1,
+          0,
+          false
+        ]
+      },
+      {
+        "id": "L06",
+        "tipo": "modelo",
+        "observado": 2
+      }
+    ]
+  }
+}

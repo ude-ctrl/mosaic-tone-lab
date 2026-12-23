@@ -1,0 +1,96 @@
+<!doctype html><meta charset="utf-8"><title>EI-001 · Teste isolado</title>
+<h1>EI-001 · Teste local sem CDN</h1><pre id="saida">Preparando</pre>
+<script>
+const log={navegador:navigator.userAgent,testes:[]}
+const tab='e|----0---|\nB|----5---|\nG|-10-----|\nD|--------|\nA|--------|\nE|--------|'
+async function test(file,w,compat,bpm=60){
+ const f=document.createElement('iframe');f.width=w;f.height=760
+ const o={file,w,compat,bpm};log.testes.push(o)
+ let html=(await (await fetch('upload/'+file)).text()).replace(/<script src=[^>]*><\/script>/g,'').replace(/<link [^>]*>/g,'')
+ if(compat && w===1280 && file.startsWith('Braco')){
+  for (const [name,arg] of [['playWarmStudioNote','whenSec'],['playStudyClick','when'],['playFullBlockChord','whenSec']]){
+   const pos=html.indexOf('function '+name+'(')
+   if(pos<0)throw Error(name)
+   const j=html.indexOf('{',pos)+1
+   html=html.slice(0,j)+'window.registro.push(["'+name+'",'+arg+',audioCtx.currentTime,'+(name==='playStudyClick'?'accent':'null')+']);'+html.slice(j)
+  }
+ }
+ const hook=`<script>window.registro=[];window.errs=[];window.tailwind={};window.onerror=(m,s,l)=>errs.push([m,l]);window.mem={};Object.defineProperty(window,'localStorage',{value:{setItem:(k,v)=>mem[k]=String(v),getItem:k=>mem[k]||null}});window.nativeReplace=typeof Element.prototype.replaceChildren;if(${compat}&&!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(...a){this.textContent='';this.append(...a)};<\/script>`
+ const loaded=new Promise(r=>f.onload=r)
+ f.srcdoc=html.replace('<head>','<head>'+hook);document.body.append(f);await loaded
+ const win=f.contentWindow,d=f.contentDocument,$=id=>d.getElementById(id)
+ o.erros=win.errs;o.replace=win.nativeReplace;o.width=win.innerWidth
+ try{
+ if(file.startsWith('Braco')){
+ const ls=['studio-play-all','btn-panic-stop','studio-targets','looper-bpm-number','practice-transport','studio-independent-scale-bpm','practice-field','practice-scale-family','fb-scale-select','fb-system-select','fb-region-select','practice-neck-view','shape-next','practice-path-only','note-palette-select','chk-scale-click','btn-scale-step-next','looper-preset-select','looper-rhythm-select','system-learning-panel','studio-menu-toggle','sidebar-nav']
+ const inspect=()=>Object.fromEntries(ls.map(id=>[id,!$(id)?'ausente':!$(id).getClientRects().length?'sem caixa':win.getComputedStyle($(id)).visibility]))
+ o.controles=inspect(); o.licoes=d.querySelectorAll('.learn-only').length;o.modos=d.querySelectorAll('.studio-modes').length
+ o.alvos=Array.from(d.querySelectorAll('[data-play-target]'),e=>e.textContent)
+ o.larguraPagina=d.documentElement.scrollWidth;o.casas=d.querySelectorAll('button[data-midi]').length
+ o.menu=$('studio-menu-toggle').getAttribute('aria-expanded')
+ if($('studio-targets')){
+ $('practice-scale-options').open=true;$('practice-base-options').open=true
+ o.mais=inspect();$('fb-root-select').selectedIndex=7;$('fb-root-select').dispatchEvent(new win.Event('change',{bubbles:true}));o.tonalidade=$('hf-title-key').textContent
+ const cs=$('practice-neck-scroll');o.braco=[cs.clientWidth,cs.scrollWidth]
+ const menu=$('studio-menu-toggle');menu.click();o.menuApos=menu.getAttribute('aria-expanded')
+ if(w===1280 && compat){
+ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+ const dispatch=(el,key,code)=>el.dispatchEvent(new win.KeyboardEvent('keydown',{key,code,bubbles:true,cancelable:true}))
+ const transport=$('studio-play-all')
+ const change=(id,value)=>{$(id).value=value;$(id).dispatchEvent(new win.Event('change',{bubbles:true}))}
+ change('sound-source-select','synth')
+ change('looper-bpm-number',String(bpm))
+ const master=$('header-volume-slider'); master.value='5';master.dispatchEvent(new win.Event('input'))
+ await wait(100)
+ o.transporte=[transport.dataset.transport]
+ dispatch($('looper-bpm-number'),' ','Space');await wait(50);o.transporte.push(transport.dataset.transport)
+ dispatch(d.body,' ','Space')
+ for(let j=0;j<3;j++){
+  for(let n=0;n<24 && transport.disabled;n++)await wait(50)
+  o.transporte.push(transport.dataset.transport)
+  if(transport.disabled||transport.dataset.transport==='stopped')break
+  if(j===0){
+    for(let k=0;k<40&&!win.registro.some(e=>e[0]==='playWarmStudioNote');k++)await wait(50)
+    o.chamadas=win.registro.slice()
+  }
+  if(j<2)transport.click()
+ }
+ $('btn-panic-stop').click();o.transporte.push(transport.dataset.transport)
+ o.status=$('sound-status').textContent
+ dispatch(d.body,'ArrowRight','ArrowRight');await wait(100);o.passo=$('scale-step-readout').textContent
+ $('studio-emergency-stop').click()
+ change('fb-root-select','3');change('practice-field','minor')
+ const buttons=d.querySelectorAll('#hf-degrees-grid button')
+ const sixth=Array.from(buttons).filter(b=>b.textContent.includes('Ouvir'))[5]
+ if(sixth){
+   sixth.click()
+   await wait(60)
+   o.inspetor=[$('inspector-chord-name').textContent,$('inspector-chord-notes').textContent,$('inspector-bass-notes').textContent]
+   $('studio-emergency-stop').click()
+ }
+}
+if(w<600){d.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));o.esc=menu.getAttribute('aria-expanded')}
+ }
+ }else{
+ $('txt').value=tab;$('go').click();o.semTitulo=$('msg').textContent
+ $('txt').value='[Solo]\nC7M Bm7(b5)\n'+tab;$('go').click();o.texto=$('view').textContent;o.aberto=!$('app').hidden
+ if(compat){
+ $('ramp').checked=true;d.body.dispatchEvent(new win.KeyboardEvent('keydown',{key:'r',bubbles:true}))
+ o.rep=[$('rep').textContent,$('bpm').value];$('obs').value='ensaio A';$('obs').dispatchEvent(new win.Event('input'))
+ $('obs').dispatchEvent(new win.KeyboardEvent('keydown',{key:'r',bubbles:true}));o.repEditando=$('rep').textContent
+ $('back').click()
+ const dt=new win.DataTransfer();dt.items.add(new win.File(['[Solo]\r\nE7 Am\r\n'+tab],'outro.txt',{type:'text/plain'}))
+ $('file').files=dt.files
+ await $('file').onchange({target:$('file')})
+ o.txt=[$('view').textContent,$('obs').value,$('rep').textContent,$('bpm').value]
+ o.gravado=win.mem
+ }
+ }
+ }catch(e){o.excecao=String(e)}
+ f.remove()
+}
+(async()=>{
+ for(let [w,compat] of [[1280,false],[1280,true],[360,true]])for(let file of ['Braco_Livre_V20.html','estudio-de-solos.html'])await test(file,w,compat)
+ for(const bpm of [60,100,200])await test('Braco_Livre_experimental.html',1280,true,bpm)
+})().catch(e=>log.erro=String(e)).finally(()=>{document.getElementById('saida').textContent=JSON.stringify(log,null,2)})
+</script>

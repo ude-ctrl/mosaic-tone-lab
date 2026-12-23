@@ -1,0 +1,339 @@
+{
+  "versao": "EI-001/1.0",
+  "natureza": "Exemplos de contrato proposto. A V20 ainda não importa estes eventos.",
+  "convencoes": {
+    "tempo": "Semínimas desde 0 na música. Duração nominal até a soltura, sem cauda. [A,B) exclui B. BPM em semínimas por minuto.",
+    "indices": "Corda 1 aguda a 6 grave. Casa 0 solta. Compasso, linha e coluna a partir de 1. Colunas em unidades UTF-16 do texto original, fim exclusivo. Intervalo de linhas inclusivo.",
+    "altura": "MIDI de início = afinacaoMidi[corda-1] + capotraste + casa relativa. Grafia científica. null = não determinado.",
+    "origem": "Texto original imutável. Coordenadas de cada token incluem espaços e barras anteriores. Ritmo herdado da música salvo substituição explícita.",
+    "execucao": "Um evento agrupa ataques. Permitir duração própria por nota e destino técnico em extensões. Manter as duas cordas mesmo em uníssono.",
+    "grade": "Sugestão separada. Não sobrescrever null até confirmar. Prévia aproximada somente por opção explícita.",
+    "identidade": "IDs ilustrativos estáveis, independentes do título. Referências da grade usam o ID do evento.",
+    "duracoes": "duracaoMusicalSeminimas representa o intervalo escrito em semínimas. duracaoAudivelMedidaSegundos é por nota, em segundos. null significa sem captura real. A cauda não altera o relógio musical.",
+    "ritmo": "A fonte desconhecida não contém duração. aproximado=true identifica somente a prévia sugerida, ainda não confirmada."
+  },
+  "musicas": [
+    {
+      "id": "BL-001",
+      "revisao": 1,
+      "titulo": "Uma nota por acorde",
+      "textoOriginal": "[Solo]\nC    G    Am   F\ne|----|----|----|----|\nB|5---|----|----|----|\nG|----|4---|5---|2---|\nD|----|----|----|----|\nA|----|----|----|----|\nE|----|----|----|----|",
+      "afinacaoMidi": [
+        64,
+        59,
+        55,
+        50,
+        45,
+        40
+      ],
+      "capotraste": 0,
+      "tonalidade": "C maior",
+      "metrica": [
+        4,
+        4
+      ],
+      "bpmReferencia": 100,
+      "ritmo": {
+        "fonte": "DE-01 BL-001",
+        "estado": "confirmado",
+        "editavel": true,
+        "aproximado": false
+      },
+      "secoes": [
+        {
+          "id": "BL-001-s1",
+          "titulo": "Solo",
+          "origem": "cabecalho",
+          "partes": [
+            {
+              "id": "BL-001-p1",
+              "nome": "Parte 1",
+              "linhas": [
+                1,
+                8
+              ],
+              "eventos": [
+                {
+                  "id": "bl-e1",
+                  "compasso": 1,
+                  "inicio": 0,
+                  "acorde": "C",
+                  "origemAcorde": {
+                    "linha": 2,
+                    "coluna": 1,
+                    "fimExclusivo": 2,
+                    "token": "C"
+                  },
+                  "funcao": "3M",
+                  "notas": [
+                    {
+                      "origem": {
+                        "linha": 4,
+                        "coluna": 3,
+                        "fimExclusivo": 4,
+                        "token": "5"
+                      },
+                      "corda": 2,
+                      "casa": 5,
+                      "midi": 64,
+                      "grafia": "E4",
+                      "tecnica": "ataque",
+                      "duracaoAudivelMedidaSegundos": null,
+                      "articulacaoConfirmada": true
+                    }
+                  ],
+                  "duracaoMusicalSeminimas": 4
+                },
+                {
+                  "id": "bl-e2",
+                  "compasso": 2,
+                  "inicio": 4,
+                  "acorde": "G",
+                  "origemAcorde": {
+                    "linha": 2,
+                    "coluna": 6,
+                    "fimExclusivo": 7,
+                    "token": "G"
+                  },
+                  "funcao": "3M",
+                  "notas": [
+                    {
+                      "origem": {
+                        "linha": 5,
+                        "coluna": 8,
+                        "fimExclusivo": 9,
+                        "token": "4"
+                      },
+                      "corda": 3,
+                      "casa": 4,
+                      "midi": 59,
+                      "grafia": "B3",
+                      "tecnica": "ataque",
+                      "duracaoAudivelMedidaSegundos": null,
+                      "articulacaoConfirmada": true
+                    }
+                  ],
+                  "duracaoMusicalSeminimas": 4
+                },
+                {
+                  "id": "bl-e3",
+                  "compasso": 3,
+                  "inicio": 8,
+                  "acorde": "Am",
+                  "origemAcorde": {
+                    "linha": 2,
+                    "coluna": 11,
+                    "fimExclusivo": 13,
+                    "token": "Am"
+                  },
+                  "funcao": "3m",
+                  "notas": [
+                    {
+                      "origem": {
+                        "linha": 5,
+                        "coluna": 13,
+                        "fimExclusivo": 14,
+                        "token": "5"
+                      },
+                      "corda": 3,
+                      "casa": 5,
+                      "midi": 60,
+                      "grafia": "C4",
+                      "tecnica": "ataque",
+                      "duracaoAudivelMedidaSegundos": null,
+                      "articulacaoConfirmada": true
+                    }
+                  ],
+                  "duracaoMusicalSeminimas": 4
+                },
+                {
+                  "id": "bl-e4",
+                  "compasso": 4,
+                  "inicio": 12,
+                  "acorde": "F",
+                  "origemAcorde": {
+                    "linha": 2,
+                    "coluna": 16,
+                    "fimExclusivo": 17,
+                    "token": "F"
+                  },
+                  "funcao": "3M",
+                  "notas": [
+                    {
+                      "origem": {
+                        "linha": 5,
+                        "coluna": 18,
+                        "fimExclusivo": 19,
+                        "token": "2"
+                      },
+                      "corda": 3,
+                      "casa": 2,
+                      "midi": 57,
+                      "grafia": "A3",
+                      "tecnica": "ataque",
+                      "duracaoAudivelMedidaSegundos": null,
+                      "articulacaoConfirmada": true
+                    }
+                  ],
+                  "duracaoMusicalSeminimas": 4
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "player": {
+        "percentualInicial": 60,
+        "intervalo": [
+          4,
+          12
+        ],
+        "modo": "finito",
+        "voltas": 7,
+        "bpmPorVolta": [
+          60,
+          60,
+          60,
+          62,
+          64,
+          66,
+          66
+        ],
+        "tetoBpm": 66,
+        "aposB": "seguir",
+        "bpmSaidaProposto": 66
+      }
+    },
+    {
+      "id": "txt-02",
+      "revisao": 1,
+      "titulo": "Uma nota por acorde",
+      "textoOriginal": "e|----0---|\r\nB|----5---|\r\nG|-10-----|\r\nD|--------|\r\nA|--------|\r\nE|--------|",
+      "afinacaoMidi": [
+        64,
+        59,
+        55,
+        50,
+        45,
+        40
+      ],
+      "capotraste": 0,
+      "tonalidade": null,
+      "metrica": null,
+      "bpmReferencia": null,
+      "ritmo": {
+        "fonte": "ausente",
+        "estado": "desconhecido",
+        "editavel": true,
+        "aproximado": true
+      },
+      "secoes": [
+        {
+          "id": "txt-02-s1",
+          "titulo": null,
+          "origem": "inferida",
+          "partes": [
+            {
+              "id": "txt-02-p1",
+              "nome": "Parte 1",
+              "linhas": [
+                1,
+                6
+              ],
+              "eventos": [
+                {
+                  "id": "txt-e1",
+                  "compasso": null,
+                  "inicio": null,
+                  "acorde": null,
+                  "origemAcorde": null,
+                  "funcao": null,
+                  "agrupamento": "coluna candidata",
+                  "notas": [
+                    {
+                      "origem": {
+                        "linha": 3,
+                        "coluna": 4,
+                        "fimExclusivo": 6,
+                        "token": "10"
+                      },
+                      "corda": 3,
+                      "casa": 10,
+                      "midi": 65,
+                      "grafia": null,
+                      "tecnica": null,
+                      "duracaoAudivelMedidaSegundos": null,
+                      "articulacaoConfirmada": false
+                    }
+                  ],
+                  "duracaoMusicalSeminimas": null
+                },
+                {
+                  "id": "txt-e2",
+                  "compasso": null,
+                  "inicio": null,
+                  "acorde": null,
+                  "origemAcorde": null,
+                  "funcao": null,
+                  "agrupamento": "coluna candidata",
+                  "notas": [
+                    {
+                      "origem": {
+                        "linha": 1,
+                        "coluna": 7,
+                        "fimExclusivo": 8,
+                        "token": "0"
+                      },
+                      "corda": 1,
+                      "casa": 0,
+                      "midi": 64,
+                      "grafia": null,
+                      "tecnica": null,
+                      "duracaoAudivelMedidaSegundos": null,
+                      "articulacaoConfirmada": false
+                    },
+                    {
+                      "origem": {
+                        "linha": 2,
+                        "coluna": 7,
+                        "fimExclusivo": 8,
+                        "token": "5"
+                      },
+                      "corda": 2,
+                      "casa": 5,
+                      "midi": 64,
+                      "grafia": null,
+                      "tecnica": null,
+                      "duracaoAudivelMedidaSegundos": null,
+                      "articulacaoConfirmada": false
+                    }
+                  ],
+                  "duracaoMusicalSeminimas": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gradeSugerida": {
+        "estado": "aproximado",
+        "editavel": true,
+        "bpmProposto": 60,
+        "confirmada": false,
+        "eventos": [
+          {
+            "id": "txt-e1",
+            "inicio": 0,
+            "duracaoMusicalSeminimas": 1
+          },
+          {
+            "id": "txt-e2",
+            "inicio": 1,
+            "duracaoMusicalSeminimas": 1
+          }
+        ],
+        "aproximado": true
+      }
+    }
+  ]
+}
