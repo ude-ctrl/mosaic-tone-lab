@@ -2,6 +2,10 @@
 
 Protótipo de estudo de guitarra e violão para a plataforma universal que reunirá Tone Lab e Pratic Lab. O músico poderá relacionar o que toca no braço às notas da escala e aos acordes da base.
 
+## Prioridade de desenvolvimento · 23/12/2026
+
+O fundador definiu o **PraticLab** como primeira frente de desenvolvimento. O foco inicial é quem quer aprender, brincar com desafios ou tocar por hobby. O Tone Lab continua na visão da plataforma. A integração entre as duas áreas virá depois.
+
 ## Estado em 23 de dezembro de 2026
 
 A V20 e o Estúdio de Solos são protótipos independentes. O fundador incluiu no escopo o player de tablaturas com avanço, repetição de trechos e velocidade ajustável. A Direção recebeu o diagnóstico musical e os ensaios de áudio. A Engenharia concluiu o diagnóstico EI-001 e verificou os dois P0 em cópia experimental. A revisão da Direção e a integração continuam pendentes.
