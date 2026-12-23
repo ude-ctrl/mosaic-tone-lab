@@ -3,11 +3,23 @@
 <script>
 const log={navegador:navigator.userAgent,testes:[]}
 const tab='e|----0---|\nB|----5---|\nG|-10-----|\nD|--------|\nA|--------|\nE|--------|'
-async function test(file,w,compat,bpm=60){
+async function test(file,w,compat,bpm=60,fonte="synth"){
  const f=document.createElement('iframe');f.width=w;f.height=760
- const o={file,w,compat,bpm};log.testes.push(o)
+ const o={file,w,compat,bpm,fonte};log.testes.push(o)
  let html=(await (await fetch('upload/'+file)).text()).replace(/<script src=[^>]*><\/script>/g,'').replace(/<link [^>]*>/g,'')
  if(compat && w===1280 && file.startsWith('Braco')){
+  // Na cópia em memória, observar o instante aceito por start() para cada fonte.
+  const assinatura='function trackSource(src,gain,channel,when,end){'
+  if(!html.includes(assinatura))throw Error('trackSource ausente')
+  html=html.replace(assinatura,assinatura+`
+    if(['chords','melody','click'].includes(channel)){
+      const start=src.start.bind(src)
+      src.start=(...args)=>{
+        const result=start(...args)
+        window.inicios.push([channel,args[0],audioCtx.currentTime,src.constructor.name])
+        return result
+      }
+    }`)
   for (const [name,arg] of [['playWarmStudioNote','whenSec'],['playStudyClick','when'],['playFullBlockChord','whenSec']]){
    const pos=html.indexOf('function '+name+'(')
    if(pos<0)throw Error(name)
@@ -15,7 +27,7 @@ async function test(file,w,compat,bpm=60){
    html=html.slice(0,j)+'window.registro.push(["'+name+'",'+arg+',audioCtx.currentTime,'+(name==='playStudyClick'?'accent':'null')+']);'+html.slice(j)
   }
  }
- const hook=`<script>window.registro=[];window.errs=[];window.tailwind={};window.onerror=(m,s,l)=>errs.push([m,l]);window.mem={};Object.defineProperty(window,'localStorage',{value:{setItem:(k,v)=>mem[k]=String(v),getItem:k=>mem[k]||null}});window.nativeReplace=typeof Element.prototype.replaceChildren;if(${compat}&&!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(...a){this.textContent='';this.append(...a)};<\/script>`
+ const hook=`<script>window.inicios=[];window.registro=[];window.errs=[];window.tailwind={};window.onerror=(m,s,l)=>errs.push([m,l]);window.mem={};Object.defineProperty(window,'localStorage',{value:{setItem:(k,v)=>mem[k]=String(v),getItem:k=>mem[k]||null}});window.nativeReplace=typeof Element.prototype.replaceChildren;if(${compat}&&!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(...a){this.textContent='';this.append(...a)};<\/script>`
  const loaded=new Promise(r=>f.onload=r)
  f.srcdoc=html.replace('<head>','<head>'+hook);document.body.append(f);await loaded
  const win=f.contentWindow,d=f.contentDocument,$=id=>d.getElementById(id)
@@ -38,7 +50,7 @@ async function test(file,w,compat,bpm=60){
  const dispatch=(el,key,code)=>el.dispatchEvent(new win.KeyboardEvent('keydown',{key,code,bubbles:true,cancelable:true}))
  const transport=$('studio-play-all')
  const change=(id,value)=>{$(id).value=value;$(id).dispatchEvent(new win.Event('change',{bubbles:true}))}
- change('sound-source-select','synth')
+ change('sound-source-select',fonte)
  change('looper-bpm-number',String(bpm))
  const master=$('header-volume-slider'); master.value='5';master.dispatchEvent(new win.Event('input'))
  await wait(100)
@@ -46,12 +58,15 @@ async function test(file,w,compat,bpm=60){
  dispatch($('looper-bpm-number'),' ','Space');await wait(50);o.transporte.push(transport.dataset.transport)
  dispatch(d.body,' ','Space')
  for(let j=0;j<3;j++){
-  for(let n=0;n<24 && transport.disabled;n++)await wait(50)
+  for(let n=0;n<160 && transport.disabled;n++)await wait(50)
   o.transporte.push(transport.dataset.transport)
   if(transport.disabled||transport.dataset.transport==='stopped')break
   if(j===0){
-    for(let k=0;k<40&&!win.registro.some(e=>e[0]==='playWarmStudioNote');k++)await wait(50)
+    const pronto=()=>['chords','melody','click'].every(ch=>win.inicios.some(e=>e[0]===ch))
+    for(let k=0;k<40&&!pronto();k++)await wait(50)
+    await wait(100)
     o.chamadas=win.registro.slice()
+    o.inicios=win.inicios.slice()
   }
   if(j<2)transport.click()
  }
@@ -91,6 +106,8 @@ if(w<600){d.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Escape',bubbles:
 }
 (async()=>{
  for(let [w,compat] of [[1280,false],[1280,true],[360,true]])for(let file of ['Braco_Livre_V20.html','estudio-de-solos.html'])await test(file,w,compat)
+ for(const bpm of [100,200])await test('Braco_Livre_V20.html',1280,true,bpm)
  for(const bpm of [60,100,200])await test('Braco_Livre_experimental.html',1280,true,bpm)
+ for(const file of ['Braco_Livre_V20.html','Braco_Livre_experimental.html'])for(const bpm of [60,100,200])await test(file,1280,true,bpm,'samples')
 })().catch(e=>log.erro=String(e)).finally(()=>{document.getElementById('saida').textContent=JSON.stringify(log,null,2)})
 </script>

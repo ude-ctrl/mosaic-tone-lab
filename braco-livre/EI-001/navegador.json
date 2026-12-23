@@ -6,6 +6,7 @@
    "w": 1280,
    "compat": false,
    "bpm": 60,
+   "fonte": "synth",
    "erros": [
     [
      "Uncaught TypeError: label.replaceChildren is not a function",
@@ -50,6 +51,7 @@
    "w": 1280,
    "compat": false,
    "bpm": 60,
+   "fonte": "synth",
    "erros": [
     [
      "Uncaught TypeError: $(...).replaceChildren is not a function",
@@ -67,6 +69,7 @@
    "w": 1280,
    "compat": true,
    "bpm": 60,
+   "fonte": "synth",
    "erros": [],
    "replace": "undefined",
    "width": 1280,
@@ -145,21 +148,113 @@
    "chamadas": [
     [
      "playFullBlockChord",
-     2.080136054421769,
-     2.020136054421769,
+     2.1585034013605444,
+     2.0985034013605444,
+     null
+    ],
+    [
+     "playWarmStudioNote",
+     3.1585034013605444,
+     3.0592290249433107,
      null
     ],
     [
      "playStudyClick",
-     3.080136054421769,
-     3.0011791383219957,
+     3.1585034013605444,
+     3.079546485260771,
      false
+    ]
+   ],
+   "inicios": [
+    [
+     "chords",
+     2.1585034013605444,
+     2.0985034013605444,
+     "OscillatorNode"
     ],
     [
-     "playWarmStudioNote",
-     3.080136054421769,
-     3.0011791383219957,
-     null
+     "chords",
+     2.1585034013605444,
+     2.0985034013605444,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     2.1585034013605444,
+     2.0985034013605444,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     2.1585034013605444,
+     2.0985034013605444,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     2.1585034013605444,
+     2.0985034013605444,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     2.1585034013605444,
+     2.0985034013605444,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     2.1585034013605444,
+     2.0985034013605444,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     2.1585034013605444,
+     2.0985034013605444,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     2.1585034013605444,
+     2.0985034013605444,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     2.1585034013605444,
+     2.0985034013605444,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     2.1585034013605444,
+     2.0985034013605444,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     2.1585034013605444,
+     2.10140589569161,
+     "OscillatorNode"
+    ],
+    [
+     "melody",
+     3.1585034013605444,
+     3.0592290249433107,
+     "OscillatorNode"
+    ],
+    [
+     "melody",
+     3.1585034013605444,
+     3.0592290249433107,
+     "OscillatorNode"
+    ],
+    [
+     "click",
+     3.1585034013605444,
+     3.079546485260771,
+     "OscillatorNode"
     ]
    ],
    "status": "Síntese leve ativa · sem amostras.",
@@ -175,6 +270,7 @@
    "w": 1280,
    "compat": true,
    "bpm": 60,
+   "fonte": "synth",
    "erros": [],
    "replace": "undefined",
    "width": 1280,
@@ -202,6 +298,7 @@
    "w": 360,
    "compat": true,
    "bpm": 60,
+   "fonte": "synth",
    "erros": [],
    "replace": "undefined",
    "width": 360,
@@ -276,6 +373,7 @@
    "w": 360,
    "compat": true,
    "bpm": 60,
+   "fonte": "synth",
    "erros": [],
    "replace": "undefined",
    "width": 360,
@@ -299,10 +397,11 @@
    }
   },
   {
-   "file": "Braco_Livre_experimental.html",
+   "file": "Braco_Livre_V20.html",
    "w": 1280,
    "compat": true,
-   "bpm": 60,
+   "bpm": 100,
+   "fonte": "synth",
    "erros": [],
    "replace": "undefined",
    "width": 1280,
@@ -381,21 +480,515 @@
    "chamadas": [
     [
      "playFullBlockChord",
-     0.2399546485260771,
-     0.18285714285714286,
+     0.24866213151927438,
+     0.18866213151927438,
      null
     ],
     [
      "playStudyClick",
-     0.2399546485260771,
+     0.8486621315192744,
+     0.7604535147392291,
+     false
+    ],
+    [
+     "playWarmStudioNote",
+     0.8486621315192744,
+     0.7691609977324263,
+     null
+    ]
+   ],
+   "inicios": [
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "click",
+     0.8486621315192744,
+     0.7604535147392291,
+     "OscillatorNode"
+    ],
+    [
+     "melody",
+     0.8486621315192744,
+     0.7691609977324263,
+     "OscillatorNode"
+    ],
+    [
+     "melody",
+     0.8486621315192744,
+     0.7691609977324263,
+     "OscillatorNode"
+    ]
+   ],
+   "status": "Síntese leve ativa · sem amostras.",
+   "passo": "Passo 1/18: G (1J (T)) · 6ª corda · casa 3 · dedo 1",
+   "inspetor": [
+    "Cb (bVI)",
+    "Cb3 – Gb4 – Cb4 – Eb5",
+    "Cb2 ↔ Gb3 (5ª justa)"
+   ]
+  },
+  {
+   "file": "Braco_Livre_V20.html",
+   "w": 1280,
+   "compat": true,
+   "bpm": 200,
+   "fonte": "synth",
+   "erros": [],
+   "replace": "undefined",
+   "width": 1280,
+   "controles": {
+    "studio-play-all": "visible",
+    "btn-panic-stop": "visible",
+    "studio-targets": "visible",
+    "looper-bpm-number": "visible",
+    "practice-transport": "sem caixa",
+    "studio-independent-scale-bpm": "sem caixa",
+    "practice-field": "visible",
+    "practice-scale-family": "visible",
+    "fb-scale-select": "sem caixa",
+    "fb-system-select": "visible",
+    "fb-region-select": "visible",
+    "practice-neck-view": "visible",
+    "shape-next": "visible",
+    "practice-path-only": "visible",
+    "note-palette-select": "visible",
+    "chk-scale-click": "sem caixa",
+    "btn-scale-step-next": "sem caixa",
+    "looper-preset-select": "visible",
+    "looper-rhythm-select": "sem caixa",
+    "system-learning-panel": "ausente",
+    "studio-menu-toggle": "visible",
+    "sidebar-nav": "visible"
+   },
+   "licoes": 0,
+   "modos": 0,
+   "alvos": [
+    "Tudo",
+    "Escala",
+    "Harmonia"
+   ],
+   "larguraPagina": 1274,
+   "casas": 84,
+   "menu": "true",
+   "mais": {
+    "studio-play-all": "visible",
+    "btn-panic-stop": "visible",
+    "studio-targets": "visible",
+    "looper-bpm-number": "visible",
+    "practice-transport": "sem caixa",
+    "studio-independent-scale-bpm": "sem caixa",
+    "practice-field": "visible",
+    "practice-scale-family": "visible",
+    "fb-scale-select": "sem caixa",
+    "fb-system-select": "visible",
+    "fb-region-select": "visible",
+    "practice-neck-view": "visible",
+    "shape-next": "visible",
+    "practice-path-only": "visible",
+    "note-palette-select": "visible",
+    "chk-scale-click": "visible",
+    "btn-scale-step-next": "visible",
+    "looper-preset-select": "visible",
+    "looper-rhythm-select": "visible",
+    "system-learning-panel": "ausente",
+    "studio-menu-toggle": "visible",
+    "sidebar-nav": "visible"
+   },
+   "tonalidade": "Sol Maior (G)",
+   "braco": [
+    950,
+    950
+   ],
+   "menuApos": "false",
+   "transporte": [
+    "stopped",
+    "stopped",
+    "playing",
+    "paused",
+    "playing",
+    "stopped"
+   ],
+   "chamadas": [
+    [
+     "playFullBlockChord",
+     0.24866213151927438,
+     0.18866213151927438,
+     null
+    ],
+    [
+     "playStudyClick",
+     0.5486621315192743,
+     0.46439909297052157,
+     false
+    ],
+    [
+     "playWarmStudioNote",
+     0.5486621315192743,
+     0.47020408163265304,
+     null
+    ]
+   ],
+   "inicios": [
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "click",
+     0.5486621315192743,
+     0.46439909297052157,
+     "OscillatorNode"
+    ],
+    [
+     "melody",
+     0.5486621315192743,
+     0.47020408163265304,
+     "OscillatorNode"
+    ],
+    [
+     "melody",
+     0.5486621315192743,
+     0.47020408163265304,
+     "OscillatorNode"
+    ]
+   ],
+   "status": "Síntese leve ativa · sem amostras.",
+   "passo": "Passo 1/18: G (1J (T)) · 6ª corda · casa 3 · dedo 1",
+   "inspetor": [
+    "Cb (bVI)",
+    "Cb3 – Gb4 – Cb4 – Eb5",
+    "Cb2 ↔ Gb3 (5ª justa)"
+   ]
+  },
+  {
+   "file": "Braco_Livre_experimental.html",
+   "w": 1280,
+   "compat": true,
+   "bpm": 60,
+   "fonte": "synth",
+   "erros": [],
+   "replace": "undefined",
+   "width": 1280,
+   "controles": {
+    "studio-play-all": "visible",
+    "btn-panic-stop": "visible",
+    "studio-targets": "visible",
+    "looper-bpm-number": "visible",
+    "practice-transport": "sem caixa",
+    "studio-independent-scale-bpm": "sem caixa",
+    "practice-field": "visible",
+    "practice-scale-family": "visible",
+    "fb-scale-select": "sem caixa",
+    "fb-system-select": "visible",
+    "fb-region-select": "visible",
+    "practice-neck-view": "visible",
+    "shape-next": "visible",
+    "practice-path-only": "visible",
+    "note-palette-select": "visible",
+    "chk-scale-click": "sem caixa",
+    "btn-scale-step-next": "sem caixa",
+    "looper-preset-select": "visible",
+    "looper-rhythm-select": "sem caixa",
+    "system-learning-panel": "ausente",
+    "studio-menu-toggle": "visible",
+    "sidebar-nav": "visible"
+   },
+   "licoes": 0,
+   "modos": 0,
+   "alvos": [
+    "Tudo",
+    "Escala",
+    "Harmonia"
+   ],
+   "larguraPagina": 1274,
+   "casas": 84,
+   "menu": "true",
+   "mais": {
+    "studio-play-all": "visible",
+    "btn-panic-stop": "visible",
+    "studio-targets": "visible",
+    "looper-bpm-number": "visible",
+    "practice-transport": "sem caixa",
+    "studio-independent-scale-bpm": "sem caixa",
+    "practice-field": "visible",
+    "practice-scale-family": "visible",
+    "fb-scale-select": "sem caixa",
+    "fb-system-select": "visible",
+    "fb-region-select": "visible",
+    "practice-neck-view": "visible",
+    "shape-next": "visible",
+    "practice-path-only": "visible",
+    "note-palette-select": "visible",
+    "chk-scale-click": "visible",
+    "btn-scale-step-next": "visible",
+    "looper-preset-select": "visible",
+    "looper-rhythm-select": "visible",
+    "system-learning-panel": "ausente",
+    "studio-menu-toggle": "visible",
+    "sidebar-nav": "visible"
+   },
+   "tonalidade": "Sol Maior (G)",
+   "braco": [
+    950,
+    950
+   ],
+   "menuApos": "false",
+   "transporte": [
+    "stopped",
+    "stopped",
+    "playing",
+    "paused",
+    "playing",
+    "stopped"
+   ],
+   "chamadas": [
+    [
+     "playFullBlockChord",
+     0.24575963718820862,
+     0.18866213151927438,
+     null
+    ],
+    [
+     "playStudyClick",
+     0.24575963718820862,
      0.18866213151927438,
      true
     ],
     [
      "playWarmStudioNote",
-     0.2399546485260771,
+     0.24575963718820862,
      0.18866213151927438,
      null
+    ]
+   ],
+   "inicios": [
+    [
+     "chords",
+     0.24575963718820862,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24575963718820862,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24575963718820862,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24575963718820862,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24575963718820862,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24575963718820862,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24575963718820862,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24575963718820862,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24575963718820862,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24575963718820862,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24575963718820862,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24575963718820862,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "click",
+     0.24575963718820862,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "melody",
+     0.24575963718820862,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "melody",
+     0.24575963718820862,
+     0.18866213151927438,
+     "OscillatorNode"
     ]
    ],
    "status": "Síntese leve ativa · sem amostras.",
@@ -411,6 +1004,7 @@
    "w": 1280,
    "compat": true,
    "bpm": 100,
+   "fonte": "synth",
    "erros": [],
    "replace": "undefined",
    "width": 1280,
@@ -489,21 +1083,113 @@
    "chamadas": [
     [
      "playFullBlockChord",
-     0.2399546485260771,
-     0.1799546485260771,
+     0.28058956916099775,
+     0.22058956916099773,
      null
     ],
     [
      "playStudyClick",
-     0.2399546485260771,
-     0.18575963718820862,
+     0.28058956916099775,
+     0.22058956916099773,
      true
     ],
     [
      "playWarmStudioNote",
-     0.2399546485260771,
-     0.18866213151927438,
+     0.28058956916099775,
+     0.22058956916099773,
      null
+    ]
+   ],
+   "inicios": [
+    [
+     "chords",
+     0.28058956916099775,
+     0.22058956916099773,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.28058956916099775,
+     0.22058956916099773,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.28058956916099775,
+     0.22058956916099773,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.28058956916099775,
+     0.22058956916099773,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.28058956916099775,
+     0.22058956916099773,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.28058956916099775,
+     0.22058956916099773,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.28058956916099775,
+     0.22058956916099773,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.28058956916099775,
+     0.22058956916099773,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.28058956916099775,
+     0.22058956916099773,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.28058956916099775,
+     0.22058956916099773,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.28058956916099775,
+     0.22058956916099773,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.28058956916099775,
+     0.22058956916099773,
+     "OscillatorNode"
+    ],
+    [
+     "click",
+     0.28058956916099775,
+     0.22058956916099773,
+     "OscillatorNode"
+    ],
+    [
+     "melody",
+     0.28058956916099775,
+     0.22058956916099773,
+     "OscillatorNode"
+    ],
+    [
+     "melody",
+     0.28058956916099775,
+     0.22058956916099773,
+     "OscillatorNode"
     ]
    ],
    "status": "Síntese leve ativa · sem amostras.",
@@ -519,6 +1205,7 @@
    "w": 1280,
    "compat": true,
    "bpm": 200,
+   "fonte": "synth",
    "erros": [],
    "replace": "undefined",
    "width": 1280,
@@ -597,24 +1284,998 @@
    "chamadas": [
     [
      "playFullBlockChord",
-     0.2399546485260771,
-     0.1799546485260771,
+     0.24866213151927438,
+     0.18866213151927438,
      null
     ],
     [
      "playStudyClick",
-     0.2399546485260771,
-     0.18575963718820862,
+     0.24866213151927438,
+     0.18866213151927438,
      true
     ],
     [
      "playWarmStudioNote",
-     0.2399546485260771,
+     0.24866213151927438,
      0.18866213151927438,
      null
     ]
    ],
+   "inicios": [
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "chords",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "click",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "melody",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ],
+    [
+     "melody",
+     0.24866213151927438,
+     0.18866213151927438,
+     "OscillatorNode"
+    ]
+   ],
    "status": "Síntese leve ativa · sem amostras.",
+   "passo": "Passo 1/18: G (1J (T)) · 6ª corda · casa 3 · dedo 1",
+   "inspetor": [
+    "Cb (bVI)",
+    "Cb4 – Gb4 – Cb5 – Eb5",
+    "Cb3 ↔ Gb3 (5ª justa)"
+   ]
+  },
+  {
+   "file": "Braco_Livre_V20.html",
+   "w": 1280,
+   "compat": true,
+   "bpm": 60,
+   "fonte": "samples",
+   "erros": [],
+   "replace": "undefined",
+   "width": 1280,
+   "controles": {
+    "studio-play-all": "visible",
+    "btn-panic-stop": "visible",
+    "studio-targets": "visible",
+    "looper-bpm-number": "visible",
+    "practice-transport": "sem caixa",
+    "studio-independent-scale-bpm": "sem caixa",
+    "practice-field": "visible",
+    "practice-scale-family": "visible",
+    "fb-scale-select": "sem caixa",
+    "fb-system-select": "visible",
+    "fb-region-select": "visible",
+    "practice-neck-view": "visible",
+    "shape-next": "visible",
+    "practice-path-only": "visible",
+    "note-palette-select": "visible",
+    "chk-scale-click": "sem caixa",
+    "btn-scale-step-next": "sem caixa",
+    "looper-preset-select": "visible",
+    "looper-rhythm-select": "sem caixa",
+    "system-learning-panel": "ausente",
+    "studio-menu-toggle": "visible",
+    "sidebar-nav": "visible"
+   },
+   "licoes": 0,
+   "modos": 0,
+   "alvos": [
+    "Tudo",
+    "Escala",
+    "Harmonia"
+   ],
+   "larguraPagina": 1274,
+   "casas": 84,
+   "menu": "true",
+   "mais": {
+    "studio-play-all": "visible",
+    "btn-panic-stop": "visible",
+    "studio-targets": "visible",
+    "looper-bpm-number": "visible",
+    "practice-transport": "sem caixa",
+    "studio-independent-scale-bpm": "sem caixa",
+    "practice-field": "visible",
+    "practice-scale-family": "visible",
+    "fb-scale-select": "sem caixa",
+    "fb-system-select": "visible",
+    "fb-region-select": "visible",
+    "practice-neck-view": "visible",
+    "shape-next": "visible",
+    "practice-path-only": "visible",
+    "note-palette-select": "visible",
+    "chk-scale-click": "visible",
+    "btn-scale-step-next": "visible",
+    "looper-preset-select": "visible",
+    "looper-rhythm-select": "visible",
+    "system-learning-panel": "ausente",
+    "studio-menu-toggle": "visible",
+    "sidebar-nav": "visible"
+   },
+   "tonalidade": "Sol Maior (G)",
+   "braco": [
+    950,
+    950
+   ],
+   "menuApos": "false",
+   "transporte": [
+    "stopped",
+    "stopped",
+    "playing",
+    "paused",
+    "playing",
+    "stopped"
+   ],
+   "chamadas": [
+    [
+     "playFullBlockChord",
+     0.27768707482993193,
+     0.21768707482993196,
+     null
+    ],
+    [
+     "playWarmStudioNote",
+     1.2776870748299318,
+     1.1784126984126984,
+     null
+    ],
+    [
+     "playStudyClick",
+     1.2776870748299318,
+     1.1987301587301586,
+     false
+    ]
+   ],
+   "inicios": [
+    [
+     "chords",
+     0.27768707482993193,
+     0.22058956916099773,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "chords",
+     0.27768707482993193,
+     0.22058956916099773,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "chords",
+     0.27768707482993193,
+     0.22058956916099773,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "chords",
+     0.27768707482993193,
+     0.22058956916099773,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "melody",
+     1.2776870748299318,
+     1.1784126984126984,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "click",
+     1.2776870748299318,
+     1.1987301587301586,
+     "OscillatorNode"
+    ]
+   ],
+   "status": "Amostras prontas · instrumentos e kit selecionado.",
+   "passo": "Passo 1/18: G (1J (T)) · 6ª corda · casa 3 · dedo 1",
+   "inspetor": [
+    "Cb (bVI)",
+    "Cb3 – Gb4 – Cb4 – Eb5",
+    "Cb2 ↔ Gb3 (5ª justa)"
+   ]
+  },
+  {
+   "file": "Braco_Livre_V20.html",
+   "w": 1280,
+   "compat": true,
+   "bpm": 100,
+   "fonte": "samples",
+   "erros": [],
+   "replace": "undefined",
+   "width": 1280,
+   "controles": {
+    "studio-play-all": "visible",
+    "btn-panic-stop": "visible",
+    "studio-targets": "visible",
+    "looper-bpm-number": "visible",
+    "practice-transport": "sem caixa",
+    "studio-independent-scale-bpm": "sem caixa",
+    "practice-field": "visible",
+    "practice-scale-family": "visible",
+    "fb-scale-select": "sem caixa",
+    "fb-system-select": "visible",
+    "fb-region-select": "visible",
+    "practice-neck-view": "visible",
+    "shape-next": "visible",
+    "practice-path-only": "visible",
+    "note-palette-select": "visible",
+    "chk-scale-click": "sem caixa",
+    "btn-scale-step-next": "sem caixa",
+    "looper-preset-select": "visible",
+    "looper-rhythm-select": "sem caixa",
+    "system-learning-panel": "ausente",
+    "studio-menu-toggle": "visible",
+    "sidebar-nav": "visible"
+   },
+   "licoes": 0,
+   "modos": 0,
+   "alvos": [
+    "Tudo",
+    "Escala",
+    "Harmonia"
+   ],
+   "larguraPagina": 1274,
+   "casas": 84,
+   "menu": "true",
+   "mais": {
+    "studio-play-all": "visible",
+    "btn-panic-stop": "visible",
+    "studio-targets": "visible",
+    "looper-bpm-number": "visible",
+    "practice-transport": "sem caixa",
+    "studio-independent-scale-bpm": "sem caixa",
+    "practice-field": "visible",
+    "practice-scale-family": "visible",
+    "fb-scale-select": "sem caixa",
+    "fb-system-select": "visible",
+    "fb-region-select": "visible",
+    "practice-neck-view": "visible",
+    "shape-next": "visible",
+    "practice-path-only": "visible",
+    "note-palette-select": "visible",
+    "chk-scale-click": "visible",
+    "btn-scale-step-next": "visible",
+    "looper-preset-select": "visible",
+    "looper-rhythm-select": "visible",
+    "system-learning-panel": "ausente",
+    "studio-menu-toggle": "visible",
+    "sidebar-nav": "visible"
+   },
+   "tonalidade": "Sol Maior (G)",
+   "braco": [
+    950,
+    950
+   ],
+   "menuApos": "false",
+   "transporte": [
+    "stopped",
+    "stopped",
+    "playing",
+    "paused",
+    "playing",
+    "stopped"
+   ],
+   "chamadas": [
+    [
+     "playFullBlockChord",
+     0.26607709750566894,
+     0.2089795918367347,
+     null
+    ],
+    [
+     "playStudyClick",
+     0.866077097505669,
+     0.7807709750566894,
+     false
+    ],
+    [
+     "playWarmStudioNote",
+     0.866077097505669,
+     0.7807709750566894,
+     null
+    ]
+   ],
+   "inicios": [
+    [
+     "chords",
+     0.26607709750566894,
+     0.2089795918367347,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "chords",
+     0.26607709750566894,
+     0.2089795918367347,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "chords",
+     0.26607709750566894,
+     0.2089795918367347,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "chords",
+     0.26607709750566894,
+     0.2089795918367347,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "click",
+     0.866077097505669,
+     0.7807709750566894,
+     "OscillatorNode"
+    ],
+    [
+     "melody",
+     0.866077097505669,
+     0.7807709750566894,
+     "AudioBufferSourceNode"
+    ]
+   ],
+   "status": "Amostras prontas · instrumentos e kit selecionado.",
+   "passo": "Passo 1/18: G (1J (T)) · 6ª corda · casa 3 · dedo 1",
+   "inspetor": [
+    "Cb (bVI)",
+    "Cb3 – Gb4 – Cb4 – Eb5",
+    "Cb2 ↔ Gb3 (5ª justa)"
+   ]
+  },
+  {
+   "file": "Braco_Livre_V20.html",
+   "w": 1280,
+   "compat": true,
+   "bpm": 200,
+   "fonte": "samples",
+   "erros": [],
+   "replace": "undefined",
+   "width": 1280,
+   "controles": {
+    "studio-play-all": "visible",
+    "btn-panic-stop": "visible",
+    "studio-targets": "visible",
+    "looper-bpm-number": "visible",
+    "practice-transport": "sem caixa",
+    "studio-independent-scale-bpm": "sem caixa",
+    "practice-field": "visible",
+    "practice-scale-family": "visible",
+    "fb-scale-select": "sem caixa",
+    "fb-system-select": "visible",
+    "fb-region-select": "visible",
+    "practice-neck-view": "visible",
+    "shape-next": "visible",
+    "practice-path-only": "visible",
+    "note-palette-select": "visible",
+    "chk-scale-click": "sem caixa",
+    "btn-scale-step-next": "sem caixa",
+    "looper-preset-select": "visible",
+    "looper-rhythm-select": "sem caixa",
+    "system-learning-panel": "ausente",
+    "studio-menu-toggle": "visible",
+    "sidebar-nav": "visible"
+   },
+   "licoes": 0,
+   "modos": 0,
+   "alvos": [
+    "Tudo",
+    "Escala",
+    "Harmonia"
+   ],
+   "larguraPagina": 1274,
+   "casas": 84,
+   "menu": "true",
+   "mais": {
+    "studio-play-all": "visible",
+    "btn-panic-stop": "visible",
+    "studio-targets": "visible",
+    "looper-bpm-number": "visible",
+    "practice-transport": "sem caixa",
+    "studio-independent-scale-bpm": "sem caixa",
+    "practice-field": "visible",
+    "practice-scale-family": "visible",
+    "fb-scale-select": "sem caixa",
+    "fb-system-select": "visible",
+    "fb-region-select": "visible",
+    "practice-neck-view": "visible",
+    "shape-next": "visible",
+    "practice-path-only": "visible",
+    "note-palette-select": "visible",
+    "chk-scale-click": "visible",
+    "btn-scale-step-next": "visible",
+    "looper-preset-select": "visible",
+    "looper-rhythm-select": "visible",
+    "system-learning-panel": "ausente",
+    "studio-menu-toggle": "visible",
+    "sidebar-nav": "visible"
+   },
+   "tonalidade": "Sol Maior (G)",
+   "braco": [
+    950,
+    950
+   ],
+   "menuApos": "false",
+   "transporte": [
+    "stopped",
+    "stopped",
+    "playing",
+    "paused",
+    "playing",
+    "stopped"
+   ],
+   "chamadas": [
+    [
+     "playFullBlockChord",
+     0.2689795918367347,
+     0.2089795918367347,
+     null
+    ],
+    [
+     "playStudyClick",
+     0.5689795918367347,
+     0.4905215419501134,
+     false
+    ],
+    [
+     "playWarmStudioNote",
+     0.5689795918367347,
+     0.4905215419501134,
+     null
+    ]
+   ],
+   "inicios": [
+    [
+     "chords",
+     0.2689795918367347,
+     0.2089795918367347,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "chords",
+     0.2689795918367347,
+     0.2089795918367347,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "chords",
+     0.2689795918367347,
+     0.2089795918367347,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "chords",
+     0.2689795918367347,
+     0.2089795918367347,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "click",
+     0.5689795918367347,
+     0.4905215419501134,
+     "OscillatorNode"
+    ],
+    [
+     "melody",
+     0.5689795918367347,
+     0.4905215419501134,
+     "AudioBufferSourceNode"
+    ]
+   ],
+   "status": "Amostras prontas · instrumentos e kit selecionado.",
+   "passo": "Passo 1/18: G (1J (T)) · 6ª corda · casa 3 · dedo 1",
+   "inspetor": [
+    "Cb (bVI)",
+    "Cb3 – Gb4 – Cb4 – Eb5",
+    "Cb2 ↔ Gb3 (5ª justa)"
+   ]
+  },
+  {
+   "file": "Braco_Livre_experimental.html",
+   "w": 1280,
+   "compat": true,
+   "bpm": 60,
+   "fonte": "samples",
+   "erros": [],
+   "replace": "undefined",
+   "width": 1280,
+   "controles": {
+    "studio-play-all": "visible",
+    "btn-panic-stop": "visible",
+    "studio-targets": "visible",
+    "looper-bpm-number": "visible",
+    "practice-transport": "sem caixa",
+    "studio-independent-scale-bpm": "sem caixa",
+    "practice-field": "visible",
+    "practice-scale-family": "visible",
+    "fb-scale-select": "sem caixa",
+    "fb-system-select": "visible",
+    "fb-region-select": "visible",
+    "practice-neck-view": "visible",
+    "shape-next": "visible",
+    "practice-path-only": "visible",
+    "note-palette-select": "visible",
+    "chk-scale-click": "sem caixa",
+    "btn-scale-step-next": "sem caixa",
+    "looper-preset-select": "visible",
+    "looper-rhythm-select": "sem caixa",
+    "system-learning-panel": "ausente",
+    "studio-menu-toggle": "visible",
+    "sidebar-nav": "visible"
+   },
+   "licoes": 0,
+   "modos": 0,
+   "alvos": [
+    "Tudo",
+    "Escala",
+    "Harmonia"
+   ],
+   "larguraPagina": 1274,
+   "casas": 84,
+   "menu": "true",
+   "mais": {
+    "studio-play-all": "visible",
+    "btn-panic-stop": "visible",
+    "studio-targets": "visible",
+    "looper-bpm-number": "visible",
+    "practice-transport": "sem caixa",
+    "studio-independent-scale-bpm": "sem caixa",
+    "practice-field": "visible",
+    "practice-scale-family": "visible",
+    "fb-scale-select": "sem caixa",
+    "fb-system-select": "visible",
+    "fb-region-select": "visible",
+    "practice-neck-view": "visible",
+    "shape-next": "visible",
+    "practice-path-only": "visible",
+    "note-palette-select": "visible",
+    "chk-scale-click": "visible",
+    "btn-scale-step-next": "visible",
+    "looper-preset-select": "visible",
+    "looper-rhythm-select": "visible",
+    "system-learning-panel": "ausente",
+    "studio-menu-toggle": "visible",
+    "sidebar-nav": "visible"
+   },
+   "tonalidade": "Sol Maior (G)",
+   "braco": [
+    950,
+    950
+   ],
+   "menuApos": "false",
+   "transporte": [
+    "stopped",
+    "stopped",
+    "playing",
+    "paused",
+    "playing",
+    "stopped"
+   ],
+   "chamadas": [
+    [
+     "playFullBlockChord",
+     0.2689795918367347,
+     0.2089795918367347,
+     null
+    ],
+    [
+     "playStudyClick",
+     0.2689795918367347,
+     0.2089795918367347,
+     true
+    ],
+    [
+     "playWarmStudioNote",
+     0.2689795918367347,
+     0.2089795918367347,
+     null
+    ]
+   ],
+   "inicios": [
+    [
+     "chords",
+     0.2689795918367347,
+     0.2089795918367347,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "chords",
+     0.2689795918367347,
+     0.2089795918367347,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "chords",
+     0.2689795918367347,
+     0.2089795918367347,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "chords",
+     0.2689795918367347,
+     0.2089795918367347,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "click",
+     0.2689795918367347,
+     0.2089795918367347,
+     "OscillatorNode"
+    ],
+    [
+     "melody",
+     0.2689795918367347,
+     0.2089795918367347,
+     "AudioBufferSourceNode"
+    ]
+   ],
+   "status": "Amostras prontas · instrumentos e kit selecionado.",
+   "passo": "Passo 1/18: G (1J (T)) · 6ª corda · casa 3 · dedo 1",
+   "inspetor": [
+    "Cb (bVI)",
+    "Cb4 – Gb4 – Cb5 – Eb5",
+    "Cb3 ↔ Gb3 (5ª justa)"
+   ]
+  },
+  {
+   "file": "Braco_Livre_experimental.html",
+   "w": 1280,
+   "compat": true,
+   "bpm": 100,
+   "fonte": "samples",
+   "erros": [],
+   "replace": "undefined",
+   "width": 1280,
+   "controles": {
+    "studio-play-all": "visible",
+    "btn-panic-stop": "visible",
+    "studio-targets": "visible",
+    "looper-bpm-number": "visible",
+    "practice-transport": "sem caixa",
+    "studio-independent-scale-bpm": "sem caixa",
+    "practice-field": "visible",
+    "practice-scale-family": "visible",
+    "fb-scale-select": "sem caixa",
+    "fb-system-select": "visible",
+    "fb-region-select": "visible",
+    "practice-neck-view": "visible",
+    "shape-next": "visible",
+    "practice-path-only": "visible",
+    "note-palette-select": "visible",
+    "chk-scale-click": "sem caixa",
+    "btn-scale-step-next": "sem caixa",
+    "looper-preset-select": "visible",
+    "looper-rhythm-select": "sem caixa",
+    "system-learning-panel": "ausente",
+    "studio-menu-toggle": "visible",
+    "sidebar-nav": "visible"
+   },
+   "licoes": 0,
+   "modos": 0,
+   "alvos": [
+    "Tudo",
+    "Escala",
+    "Harmonia"
+   ],
+   "larguraPagina": 1274,
+   "casas": 84,
+   "menu": "true",
+   "mais": {
+    "studio-play-all": "visible",
+    "btn-panic-stop": "visible",
+    "studio-targets": "visible",
+    "looper-bpm-number": "visible",
+    "practice-transport": "sem caixa",
+    "studio-independent-scale-bpm": "sem caixa",
+    "practice-field": "visible",
+    "practice-scale-family": "visible",
+    "fb-scale-select": "sem caixa",
+    "fb-system-select": "visible",
+    "fb-region-select": "visible",
+    "practice-neck-view": "visible",
+    "shape-next": "visible",
+    "practice-path-only": "visible",
+    "note-palette-select": "visible",
+    "chk-scale-click": "visible",
+    "btn-scale-step-next": "visible",
+    "looper-preset-select": "visible",
+    "looper-rhythm-select": "visible",
+    "system-learning-panel": "ausente",
+    "studio-menu-toggle": "visible",
+    "sidebar-nav": "visible"
+   },
+   "tonalidade": "Sol Maior (G)",
+   "braco": [
+    950,
+    950
+   ],
+   "menuApos": "false",
+   "transporte": [
+    "stopped",
+    "stopped",
+    "playing",
+    "paused",
+    "playing",
+    "stopped"
+   ],
+   "chamadas": [
+    [
+     "playFullBlockChord",
+     0.27188208616780046,
+     0.2147845804988662,
+     null
+    ],
+    [
+     "playStudyClick",
+     0.27188208616780046,
+     0.22058956916099773,
+     true
+    ],
+    [
+     "playWarmStudioNote",
+     0.27188208616780046,
+     0.22058956916099773,
+     null
+    ]
+   ],
+   "inicios": [
+    [
+     "chords",
+     0.27188208616780046,
+     0.21768707482993196,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "chords",
+     0.27188208616780046,
+     0.21768707482993196,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "chords",
+     0.27188208616780046,
+     0.21768707482993196,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "chords",
+     0.27188208616780046,
+     0.22058956916099773,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "click",
+     0.27188208616780046,
+     0.22058956916099773,
+     "OscillatorNode"
+    ],
+    [
+     "melody",
+     0.27188208616780046,
+     0.22058956916099773,
+     "AudioBufferSourceNode"
+    ]
+   ],
+   "status": "Amostras prontas · instrumentos e kit selecionado.",
+   "passo": "Passo 1/18: G (1J (T)) · 6ª corda · casa 3 · dedo 1",
+   "inspetor": [
+    "Cb (bVI)",
+    "Cb4 – Gb4 – Cb5 – Eb5",
+    "Cb3 ↔ Gb3 (5ª justa)"
+   ]
+  },
+  {
+   "file": "Braco_Livre_experimental.html",
+   "w": 1280,
+   "compat": true,
+   "bpm": 200,
+   "fonte": "samples",
+   "erros": [],
+   "replace": "undefined",
+   "width": 1280,
+   "controles": {
+    "studio-play-all": "visible",
+    "btn-panic-stop": "visible",
+    "studio-targets": "visible",
+    "looper-bpm-number": "visible",
+    "practice-transport": "sem caixa",
+    "studio-independent-scale-bpm": "sem caixa",
+    "practice-field": "visible",
+    "practice-scale-family": "visible",
+    "fb-scale-select": "sem caixa",
+    "fb-system-select": "visible",
+    "fb-region-select": "visible",
+    "practice-neck-view": "visible",
+    "shape-next": "visible",
+    "practice-path-only": "visible",
+    "note-palette-select": "visible",
+    "chk-scale-click": "sem caixa",
+    "btn-scale-step-next": "sem caixa",
+    "looper-preset-select": "visible",
+    "looper-rhythm-select": "sem caixa",
+    "system-learning-panel": "ausente",
+    "studio-menu-toggle": "visible",
+    "sidebar-nav": "visible"
+   },
+   "licoes": 0,
+   "modos": 0,
+   "alvos": [
+    "Tudo",
+    "Escala",
+    "Harmonia"
+   ],
+   "larguraPagina": 1274,
+   "casas": 84,
+   "menu": "true",
+   "mais": {
+    "studio-play-all": "visible",
+    "btn-panic-stop": "visible",
+    "studio-targets": "visible",
+    "looper-bpm-number": "visible",
+    "practice-transport": "sem caixa",
+    "studio-independent-scale-bpm": "sem caixa",
+    "practice-field": "visible",
+    "practice-scale-family": "visible",
+    "fb-scale-select": "sem caixa",
+    "fb-system-select": "visible",
+    "fb-region-select": "visible",
+    "practice-neck-view": "visible",
+    "shape-next": "visible",
+    "practice-path-only": "visible",
+    "note-palette-select": "visible",
+    "chk-scale-click": "visible",
+    "btn-scale-step-next": "visible",
+    "looper-preset-select": "visible",
+    "looper-rhythm-select": "visible",
+    "system-learning-panel": "ausente",
+    "studio-menu-toggle": "visible",
+    "sidebar-nav": "visible"
+   },
+   "tonalidade": "Sol Maior (G)",
+   "braco": [
+    950,
+    950
+   ],
+   "menuApos": "false",
+   "transporte": [
+    "stopped",
+    "stopped",
+    "playing",
+    "paused",
+    "playing",
+    "stopped"
+   ],
+   "chamadas": [
+    [
+     "playFullBlockChord",
+     0.2602721088435374,
+     0.20607709750566894,
+     null
+    ],
+    [
+     "playStudyClick",
+     0.2602721088435374,
+     0.2089795918367347,
+     true
+    ],
+    [
+     "playWarmStudioNote",
+     0.2602721088435374,
+     0.2089795918367347,
+     null
+    ]
+   ],
+   "inicios": [
+    [
+     "chords",
+     0.2602721088435374,
+     0.2089795918367347,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "chords",
+     0.2602721088435374,
+     0.2089795918367347,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "chords",
+     0.2602721088435374,
+     0.2089795918367347,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "chords",
+     0.2602721088435374,
+     0.2089795918367347,
+     "AudioBufferSourceNode"
+    ],
+    [
+     "click",
+     0.2602721088435374,
+     0.2089795918367347,
+     "OscillatorNode"
+    ],
+    [
+     "melody",
+     0.2602721088435374,
+     0.2089795918367347,
+     "AudioBufferSourceNode"
+    ]
+   ],
+   "status": "Amostras prontas · instrumentos e kit selecionado.",
    "passo": "Passo 1/18: G (1J (T)) · 6ª corda · casa 3 · dedo 1",
    "inspetor": [
     "Cb (bVI)",

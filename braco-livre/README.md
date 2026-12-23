@@ -24,7 +24,7 @@ A V20 e o Estúdio de Solos são protótipos independentes. O fundador incluiu n
 - [Contrato de eventos](EI-001/EI-001_Eventos.json) · aula BL-001 e tablatura com ritmo desconhecido.
 - [Testes e limites](EI-001/EI-001_Testes.md) · [resultados isolados](EI-001/resultado.json) e [captura em navegador](EI-001/navegador.json).
 
-Em `braco-livre/`, execute `node EI-001/aceite.cjs --conferir` para comparar V20 e cópia. O teste `node DE-01/reproduzir-p0.cjs` continua reproduzindo os dois defeitos da referência. A cópia é gerada fora dos HTMLs originais.
+Em `braco-livre/`, execute `node EI-001/aceite.cjs --conferir` para comparar V20 e cópia. O teste `node DE-01/reproduzir-p0.cjs` continua reproduzindo os dois defeitos da referência. A cópia é gerada fora dos HTMLs originais. Use `node EI-001/conferir-navegador.cjs` para validar o registro de 12 partidas com síntese e amostras a 60, 100 e 200 BPM.
 
 ## Protótipos preservados
 
