@@ -1,0 +1,10656 @@
+{
+  "missao": "TM-001",
+  "data": "2026-12-22",
+  "versao": "1.0",
+  "estado": "diagnóstico concluído",
+  "fontes_sha256": {
+    "BL-001_teste_player.json": "67974e5f997b54d0d72ae2baf3ca6f48d447d524e696a3a7ac950f9fdd99c9b5",
+    "tests.cjs": "2fc7ade944143eff70083658679de6396db8bc477d0b7db7be26bdea3210f161",
+    "estudio-de-solos.html": "ac681e5f84bcf806999e0828d2a29eac871d04267730a1c0eceb4690edebabc2",
+    "Braco_Livre_V20.html": "d02106e93c0f7a79f725420e5511252ecaa0fbe58b2d85f2448c6c99d0a76f33"
+  },
+  "metodo": "Node 24, DOM mínimo simulado e captura de eventos antes da síntese. Conferência independente de graus e MIDI. Não houve avaliação visual, escuta ou teste físico.",
+  "convencoes": {
+    "pc": "0=C, ..., 11=B",
+    "altura": "Som real, C4=60. Nas matrizes, b indica bemol e # indica sustenido. Nas cifras, 7 denota a sétima e 7M a sétima maior.",
+    "percurso": [
+      "corda 1=aguda",
+      "casa",
+      "MIDI",
+      "semitons relativos à tônica",
+      "dedo",
+      "seta de mudança"
+    ],
+    "prioridade": "— para controles e requisitos futuros",
+    "grafia": "Em escalas isoladas, família menor para b3 e maior para 3. Se a base ou a aula fixa uma grafia, preservar o centro comum. Valores propostos sujeitos à DE.",
+    "casos": "Os IDs ligam cada caso à respectiva seção do parecer. Os vetores de percurso seguem a ordem de execução.",
+    "eventos": "pares [MIDI, instante em segundos] relativos ao primeiro ataque"
+  },
+  "cobertura": {
+    "formacoes": 336,
+    "configuracoes_de_vozes": 672,
+    "rotulos_de_vozes_divergentes": 61,
+    "configuracoes_com_divergencia": 42,
+    "baixos_divergentes_em_336": 12,
+    "percursos": 2412,
+    "graus": 708,
+    "marcadores": 8142,
+    "combinacoes_de_presets": 2880,
+    "avisos": 864,
+    "avisos_com_grafia_divergente": 288
+  },
+  "casos": [
+    {
+      "id": "G01",
+      "eixo": "grafia",
+      "prioridade": "P0",
+      "tipo": "erro de oitava",
+      "configuracao": "Eb menor natural, tríade bVI, piano em bloco e baixo fundamental/quinta. Abrir inspetor e ouvir Cb.",
+      "observado": {
+        "labels": "Cb3 – Gb4 – Cb4 – Eb5",
+        "bass": "Cb2 ↔ Gb3 (5ª justa)",
+        "events": [
+          [
+            59,
+            0
+          ],
+          [
+            66,
+            0
+          ],
+          [
+            71,
+            0
+          ],
+          [
+            75,
+            0
+          ]
+        ]
+      },
+      "esperado": {
+        "labels": "Cb4 – Gb4 – Cb5 – Eb5",
+        "bass": "Cb3 ↔ Gb3 (5ª justa)",
+        "midi": [
+          59,
+          66,
+          71,
+          75
+        ]
+      },
+      "justificativa": "Cb4 equivale a B3. O número se refere à letra antes da alteração.",
+      "evidencia": "V20 1447–1459, 2089–2111, 2263–2269. Ver divergencias_oitava.",
+      "recomendacao": "Calcular oitava pela letra e pelo acidente. Preservar MIDI e verificar a reconversão rótulo → MIDI.",
+      "verificacao_pendente": "EI conferir todas as vozes e baixo na tela. SD confirmar os registros por escuta."
+    },
+    {
+      "id": "G02",
+      "eixo": "grafia",
+      "prioridade": "P1",
+      "tipo": "inconsistência editorial",
+      "configuracao": "pc 1, campo maior, escala maior e tríades.",
+      "observado": [
+        "C# / Db (Dó# / Réb)",
+        "Dó# Maior (Db)",
+        [
+          "Db",
+          "Ebm",
+          "Fm",
+          "Gb",
+          "Ab",
+          "Bbm",
+          "C°"
+        ]
+      ],
+      "esperado": [
+        "Ré♭ maior (Db)",
+        "Db Eb F Gb Ab Bb C",
+        "Db Ebm Fm Gb Ab Bbm C°"
+      ],
+      "justificativa": "Usar um nome por grau mantém a sucessão de letras.",
+      "evidencia": "V20 706–718, 1122, 1581–1591, 1952–1953.",
+      "recomendacao": "Centralizar a grafia do contexto e deixar o enarmônico como ajuda.",
+      "verificacao_pendente": "Confirmar a apresentação no navegador após a integração."
+    },
+    {
+      "id": "G03",
+      "eixo": "grafia",
+      "prioridade": "P2",
+      "tipo": "convenção editorial",
+      "configuracao": "pc 1 e 8, menor natural.",
+      "observado": [
+        [
+          "Db",
+          "Eb",
+          "Fb",
+          "Gb",
+          "Ab",
+          "Bbb",
+          "Cb"
+        ],
+        [
+          "Ab",
+          "Bb",
+          "Cb",
+          "Db",
+          "Eb",
+          "Fb",
+          "Gb"
+        ]
+      ],
+      "esperado": [
+        [
+          "C#",
+          "D#",
+          "E",
+          "F#",
+          "G#",
+          "A",
+          "B"
+        ],
+        [
+          "G#",
+          "A#",
+          "B",
+          "C#",
+          "D#",
+          "E",
+          "F#"
+        ]
+      ],
+      "justificativa": "Dbm exige Bbb e Abm tem sete bemóis. C#m e G#m simplificam a leitura na proposta.",
+      "evidencia": "V20 1575–1591, matriz campos.",
+      "recomendacao": "Escolher a grafia por contexto e respeitar um tom grafado explicitamente.",
+      "verificacao_pendente": "DE decidir padrão e tratamento de enarmônicos."
+    },
+    {
+      "id": "G04",
+      "eixo": "grafia",
+      "prioridade": "—",
+      "tipo": "controle",
+      "configuracao": "F# maior, VII, tríade e tétrade.",
+      "observado": [
+        "F# G# A# B C# D# E#",
+        "E#°",
+        "E# – G# – B – D#"
+      ],
+      "esperado": [
+        "F# G# A# B C# D# E#",
+        "E#°",
+        "E# – G# – B – D#"
+      ],
+      "justificativa": "A sensível é Mi♯, sétima maior a 11 semitons.",
+      "evidencia": "V20 1575–1591, 1911–1925.",
+      "recomendacao": "Manter E# na fórmula, braço, acordes e mensagens.",
+      "verificacao_pendente": "Confirmar a apresentação no navegador após a integração."
+    },
+    {
+      "id": "H01",
+      "eixo": "campo",
+      "prioridade": "P1",
+      "tipo": "ambiguidade conceitual",
+      "configuracao": "C maior, graus III e VI. Comparar tríades e tétrades.",
+      "observado": [
+        "Tônica (Rel)",
+        "Tônica (Rel)"
+      ],
+      "esperado": [
+        "Em · III menor · mediante",
+        "Am · VI menor · submediante · tônica da relativa menor"
+      ],
+      "justificativa": "Em e Am podem prolongar C. Apenas Lá menor é a relativa menor de Dó maior.",
+      "evidencia": "V20 1161–1179. Puget Sound, Harmonic Function e Minor Key Signatures.",
+      "recomendacao": "Separar grau, relação tonal e interpretação funcional. Testar também G maior, Bm e Em.",
+      "verificacao_pendente": "Confirmar a apresentação no navegador após a integração."
+    },
+    {
+      "id": "H02",
+      "eixo": "campo",
+      "prioridade": "—",
+      "tipo": "controle",
+      "configuracao": "12 tônicas × maior/menor natural × sete graus × dois tamanhos.",
+      "observado": {
+        "formacoes": 336,
+        "divergencias_de_classes_ou_tercas": 0
+      },
+      "esperado": "Graus i, i+2, i+4 e, para tétrades, i+6, módulo 7. Consultar campos.",
+      "justificativa": "A ordem das vozes pode mudar no instrumento. A formação de referência mantém a ordem de terças.",
+      "evidencia": "tests.cjs e conferência independente de cifras, notas e MIDI.",
+      "recomendacao": "Conservar a regressão de classes e acrescentar nomes de notas e oitavas.",
+      "verificacao_pendente": "Teste físico dos voicings, em especial pestanas e abafamentos."
+    },
+    {
+      "id": "H03",
+      "eixo": "campo",
+      "prioridade": "—",
+      "tipo": "controle",
+      "configuracao": "A menor natural, v, tríade e tétrade.",
+      "observado": [
+        "E – G – B",
+        "E – G – B – D",
+        "Quinto menor"
+      ],
+      "esperado": [
+        "E G B",
+        "E G B D",
+        "Quinto menor"
+      ],
+      "justificativa": "G é subtônica. G# é a sensível usada em E7 → Am.",
+      "evidencia": "V20 1171–1180.",
+      "recomendacao": "Preservar Em e Em7 no campo natural. Oferecer E7 como variante identificada.",
+      "verificacao_pendente": "Ouvir em sequência Em → Am e E7 → Am."
+    },
+    {
+      "id": "S01",
+      "eixo": "escalas e acompanhamento",
+      "prioridade": "P1",
+      "tipo": "alerta e interrupção",
+      "configuracao": "Automática desligada, Ré dórico, campo menor natural, Dm Gm Dm Gm. Ativar Mesmo BPM da base antes do conflito.",
+      "observado": {
+        "acordes": [
+          "Dm",
+          "Gm",
+          "Dm",
+          "Gm"
+        ],
+        "aviso": "Base atual: D menor natural. A progressão contém Bb fora da escala. O vínculo com a escala está desativado. Pratique sem a base ou escolha acordes compatíveis no campo harmônico.",
+        "ao_detectar": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "apos_trocar_por_quatro_Dm": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "esperado": "Indicar Gm nos compassos 2 e 4, Bb no acorde e B na escala. Preservar a escolha de tempo compartilhado.",
+      "justificativa": "A comparação harmônica não determina o andamento.",
+      "evidencia": "V20 1657–1666, 1901–1906. Vetores em ordem [compatível, vínculo, percurso tocando, controle desabilitado]. Estado de transporte simulado.",
+      "recomendacao": "Manter aviso informativo, sem interromper a prática livre.",
+      "verificacao_pendente": "Testar durante reprodução real e na retomada."
+    },
+    {
+      "id": "S02",
+      "eixo": "escalas e acompanhamento",
+      "prioridade": "P1",
+      "tipo": "grafia do aviso",
+      "configuracao": "F# mixolídio, F# maior, Pop 1564 em tríades.",
+      "observado": {
+        "acordes": [
+          "F#",
+          "C#",
+          "D#m",
+          "B"
+        ],
+        "aviso": "Base atual: F# maior. A progressão contém F fora da escala. O vínculo com a escala está desativado. Pratique sem a base ou escolha acordes compatíveis no campo harmônico."
+      },
+      "esperado": "Compasso 2, C# (C# E# G#). E# no acorde contra E na escala.",
+      "justificativa": "O nome F perde o vínculo com a terça de C#. D#m contém D# F# A# e não contém E#.",
+      "evidencia": "V20 1660–1664.",
+      "recomendacao": "Derivar o nome do acorde efetivo e conservar o índice do compasso.",
+      "verificacao_pendente": "Confirmar a apresentação no navegador após a integração."
+    },
+    {
+      "id": "S03",
+      "eixo": "escalas e acompanhamento",
+      "prioridade": "P1",
+      "tipo": "cobertura do aviso",
+      "configuracao": "C menor natural manual sobre quatro tríades C no campo maior.",
+      "observado": {
+        "acordes": [
+          "C",
+          "C",
+          "C",
+          "C"
+        ],
+        "aviso": ""
+      },
+      "esperado": "Informar E na tríade contra Eb na escala, sem bloquear.",
+      "justificativa": "As duas terças diferem. O silêncio atual não prova compatibilidade.",
+      "evidencia": "V20 1657–1666. Nos seis presets, 288 cruzamentos maior/menor opostos sem aviso.",
+      "recomendacao": "Cobrir as coleções completas e indicar a diferença local.",
+      "verificacao_pendente": "Confirmar a apresentação no navegador após a integração."
+    },
+    {
+      "id": "S04",
+      "eixo": "escalas e acompanhamento",
+      "prioridade": "—",
+      "tipo": "requisito futuro",
+      "configuracao": "Ré dórico, alvo Dm → G. Comparar os dois campos de Ré.",
+      "observado": [
+        {
+          "acordes": [
+            "Dm",
+            "Gm",
+            "Dm",
+            "Gm"
+          ],
+          "aviso": "Base atual: D menor natural. A progressão contém Bb fora da escala. O vínculo com a escala está desativado. Pratique sem a base ou escolha acordes compatíveis no campo harmônico."
+        },
+        {
+          "acordes": [
+            "D",
+            "G",
+            "D",
+            "G"
+          ],
+          "aviso": "Base atual: D maior. A progressão contém F# fora da escala. O vínculo com a escala está desativado. Pratique sem a base ou escolha acordes compatíveis no campo harmônico."
+        }
+      ],
+      "esperado": {
+        "escala": "D E F G A B C",
+        "Dm": "D F A",
+        "G": "G B D",
+        "externas": []
+      },
+      "justificativa": "F define Dm e B, a sexta maior de Ré, é a terça de G.",
+      "evidencia": "V20 1161–1180, 1911–1925.",
+      "recomendacao": "Permitir acordes independentes por compasso ou base modal. Não trocar o centro para C automaticamente.",
+      "verificacao_pendente": "Testar a sequência exata quando selecionável."
+    },
+    {
+      "id": "S05",
+      "eixo": "escalas e acompanhamento",
+      "prioridade": "—",
+      "tipo": "requisito futuro",
+      "configuracao": "Lá menor harmônica, alvo E7 → Am. Comparar v–i nos dois tamanhos e V7–I7M no maior.",
+      "observado": [
+        {
+          "acordes": [
+            "Em",
+            "Am",
+            "Em",
+            "Am"
+          ],
+          "aviso": "Base atual: A menor natural. A progressão contém G fora da escala. O vínculo com a escala está desativado. Pratique sem a base ou escolha acordes compatíveis no campo harmônico."
+        },
+        {
+          "acordes": [
+            "Em7",
+            "Am7",
+            "Em7",
+            "Am7"
+          ],
+          "aviso": "Base atual: A menor natural. A progressão contém G fora da escala. O vínculo com a escala está desativado. Pratique sem a base ou escolha acordes compatíveis no campo harmônico."
+        },
+        {
+          "acordes": [
+            "E7",
+            "A7M",
+            "E7",
+            "A7M"
+          ],
+          "aviso": "Base atual: A maior. A progressão contém Db fora da escala. O vínculo com a escala está desativado. Pratique sem a base ou escolha acordes compatíveis no campo harmônico."
+        }
+      ],
+      "esperado": {
+        "escala": "A B C D E F G#",
+        "E7": "E G# B D",
+        "Am": "A C E",
+        "externas": []
+      },
+      "justificativa": "E7 é selecionável no maior. Am é selecionável no menor. A base aplica um campo e um tamanho globais.",
+      "evidencia": "V20 1161–1180, 1911–1925.",
+      "recomendacao": "Permitir qualidade e tamanho locais. Corrigir também Db para C# no aviso de A7M.",
+      "verificacao_pendente": "Executar com a futura base mista e conferir G# → A."
+    },
+    {
+      "id": "S06",
+      "eixo": "escalas e acompanhamento",
+      "prioridade": "—",
+      "tipo": "controle",
+      "configuracao": "Ré dórico sobre Dm repetido e Sol mixolídio sobre G C G C.",
+      "observado": [
+        {
+          "acordes": [
+            "Dm",
+            "Dm",
+            "Dm",
+            "Dm"
+          ],
+          "aviso": ""
+        },
+        {
+          "acordes": [
+            "G",
+            "C",
+            "G",
+            "C"
+          ],
+          "aviso": ""
+        }
+      ],
+      "esperado": "Sem nota externa nos acordes.",
+      "justificativa": "Dm usa D F A. G e C usam G B D e C E G.",
+      "evidencia": "updateHarmonyCompatibility com progressões personalizadas.",
+      "recomendacao": "Manter sem aviso de conflito.",
+      "verificacao_pendente": "Confirmar a apresentação no navegador após a integração."
+    },
+    {
+      "id": "S07",
+      "eixo": "escalas e acompanhamento",
+      "prioridade": "—",
+      "tipo": "controle",
+      "configuracao": "Pentatônica maior de C sobre C G Am F.",
+      "observado": {
+        "acordes": [
+          "C",
+          "G",
+          "Am",
+          "F"
+        ],
+        "aviso": ""
+      },
+      "esperado": "Sem bloqueio. Suporte opcional para B de G e F de F.",
+      "justificativa": "A coleção C D E G A é parcial. Na BL-001 o alvo B não está disponível nela.",
+      "evidencia": "V20 1148–1159, 1657–1666.",
+      "recomendacao": "Se uma meta exigir B, oferecer escala completa ou camada de notas-alvo.",
+      "verificacao_pendente": "Testar distinção entre exercício guiado e exploração livre."
+    },
+    {
+      "id": "S08",
+      "eixo": "escalas e acompanhamento",
+      "prioridade": "—",
+      "tipo": "controle",
+      "configuracao": "Automática desligada. Trocar sistema e inspecionar opções.",
+      "observado": {
+        "caged": [
+          "major",
+          "minor",
+          "penta_minor",
+          "penta_major",
+          "blues",
+          "dorian",
+          "mixolydian",
+          "harmonic_minor",
+          "arp_maj7",
+          "arp_min7"
+        ],
+        "3nps": [
+          "major",
+          "minor",
+          "dorian",
+          "mixolydian",
+          "harmonic_minor"
+        ],
+        "pentabox": [
+          "penta_minor",
+          "penta_major"
+        ],
+        "diagonal": [
+          "penta_minor",
+          "penta_major"
+        ]
+      },
+      "esperado": {
+        "caged": 10,
+        "3nps": 5,
+        "pentabox": 2,
+        "diagonal": 2
+      },
+      "justificativa": "Os sistemas possuem exigências diferentes de distribuição de notas.",
+      "evidencia": "V20 1744–1764, 2964–2969, 3273.",
+      "recomendacao": "Explicar conversão de escala e indicar CAGED para abrir as dez opções.",
+      "verificacao_pendente": "Confirmar a apresentação no navegador após a integração."
+    },
+    {
+      "id": "E01",
+      "eixo": "execução",
+      "prioridade": "P1",
+      "tipo": "dedos de acorde",
+      "configuracao": "C maior, CAGED C, Forma do acorde, Dedo. Ler da 6ª para a 1ª.",
+      "observado": {
+        "casas": "x32010",
+        "dedos": "x11010",
+        "rotulos": [
+          "E, 3M, 1ª corda, casa 0, dedo 0",
+          "C, 1J (T), 2ª corda, casa 1, dedo 1",
+          "G, 5J, 3ª corda, casa 0, dedo 0, mudança de posição",
+          "E, 3M, 4ª corda, casa 2, dedo 1",
+          "C, 1J (T), 5ª corda, casa 3, dedo 1"
+        ]
+      },
+      "esperado": {
+        "casas": "x32010",
+        "exemplo_dedos": "x32010",
+        "alternativa": "ocultar dedos de acorde até validação"
+      },
+      "justificativa": "O indicador sozinho não sustenta casas 3, 2 e 1 simultaneamente em posição convencional. O trajeto sequencial é outra tarefa.",
+      "evidencia": "V20 1605–1633, 1700–1710, 1805–1809. 590 de 600 configurações com um único dedo em casas distintas.",
+      "recomendacao": "Separar mapa simultâneo de percurso. Representar pestana, cordas soltas e abafadas.",
+      "verificacao_pendente": "Instrumentista verificar C aberto e F# forma G, 14 13 11 11 11 14."
+    },
+    {
+      "id": "E02",
+      "eixo": "execução",
+      "prioridade": "P1",
+      "tipo": "orientação de movimento",
+      "configuracao": "Dó menor harmônica, CAGED A, escala, 5ª corda.",
+      "observado": [
+        [
+          5,
+          2,
+          47,
+          11,
+          "1",
+          false
+        ],
+        [
+          5,
+          3,
+          48,
+          0,
+          "2",
+          false
+        ],
+        [
+          5,
+          5,
+          50,
+          2,
+          "4",
+          false
+        ],
+        [
+          5,
+          6,
+          51,
+          3,
+          "4",
+          false
+        ]
+      ],
+      "esperado": "Em 2 3 5 6, sinalizar reposicionamento ou propor outra digitação validada.",
+      "justificativa": "B e C são casas consecutivas indicadas com dedo 4 sem seta.",
+      "evidencia": "V20 1611–1633. Ver repeticoes_dedo.",
+      "recomendacao": "Validar o movimento entre eventos, inclusive na volta.",
+      "verificacao_pendente": "Testar conforto, articulação e mudança de posição em ambas as direções."
+    },
+    {
+      "id": "E03",
+      "eixo": "execução",
+      "prioridade": "P2",
+      "tipo": "limite do desenho",
+      "configuracao": "E maior, CAGED E em região aberta.",
+      "observado": "Primeira passagem E2 F#2 A2. Na tríade arpejada E2 B2.",
+      "esperado": "Descrever recorte regional. Para escala contínua inserir G#2, 6ª casa 4, e recalcular o restante.",
+      "justificativa": "Uma região delimitada pode pular graus.",
+      "evidencia": "V20 1697–1712. Medidos 29 saltos na camada escala e 8 na tríade arpejada.",
+      "recomendacao": "Dar nome à tarefa e oferecer 3NPS para execução contínua.",
+      "verificacao_pendente": "Comparar a transição e o alcance no instrumento."
+    },
+    {
+      "id": "E04",
+      "eixo": "execução",
+      "prioridade": "P2",
+      "tipo": "legenda e camadas",
+      "configuracao": "C maior, CAGED C, Shape, Escala e acorde sobreposto, sincronização ativa. Selecionar C e depois G.",
+      "observado": [
+        [
+          0,
+          [
+            "E, 3M, 1ª corda, casa 0, dedo 0",
+            "G, 5J, 1ª corda, casa 3, dedo 3",
+            "C, 1J (T), 2ª corda, casa 1, dedo 1",
+            "G, 5J, 3ª corda, casa 0, dedo 0",
+            "E, 3M, 4ª corda, casa 2, dedo 1",
+            "C, 1J (T), 5ª corda, casa 3, dedo 2",
+            "E, 3M, 6ª corda, casa 0, dedo 0",
+            "G, 5J, 6ª corda, casa 3, dedo 3"
+          ]
+        ],
+        [
+          4,
+          [
+            "G, 5J, 1ª corda, casa 3, dedo 3",
+            "B, 7M, 2ª corda, casa 0",
+            "D, 2M, 2ª corda, casa 3, dedo 3",
+            "G, 5J, 3ª corda, casa 0, dedo 0",
+            "B, 7M, 3ª corda, casa 4, dedo 3",
+            "D, 2M, 4ª corda, casa 0, dedo 0",
+            "B, 7M, 5ª corda, casa 2, dedo 1",
+            "G, 5J, 6ª corda, casa 3, dedo 3"
+          ]
+        ]
+      ],
+      "esperado": "Distinguir forma fixa de C, notas do acorde corrente e grau na escala.",
+      "justificativa": "O anel segue classes do acorde ativo, inclusive em posições fora da forma de C.",
+      "evidencia": "V20 1783, 1803–1809 e 2092.",
+      "recomendacao": "Usar uma legenda própria para cada camada. Em C7M, explicitar quando Arpejo da tríade omite B.",
+      "verificacao_pendente": "Confirmar a apresentação no navegador após a integração."
+    },
+    {
+      "id": "E05",
+      "eixo": "execução",
+      "prioridade": "—",
+      "tipo": "controle",
+      "configuracao": "C maior, 3NPS posição 1. Conferir 3ª → 2ª corda.",
+      "observado": [
+        [
+          6,
+          8,
+          48,
+          0,
+          "1",
+          false
+        ],
+        [
+          6,
+          10,
+          50,
+          2,
+          "2",
+          false
+        ],
+        [
+          6,
+          12,
+          52,
+          4,
+          "4",
+          false
+        ],
+        [
+          5,
+          8,
+          53,
+          5,
+          "1",
+          false
+        ],
+        [
+          5,
+          10,
+          55,
+          7,
+          "2",
+          false
+        ],
+        [
+          5,
+          12,
+          57,
+          9,
+          "4",
+          false
+        ],
+        [
+          4,
+          9,
+          59,
+          11,
+          "1",
+          false
+        ],
+        [
+          4,
+          10,
+          60,
+          0,
+          "2",
+          false
+        ],
+        [
+          4,
+          12,
+          62,
+          2,
+          "4",
+          false
+        ],
+        [
+          3,
+          9,
+          64,
+          4,
+          "1",
+          false
+        ],
+        [
+          3,
+          10,
+          65,
+          5,
+          "2",
+          false
+        ],
+        [
+          3,
+          12,
+          67,
+          7,
+          "4",
+          false
+        ],
+        [
+          2,
+          10,
+          69,
+          9,
+          "1",
+          false
+        ],
+        [
+          2,
+          12,
+          71,
+          11,
+          "3",
+          false
+        ],
+        [
+          2,
+          13,
+          72,
+          0,
+          "4",
+          false
+        ],
+        [
+          1,
+          10,
+          74,
+          2,
+          "1",
+          false
+        ],
+        [
+          1,
+          12,
+          76,
+          4,
+          "3",
+          false
+        ],
+        [
+          1,
+          13,
+          77,
+          5,
+          "4",
+          false
+        ]
+      ],
+      "esperado": "18 notas. C3 na 6ª, casa 8. G4 na 3ª, casa 12 → A4 na 2ª, casa 10.",
+      "justificativa": "A passagem G–B das cordas soltas mede quatro semitons.",
+      "evidencia": "V20 1642–1656, 1712–1717.",
+      "recomendacao": "Preservar o cálculo por MIDI.",
+      "verificacao_pendente": "Testar indicação 1–2–4 em 8–10–12."
+    },
+    {
+      "id": "E06",
+      "eixo": "execução",
+      "prioridade": "—",
+      "tipo": "controle",
+      "configuracao": "Lá pentatônica menor e Dó pentatônica maior, desenho 1.",
+      "observado": [
+        [
+          [
+            6,
+            5,
+            45,
+            0,
+            "1",
+            false
+          ],
+          [
+            6,
+            8,
+            48,
+            3,
+            "4",
+            false
+          ],
+          [
+            5,
+            5,
+            50,
+            5,
+            "1",
+            false
+          ],
+          [
+            5,
+            7,
+            52,
+            7,
+            "3",
+            false
+          ],
+          [
+            4,
+            5,
+            55,
+            10,
+            "1",
+            false
+          ],
+          [
+            4,
+            7,
+            57,
+            0,
+            "3",
+            false
+          ],
+          [
+            3,
+            5,
+            60,
+            3,
+            "1",
+            false
+          ],
+          [
+            3,
+            7,
+            62,
+            5,
+            "3",
+            false
+          ],
+          [
+            2,
+            5,
+            64,
+            7,
+            "1",
+            false
+          ],
+          [
+            2,
+            8,
+            67,
+            10,
+            "4",
+            false
+          ],
+          [
+            1,
+            5,
+            69,
+            0,
+            "1",
+            false
+          ],
+          [
+            1,
+            8,
+            72,
+            3,
+            "4",
+            false
+          ]
+        ],
+        [
+          [
+            6,
+            5,
+            45,
+            9,
+            "1",
+            false
+          ],
+          [
+            6,
+            8,
+            48,
+            0,
+            "4",
+            false
+          ],
+          [
+            5,
+            5,
+            50,
+            2,
+            "1",
+            false
+          ],
+          [
+            5,
+            7,
+            52,
+            4,
+            "3",
+            false
+          ],
+          [
+            4,
+            5,
+            55,
+            7,
+            "1",
+            false
+          ],
+          [
+            4,
+            7,
+            57,
+            9,
+            "3",
+            false
+          ],
+          [
+            3,
+            5,
+            60,
+            0,
+            "1",
+            false
+          ],
+          [
+            3,
+            7,
+            62,
+            2,
+            "3",
+            false
+          ],
+          [
+            2,
+            5,
+            64,
+            4,
+            "1",
+            false
+          ],
+          [
+            2,
+            8,
+            67,
+            7,
+            "4",
+            false
+          ],
+          [
+            1,
+            5,
+            69,
+            9,
+            "1",
+            false
+          ],
+          [
+            1,
+            8,
+            72,
+            0,
+            "4",
+            false
+          ]
+        ]
+      ],
+      "esperado": "Mesmas casas. A na 6ª casa 5 vale 1 em Am e 6 em C. C na casa 8 vale b3 e 1, respectivamente.",
+      "justificativa": "O ponto inicial de um desenho pode diferir da tônica.",
+      "evidencia": "V20 1717–1723.",
+      "recomendacao": "Recalcular o destaque de tônica sem mover as casas.",
+      "verificacao_pendente": "Testar cinco desenhos em andamento lento."
+    },
+    {
+      "id": "E07",
+      "eixo": "execução",
+      "prioridade": "—",
+      "tipo": "controle",
+      "configuracao": "Lá pentatônica menor, diagonal 1.",
+      "observado": [
+        [
+          6,
+          5,
+          45,
+          0,
+          "1",
+          false
+        ],
+        [
+          6,
+          8,
+          48,
+          3,
+          "4",
+          false
+        ],
+        [
+          6,
+          10,
+          50,
+          5,
+          "1",
+          true
+        ],
+        [
+          5,
+          7,
+          52,
+          7,
+          "1",
+          true
+        ],
+        [
+          5,
+          10,
+          55,
+          10,
+          "4",
+          false
+        ],
+        [
+          4,
+          7,
+          57,
+          0,
+          "1",
+          false
+        ],
+        [
+          4,
+          10,
+          60,
+          3,
+          "4",
+          false
+        ],
+        [
+          4,
+          12,
+          62,
+          5,
+          "1",
+          true
+        ],
+        [
+          3,
+          9,
+          64,
+          7,
+          "1",
+          true
+        ],
+        [
+          3,
+          12,
+          67,
+          10,
+          "4",
+          false
+        ],
+        [
+          2,
+          10,
+          69,
+          0,
+          "1",
+          false
+        ],
+        [
+          2,
+          13,
+          72,
+          3,
+          "4",
+          false
+        ],
+        [
+          2,
+          15,
+          74,
+          5,
+          "1",
+          true
+        ],
+        [
+          1,
+          12,
+          76,
+          7,
+          "1",
+          true
+        ],
+        [
+          1,
+          15,
+          79,
+          10,
+          "4",
+          false
+        ]
+      ],
+      "esperado": "3/2/3/2/3/2 notas. 6ª em 5 8 10 e 1ª em 12 15.",
+      "justificativa": "O deslocamento integra a proposta da diagonal.",
+      "evidencia": "V20 1723–1729.",
+      "recomendacao": "Conservar a ordem, rever setas com professor.",
+      "verificacao_pendente": "Comparar as três rotas. Observar 6ª 10 → 5ª 7."
+    },
+    {
+      "id": "T01",
+      "eixo": "tablatura",
+      "prioridade": "P1",
+      "tipo": "contexto harmônico omitido",
+      "configuracao": "[Solo], E7 Am, tab_teste, Parte 2, C7M Bm7(b5), tab_teste. Colocar cada item em linha própria.",
+      "observado": [
+        {
+          "sec": "Solo",
+          "name": "Parte 1",
+          "body": "E7 Am\ne|---------|\nB|-5-------|\nG|---4-5-2-|\nD|---------|\nA|---------|\nE|---------|",
+          "key": "Solo|Parte 1|e|---------|\nB|-5-------|\nG|---4-5-2-|\nD|---------|\nA|---------|\nE|---------|"
+        },
+        {
+          "sec": "Solo",
+          "name": "Parte 2",
+          "body": "e|---------|\nB|-5-------|\nG|---4-5-2-|\nD|---------|\nA|---------|\nE|---------|",
+          "key": "Solo|Parte 2|e|---------|\nB|-5-------|\nG|---4-5-2-|\nD|---------|\nA|---------|\nE|---------|",
+          "same": "Parte 1"
+        }
+      ],
+      "esperado": "Conservar as cifras e as linhas originais. Marcar o que faltar interpretar.",
+      "justificativa": "O leitor reconhece E7 Am, mas omite do corpo estudável a linha com cifras usadas na V20. O texto original pode continuar salvo.",
+      "evidencia": "Estúdio 62–96, 128–131.",
+      "recomendacao": "Aceitar 7M, m7(b5) e °. Guardar linhas desconhecidas e separar repetição de digitação de repetição harmônica.",
+      "verificacao_pendente": "Verificar realce, reabertura e progressos locais."
+    },
+    {
+      "id": "T02",
+      "eixo": "tablatura",
+      "prioridade": "P1",
+      "tipo": "entrada sem título",
+      "configuracao": "Usar tab_teste com e sem [Solo].",
+      "observado": [
+        0,
+        1
+      ],
+      "esperado": [
+        1,
+        1
+      ],
+      "justificativa": "As alturas continuam identificáveis se a afinação e as cordas forem conhecidas.",
+      "evidencia": "Estúdio 67–96, 128–131.",
+      "recomendacao": "Criar Parte 1 para bloco sem título, preservando o texto.",
+      "verificacao_pendente": "Testar colagem e TXT com e sem título."
+    },
+    {
+      "id": "T03",
+      "eixo": "tablatura",
+      "prioridade": "—",
+      "tipo": "controle",
+      "configuracao": "BL-001, 4/4, 60 BPM, padrão, 1ª corda aguda.",
+      "observado": [
+        {
+          "compasso": 1,
+          "acorde": "C",
+          "nota": "Mi",
+          "corda": 2,
+          "casa": 5,
+          "midi": 64,
+          "inicio_em_tempos": 0,
+          "duracao_em_tempos": 4,
+          "grau": 3,
+          "intervalo": "3M",
+          "altura": "E4",
+          "hz": 329.628
+        },
+        {
+          "compasso": 2,
+          "acorde": "G",
+          "nota": "Si",
+          "corda": 3,
+          "casa": 4,
+          "midi": 59,
+          "inicio_em_tempos": 4,
+          "duracao_em_tempos": 4,
+          "grau": 7,
+          "intervalo": "3M",
+          "altura": "B3",
+          "hz": 246.942
+        },
+        {
+          "compasso": 3,
+          "acorde": "Am",
+          "nota": "Dó",
+          "corda": 3,
+          "casa": 5,
+          "midi": 60,
+          "inicio_em_tempos": 8,
+          "duracao_em_tempos": 4,
+          "grau": 1,
+          "intervalo": "3m",
+          "altura": "C4",
+          "hz": 261.626
+        },
+        {
+          "compasso": 4,
+          "acorde": "F",
+          "nota": "Lá",
+          "corda": 3,
+          "casa": 2,
+          "midi": 57,
+          "inicio_em_tempos": 12,
+          "duracao_em_tempos": 4,
+          "grau": 6,
+          "intervalo": "3M",
+          "altura": "A3",
+          "hz": 220.0
+        }
+      ],
+      "esperado": "E4 B3 C4 A3, MIDI 64 59 60 57, graus 3 7 1 6 e terças M M m M.",
+      "justificativa": "Cada nota coincide com a segunda entrada da tríade em terças.",
+      "evidencia": "BL-001_teste_player.json e campos em C.",
+      "recomendacao": "Preservar a posição original. Em Sol, testar B F# G E.",
+      "verificacao_pendente": "SD verificar ataques e durações. Instrumentista executar duas vezes."
+    },
+    {
+      "id": "T04",
+      "eixo": "tablatura",
+      "prioridade": "—",
+      "tipo": "controle",
+      "configuracao": "Dó maior, Só notas do percurso. Verificar compasso 1 a 4.",
+      "observado": [
+        [
+          "caged",
+          "A",
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        [
+          "3nps",
+          "3",
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        [
+          "3nps",
+          "0",
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "esperado": "CAGED A e 3NPS posição 4 incluem os quatro pares. Posição 1 não contém nenhum.",
+      "justificativa": "O filtro depende da posição selecionada.",
+      "evidencia": "renderFretboard em DOM simulado. Índice de 3NPS começa em zero.",
+      "recomendacao": "Pré-configurar CAGED A, camada escala. Usar o evento da tab como cursor.",
+      "verificacao_pendente": "Confirmar visibilidade em tela estreita."
+    },
+    {
+      "id": "T05",
+      "eixo": "tablatura",
+      "prioridade": "—",
+      "tipo": "requisito futuro",
+      "configuracao": "BL-001, [4,12) tempos. Comparar rep() manual e o modelo A–B.",
+      "observado": {
+        "bpm_apos_registros_manuais": [
+          60,
+          60,
+          60,
+          62,
+          64,
+          66,
+          68
+        ],
+        "tocou_tablatura": false
+      },
+      "esperado": {
+        "inicio_inclusivo_em_tempos": 4,
+        "fim_exclusivo_em_tempos": 12,
+        "bpm_por_volta": [
+          60,
+          60,
+          60,
+          62,
+          64,
+          66,
+          66
+        ],
+        "teto_bpm": 66,
+        "duracoes_esperadas_segundos": [
+          8.0,
+          8.0,
+          8.0,
+          7.741935,
+          7.5,
+          7.272727,
+          7.272727
+        ],
+        "compasso_apos_saida": 4
+      },
+      "justificativa": "A função incrementa o BPM por registro. O modelo mede voltas completas com teto próprio.",
+      "evidencia": "Estúdio 118–125 e BL-001_teste_player.json.",
+      "recomendacao": "Programar com tempo absoluto, aplicar aumento somente na fronteira e preservar altura.",
+      "verificacao_pendente": "Executar sete voltas, pausa, busca, retomada, saída e sincronismo."
+    },
+    {
+      "id": "T06",
+      "eixo": "tablatura",
+      "prioridade": "—",
+      "tipo": "requisito futuro",
+      "configuracao": "2ª corda, 5h7, 7p5, 5/7, 5b7, 5b e ligadura de duração.",
+      "observado": "O leitor guarda o texto das linhas de tab. Não produz eventos de notas.",
+      "esperado": "5 = E4 64, 7 = F#4 66. h/p articulam a segunda nota, slide percorre a distância, bend mantém casa 5. 5b não fixa destino. Ligadura de duração continua o som.",
+      "justificativa": "A mesma altura de chegada admite gestos diferentes.",
+      "evidencia": "Estúdio 67–96, 122–125.",
+      "recomendacao": "Usar regras de articulação do parecer e permitir edição.",
+      "verificacao_pendente": "EI e SD comparar curva, ataques e lacunas após implementação."
+    }
+  ],
+  "tab_teste": "e|---------|\nB|-5-------|\nG|---4-5-2-|\nD|---------|\nA|---------|\nE|---------|",
+  "voltas_desde_A": [
+    {
+      "volta": 1,
+      "bpm": 60,
+      "si_s": 0,
+      "do_s": 4.0,
+      "fim_s": 8.0
+    },
+    {
+      "volta": 2,
+      "bpm": 60,
+      "si_s": 8.0,
+      "do_s": 12.0,
+      "fim_s": 16.0
+    },
+    {
+      "volta": 3,
+      "bpm": 60,
+      "si_s": 16.0,
+      "do_s": 20.0,
+      "fim_s": 24.0
+    },
+    {
+      "volta": 4,
+      "bpm": 62,
+      "si_s": 24.0,
+      "do_s": 27.870968,
+      "fim_s": 31.741935
+    },
+    {
+      "volta": 5,
+      "bpm": 64,
+      "si_s": 31.741935,
+      "do_s": 35.491935,
+      "fim_s": 39.241935
+    },
+    {
+      "volta": 6,
+      "bpm": 66,
+      "si_s": 39.241935,
+      "do_s": 42.878299,
+      "fim_s": 46.514663
+    },
+    {
+      "volta": 7,
+      "bpm": 66,
+      "si_s": 46.514663,
+      "do_s": 50.151026,
+      "fim_s": 53.78739
+    }
+  ],
+  "formulas": {
+    "major": "1 2 3 4 5 6 7",
+    "minor": "1 2 b3 4 5 b6 b7",
+    "dorian": "1 2 b3 4 5 6 b7",
+    "mixolydian": "1 2 3 4 5 6 b7",
+    "harmonic_minor": "1 2 b3 4 5 b6 7",
+    "blues": "1 b3 4 b5 5 b7",
+    "penta_major": "1 2 3 5 6",
+    "penta_minor": "1 b3 4 5 b7",
+    "arp_maj7": "1 3 5 7",
+    "arp_min7": "1 b3 5 b7"
+  },
+  "sistemas": {
+    "caged": [
+      "major",
+      "minor",
+      "penta_minor",
+      "penta_major",
+      "blues",
+      "dorian",
+      "mixolydian",
+      "harmonic_minor",
+      "arp_maj7",
+      "arp_min7"
+    ],
+    "3nps": [
+      "major",
+      "minor",
+      "dorian",
+      "mixolydian",
+      "harmonic_minor"
+    ],
+    "pentabox": [
+      "penta_minor",
+      "penta_major"
+    ],
+    "diagonal": [
+      "penta_minor",
+      "penta_major"
+    ]
+  },
+  "campos": [
+    {
+      "pc": 0,
+      "campo": "major",
+      "seletor": "C (Dó)",
+      "titulo_v20": "Dó Maior (C)",
+      "notas_v20": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "A",
+        "B"
+      ],
+      "titulo_proposto": "Dó maior (C)",
+      "notas_propostas": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "A",
+        "B"
+      ],
+      "triades": [
+        {
+          "cifra": "C",
+          "notas": [
+            "C",
+            "E",
+            "G"
+          ],
+          "classes": [
+            0,
+            4,
+            7
+          ]
+        },
+        {
+          "cifra": "Dm",
+          "notas": [
+            "D",
+            "F",
+            "A"
+          ],
+          "classes": [
+            2,
+            5,
+            9
+          ]
+        },
+        {
+          "cifra": "Em",
+          "notas": [
+            "E",
+            "G",
+            "B"
+          ],
+          "classes": [
+            4,
+            7,
+            11
+          ]
+        },
+        {
+          "cifra": "F",
+          "notas": [
+            "F",
+            "A",
+            "C"
+          ],
+          "classes": [
+            5,
+            9,
+            0
+          ]
+        },
+        {
+          "cifra": "G",
+          "notas": [
+            "G",
+            "B",
+            "D"
+          ],
+          "classes": [
+            7,
+            11,
+            2
+          ]
+        },
+        {
+          "cifra": "Am",
+          "notas": [
+            "A",
+            "C",
+            "E"
+          ],
+          "classes": [
+            9,
+            0,
+            4
+          ]
+        },
+        {
+          "cifra": "B°",
+          "notas": [
+            "B",
+            "D",
+            "F"
+          ],
+          "classes": [
+            11,
+            2,
+            5
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "C7M",
+          "notas": [
+            "C",
+            "E",
+            "G",
+            "B"
+          ],
+          "classes": [
+            0,
+            4,
+            7,
+            11
+          ]
+        },
+        {
+          "cifra": "Dm7",
+          "notas": [
+            "D",
+            "F",
+            "A",
+            "C"
+          ],
+          "classes": [
+            2,
+            5,
+            9,
+            0
+          ]
+        },
+        {
+          "cifra": "Em7",
+          "notas": [
+            "E",
+            "G",
+            "B",
+            "D"
+          ],
+          "classes": [
+            4,
+            7,
+            11,
+            2
+          ]
+        },
+        {
+          "cifra": "F7M",
+          "notas": [
+            "F",
+            "A",
+            "C",
+            "E"
+          ],
+          "classes": [
+            5,
+            9,
+            0,
+            4
+          ]
+        },
+        {
+          "cifra": "G7",
+          "notas": [
+            "G",
+            "B",
+            "D",
+            "F"
+          ],
+          "classes": [
+            7,
+            11,
+            2,
+            5
+          ]
+        },
+        {
+          "cifra": "Am7",
+          "notas": [
+            "A",
+            "C",
+            "E",
+            "G"
+          ],
+          "classes": [
+            9,
+            0,
+            4,
+            7
+          ]
+        },
+        {
+          "cifra": "Bm7(b5)",
+          "notas": [
+            "B",
+            "D",
+            "F",
+            "A"
+          ],
+          "classes": [
+            11,
+            2,
+            5,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "pc": 0,
+      "campo": "minor",
+      "seletor": "C (Dó)",
+      "titulo_v20": "Dó Menor Natural (C)",
+      "notas_v20": [
+        "C",
+        "D",
+        "Eb",
+        "F",
+        "G",
+        "Ab",
+        "Bb"
+      ],
+      "titulo_proposto": "Dó menor natural (C)",
+      "notas_propostas": [
+        "C",
+        "D",
+        "Eb",
+        "F",
+        "G",
+        "Ab",
+        "Bb"
+      ],
+      "triades": [
+        {
+          "cifra": "Cm",
+          "notas": [
+            "C",
+            "Eb",
+            "G"
+          ],
+          "classes": [
+            0,
+            3,
+            7
+          ]
+        },
+        {
+          "cifra": "D°",
+          "notas": [
+            "D",
+            "F",
+            "Ab"
+          ],
+          "classes": [
+            2,
+            5,
+            8
+          ]
+        },
+        {
+          "cifra": "Eb",
+          "notas": [
+            "Eb",
+            "G",
+            "Bb"
+          ],
+          "classes": [
+            3,
+            7,
+            10
+          ]
+        },
+        {
+          "cifra": "Fm",
+          "notas": [
+            "F",
+            "Ab",
+            "C"
+          ],
+          "classes": [
+            5,
+            8,
+            0
+          ]
+        },
+        {
+          "cifra": "Gm",
+          "notas": [
+            "G",
+            "Bb",
+            "D"
+          ],
+          "classes": [
+            7,
+            10,
+            2
+          ]
+        },
+        {
+          "cifra": "Ab",
+          "notas": [
+            "Ab",
+            "C",
+            "Eb"
+          ],
+          "classes": [
+            8,
+            0,
+            3
+          ]
+        },
+        {
+          "cifra": "Bb",
+          "notas": [
+            "Bb",
+            "D",
+            "F"
+          ],
+          "classes": [
+            10,
+            2,
+            5
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "Cm7",
+          "notas": [
+            "C",
+            "Eb",
+            "G",
+            "Bb"
+          ],
+          "classes": [
+            0,
+            3,
+            7,
+            10
+          ]
+        },
+        {
+          "cifra": "Dm7(b5)",
+          "notas": [
+            "D",
+            "F",
+            "Ab",
+            "C"
+          ],
+          "classes": [
+            2,
+            5,
+            8,
+            0
+          ]
+        },
+        {
+          "cifra": "Eb7M",
+          "notas": [
+            "Eb",
+            "G",
+            "Bb",
+            "D"
+          ],
+          "classes": [
+            3,
+            7,
+            10,
+            2
+          ]
+        },
+        {
+          "cifra": "Fm7",
+          "notas": [
+            "F",
+            "Ab",
+            "C",
+            "Eb"
+          ],
+          "classes": [
+            5,
+            8,
+            0,
+            3
+          ]
+        },
+        {
+          "cifra": "Gm7",
+          "notas": [
+            "G",
+            "Bb",
+            "D",
+            "F"
+          ],
+          "classes": [
+            7,
+            10,
+            2,
+            5
+          ]
+        },
+        {
+          "cifra": "Ab7M",
+          "notas": [
+            "Ab",
+            "C",
+            "Eb",
+            "G"
+          ],
+          "classes": [
+            8,
+            0,
+            3,
+            7
+          ]
+        },
+        {
+          "cifra": "Bb7",
+          "notas": [
+            "Bb",
+            "D",
+            "F",
+            "Ab"
+          ],
+          "classes": [
+            10,
+            2,
+            5,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "pc": 1,
+      "campo": "major",
+      "seletor": "C# / Db (Dó# / Réb)",
+      "titulo_v20": "Dó# Maior (Db)",
+      "notas_v20": [
+        "Db",
+        "Eb",
+        "F",
+        "Gb",
+        "Ab",
+        "Bb",
+        "C"
+      ],
+      "titulo_proposto": "Ré♭ maior (Db)",
+      "notas_propostas": [
+        "Db",
+        "Eb",
+        "F",
+        "Gb",
+        "Ab",
+        "Bb",
+        "C"
+      ],
+      "triades": [
+        {
+          "cifra": "Db",
+          "notas": [
+            "Db",
+            "F",
+            "Ab"
+          ],
+          "classes": [
+            1,
+            5,
+            8
+          ]
+        },
+        {
+          "cifra": "Ebm",
+          "notas": [
+            "Eb",
+            "Gb",
+            "Bb"
+          ],
+          "classes": [
+            3,
+            6,
+            10
+          ]
+        },
+        {
+          "cifra": "Fm",
+          "notas": [
+            "F",
+            "Ab",
+            "C"
+          ],
+          "classes": [
+            5,
+            8,
+            0
+          ]
+        },
+        {
+          "cifra": "Gb",
+          "notas": [
+            "Gb",
+            "Bb",
+            "Db"
+          ],
+          "classes": [
+            6,
+            10,
+            1
+          ]
+        },
+        {
+          "cifra": "Ab",
+          "notas": [
+            "Ab",
+            "C",
+            "Eb"
+          ],
+          "classes": [
+            8,
+            0,
+            3
+          ]
+        },
+        {
+          "cifra": "Bbm",
+          "notas": [
+            "Bb",
+            "Db",
+            "F"
+          ],
+          "classes": [
+            10,
+            1,
+            5
+          ]
+        },
+        {
+          "cifra": "C°",
+          "notas": [
+            "C",
+            "Eb",
+            "Gb"
+          ],
+          "classes": [
+            0,
+            3,
+            6
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "Db7M",
+          "notas": [
+            "Db",
+            "F",
+            "Ab",
+            "C"
+          ],
+          "classes": [
+            1,
+            5,
+            8,
+            0
+          ]
+        },
+        {
+          "cifra": "Ebm7",
+          "notas": [
+            "Eb",
+            "Gb",
+            "Bb",
+            "Db"
+          ],
+          "classes": [
+            3,
+            6,
+            10,
+            1
+          ]
+        },
+        {
+          "cifra": "Fm7",
+          "notas": [
+            "F",
+            "Ab",
+            "C",
+            "Eb"
+          ],
+          "classes": [
+            5,
+            8,
+            0,
+            3
+          ]
+        },
+        {
+          "cifra": "Gb7M",
+          "notas": [
+            "Gb",
+            "Bb",
+            "Db",
+            "F"
+          ],
+          "classes": [
+            6,
+            10,
+            1,
+            5
+          ]
+        },
+        {
+          "cifra": "Ab7",
+          "notas": [
+            "Ab",
+            "C",
+            "Eb",
+            "Gb"
+          ],
+          "classes": [
+            8,
+            0,
+            3,
+            6
+          ]
+        },
+        {
+          "cifra": "Bbm7",
+          "notas": [
+            "Bb",
+            "Db",
+            "F",
+            "Ab"
+          ],
+          "classes": [
+            10,
+            1,
+            5,
+            8
+          ]
+        },
+        {
+          "cifra": "Cm7(b5)",
+          "notas": [
+            "C",
+            "Eb",
+            "Gb",
+            "Bb"
+          ],
+          "classes": [
+            0,
+            3,
+            6,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "pc": 1,
+      "campo": "minor",
+      "seletor": "C# / Db (Dó# / Réb)",
+      "titulo_v20": "Dó# Menor Natural (Db)",
+      "notas_v20": [
+        "Db",
+        "Eb",
+        "Fb",
+        "Gb",
+        "Ab",
+        "Bbb",
+        "Cb"
+      ],
+      "titulo_proposto": "Dó♯ menor natural (C#)",
+      "notas_propostas": [
+        "C#",
+        "D#",
+        "E",
+        "F#",
+        "G#",
+        "A",
+        "B"
+      ],
+      "triades": [
+        {
+          "cifra": "C#m",
+          "notas": [
+            "C#",
+            "E",
+            "G#"
+          ],
+          "classes": [
+            1,
+            4,
+            8
+          ]
+        },
+        {
+          "cifra": "D#°",
+          "notas": [
+            "D#",
+            "F#",
+            "A"
+          ],
+          "classes": [
+            3,
+            6,
+            9
+          ]
+        },
+        {
+          "cifra": "E",
+          "notas": [
+            "E",
+            "G#",
+            "B"
+          ],
+          "classes": [
+            4,
+            8,
+            11
+          ]
+        },
+        {
+          "cifra": "F#m",
+          "notas": [
+            "F#",
+            "A",
+            "C#"
+          ],
+          "classes": [
+            6,
+            9,
+            1
+          ]
+        },
+        {
+          "cifra": "G#m",
+          "notas": [
+            "G#",
+            "B",
+            "D#"
+          ],
+          "classes": [
+            8,
+            11,
+            3
+          ]
+        },
+        {
+          "cifra": "A",
+          "notas": [
+            "A",
+            "C#",
+            "E"
+          ],
+          "classes": [
+            9,
+            1,
+            4
+          ]
+        },
+        {
+          "cifra": "B",
+          "notas": [
+            "B",
+            "D#",
+            "F#"
+          ],
+          "classes": [
+            11,
+            3,
+            6
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "C#m7",
+          "notas": [
+            "C#",
+            "E",
+            "G#",
+            "B"
+          ],
+          "classes": [
+            1,
+            4,
+            8,
+            11
+          ]
+        },
+        {
+          "cifra": "D#m7(b5)",
+          "notas": [
+            "D#",
+            "F#",
+            "A",
+            "C#"
+          ],
+          "classes": [
+            3,
+            6,
+            9,
+            1
+          ]
+        },
+        {
+          "cifra": "E7M",
+          "notas": [
+            "E",
+            "G#",
+            "B",
+            "D#"
+          ],
+          "classes": [
+            4,
+            8,
+            11,
+            3
+          ]
+        },
+        {
+          "cifra": "F#m7",
+          "notas": [
+            "F#",
+            "A",
+            "C#",
+            "E"
+          ],
+          "classes": [
+            6,
+            9,
+            1,
+            4
+          ]
+        },
+        {
+          "cifra": "G#m7",
+          "notas": [
+            "G#",
+            "B",
+            "D#",
+            "F#"
+          ],
+          "classes": [
+            8,
+            11,
+            3,
+            6
+          ]
+        },
+        {
+          "cifra": "A7M",
+          "notas": [
+            "A",
+            "C#",
+            "E",
+            "G#"
+          ],
+          "classes": [
+            9,
+            1,
+            4,
+            8
+          ]
+        },
+        {
+          "cifra": "B7",
+          "notas": [
+            "B",
+            "D#",
+            "F#",
+            "A"
+          ],
+          "classes": [
+            11,
+            3,
+            6,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "pc": 2,
+      "campo": "major",
+      "seletor": "D (Ré)",
+      "titulo_v20": "Ré Maior (D)",
+      "notas_v20": [
+        "D",
+        "E",
+        "F#",
+        "G",
+        "A",
+        "B",
+        "C#"
+      ],
+      "titulo_proposto": "Ré maior (D)",
+      "notas_propostas": [
+        "D",
+        "E",
+        "F#",
+        "G",
+        "A",
+        "B",
+        "C#"
+      ],
+      "triades": [
+        {
+          "cifra": "D",
+          "notas": [
+            "D",
+            "F#",
+            "A"
+          ],
+          "classes": [
+            2,
+            6,
+            9
+          ]
+        },
+        {
+          "cifra": "Em",
+          "notas": [
+            "E",
+            "G",
+            "B"
+          ],
+          "classes": [
+            4,
+            7,
+            11
+          ]
+        },
+        {
+          "cifra": "F#m",
+          "notas": [
+            "F#",
+            "A",
+            "C#"
+          ],
+          "classes": [
+            6,
+            9,
+            1
+          ]
+        },
+        {
+          "cifra": "G",
+          "notas": [
+            "G",
+            "B",
+            "D"
+          ],
+          "classes": [
+            7,
+            11,
+            2
+          ]
+        },
+        {
+          "cifra": "A",
+          "notas": [
+            "A",
+            "C#",
+            "E"
+          ],
+          "classes": [
+            9,
+            1,
+            4
+          ]
+        },
+        {
+          "cifra": "Bm",
+          "notas": [
+            "B",
+            "D",
+            "F#"
+          ],
+          "classes": [
+            11,
+            2,
+            6
+          ]
+        },
+        {
+          "cifra": "C#°",
+          "notas": [
+            "C#",
+            "E",
+            "G"
+          ],
+          "classes": [
+            1,
+            4,
+            7
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "D7M",
+          "notas": [
+            "D",
+            "F#",
+            "A",
+            "C#"
+          ],
+          "classes": [
+            2,
+            6,
+            9,
+            1
+          ]
+        },
+        {
+          "cifra": "Em7",
+          "notas": [
+            "E",
+            "G",
+            "B",
+            "D"
+          ],
+          "classes": [
+            4,
+            7,
+            11,
+            2
+          ]
+        },
+        {
+          "cifra": "F#m7",
+          "notas": [
+            "F#",
+            "A",
+            "C#",
+            "E"
+          ],
+          "classes": [
+            6,
+            9,
+            1,
+            4
+          ]
+        },
+        {
+          "cifra": "G7M",
+          "notas": [
+            "G",
+            "B",
+            "D",
+            "F#"
+          ],
+          "classes": [
+            7,
+            11,
+            2,
+            6
+          ]
+        },
+        {
+          "cifra": "A7",
+          "notas": [
+            "A",
+            "C#",
+            "E",
+            "G"
+          ],
+          "classes": [
+            9,
+            1,
+            4,
+            7
+          ]
+        },
+        {
+          "cifra": "Bm7",
+          "notas": [
+            "B",
+            "D",
+            "F#",
+            "A"
+          ],
+          "classes": [
+            11,
+            2,
+            6,
+            9
+          ]
+        },
+        {
+          "cifra": "C#m7(b5)",
+          "notas": [
+            "C#",
+            "E",
+            "G",
+            "B"
+          ],
+          "classes": [
+            1,
+            4,
+            7,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "pc": 2,
+      "campo": "minor",
+      "seletor": "D (Ré)",
+      "titulo_v20": "Ré Menor Natural (D)",
+      "notas_v20": [
+        "D",
+        "E",
+        "F",
+        "G",
+        "A",
+        "Bb",
+        "C"
+      ],
+      "titulo_proposto": "Ré menor natural (D)",
+      "notas_propostas": [
+        "D",
+        "E",
+        "F",
+        "G",
+        "A",
+        "Bb",
+        "C"
+      ],
+      "triades": [
+        {
+          "cifra": "Dm",
+          "notas": [
+            "D",
+            "F",
+            "A"
+          ],
+          "classes": [
+            2,
+            5,
+            9
+          ]
+        },
+        {
+          "cifra": "E°",
+          "notas": [
+            "E",
+            "G",
+            "Bb"
+          ],
+          "classes": [
+            4,
+            7,
+            10
+          ]
+        },
+        {
+          "cifra": "F",
+          "notas": [
+            "F",
+            "A",
+            "C"
+          ],
+          "classes": [
+            5,
+            9,
+            0
+          ]
+        },
+        {
+          "cifra": "Gm",
+          "notas": [
+            "G",
+            "Bb",
+            "D"
+          ],
+          "classes": [
+            7,
+            10,
+            2
+          ]
+        },
+        {
+          "cifra": "Am",
+          "notas": [
+            "A",
+            "C",
+            "E"
+          ],
+          "classes": [
+            9,
+            0,
+            4
+          ]
+        },
+        {
+          "cifra": "Bb",
+          "notas": [
+            "Bb",
+            "D",
+            "F"
+          ],
+          "classes": [
+            10,
+            2,
+            5
+          ]
+        },
+        {
+          "cifra": "C",
+          "notas": [
+            "C",
+            "E",
+            "G"
+          ],
+          "classes": [
+            0,
+            4,
+            7
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "Dm7",
+          "notas": [
+            "D",
+            "F",
+            "A",
+            "C"
+          ],
+          "classes": [
+            2,
+            5,
+            9,
+            0
+          ]
+        },
+        {
+          "cifra": "Em7(b5)",
+          "notas": [
+            "E",
+            "G",
+            "Bb",
+            "D"
+          ],
+          "classes": [
+            4,
+            7,
+            10,
+            2
+          ]
+        },
+        {
+          "cifra": "F7M",
+          "notas": [
+            "F",
+            "A",
+            "C",
+            "E"
+          ],
+          "classes": [
+            5,
+            9,
+            0,
+            4
+          ]
+        },
+        {
+          "cifra": "Gm7",
+          "notas": [
+            "G",
+            "Bb",
+            "D",
+            "F"
+          ],
+          "classes": [
+            7,
+            10,
+            2,
+            5
+          ]
+        },
+        {
+          "cifra": "Am7",
+          "notas": [
+            "A",
+            "C",
+            "E",
+            "G"
+          ],
+          "classes": [
+            9,
+            0,
+            4,
+            7
+          ]
+        },
+        {
+          "cifra": "Bb7M",
+          "notas": [
+            "Bb",
+            "D",
+            "F",
+            "A"
+          ],
+          "classes": [
+            10,
+            2,
+            5,
+            9
+          ]
+        },
+        {
+          "cifra": "C7",
+          "notas": [
+            "C",
+            "E",
+            "G",
+            "Bb"
+          ],
+          "classes": [
+            0,
+            4,
+            7,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "pc": 3,
+      "campo": "major",
+      "seletor": "Eb / D# (Mib / Ré#)",
+      "titulo_v20": "Mib Maior (Eb)",
+      "notas_v20": [
+        "Eb",
+        "F",
+        "G",
+        "Ab",
+        "Bb",
+        "C",
+        "D"
+      ],
+      "titulo_proposto": "Mi♭ maior (Eb)",
+      "notas_propostas": [
+        "Eb",
+        "F",
+        "G",
+        "Ab",
+        "Bb",
+        "C",
+        "D"
+      ],
+      "triades": [
+        {
+          "cifra": "Eb",
+          "notas": [
+            "Eb",
+            "G",
+            "Bb"
+          ],
+          "classes": [
+            3,
+            7,
+            10
+          ]
+        },
+        {
+          "cifra": "Fm",
+          "notas": [
+            "F",
+            "Ab",
+            "C"
+          ],
+          "classes": [
+            5,
+            8,
+            0
+          ]
+        },
+        {
+          "cifra": "Gm",
+          "notas": [
+            "G",
+            "Bb",
+            "D"
+          ],
+          "classes": [
+            7,
+            10,
+            2
+          ]
+        },
+        {
+          "cifra": "Ab",
+          "notas": [
+            "Ab",
+            "C",
+            "Eb"
+          ],
+          "classes": [
+            8,
+            0,
+            3
+          ]
+        },
+        {
+          "cifra": "Bb",
+          "notas": [
+            "Bb",
+            "D",
+            "F"
+          ],
+          "classes": [
+            10,
+            2,
+            5
+          ]
+        },
+        {
+          "cifra": "Cm",
+          "notas": [
+            "C",
+            "Eb",
+            "G"
+          ],
+          "classes": [
+            0,
+            3,
+            7
+          ]
+        },
+        {
+          "cifra": "D°",
+          "notas": [
+            "D",
+            "F",
+            "Ab"
+          ],
+          "classes": [
+            2,
+            5,
+            8
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "Eb7M",
+          "notas": [
+            "Eb",
+            "G",
+            "Bb",
+            "D"
+          ],
+          "classes": [
+            3,
+            7,
+            10,
+            2
+          ]
+        },
+        {
+          "cifra": "Fm7",
+          "notas": [
+            "F",
+            "Ab",
+            "C",
+            "Eb"
+          ],
+          "classes": [
+            5,
+            8,
+            0,
+            3
+          ]
+        },
+        {
+          "cifra": "Gm7",
+          "notas": [
+            "G",
+            "Bb",
+            "D",
+            "F"
+          ],
+          "classes": [
+            7,
+            10,
+            2,
+            5
+          ]
+        },
+        {
+          "cifra": "Ab7M",
+          "notas": [
+            "Ab",
+            "C",
+            "Eb",
+            "G"
+          ],
+          "classes": [
+            8,
+            0,
+            3,
+            7
+          ]
+        },
+        {
+          "cifra": "Bb7",
+          "notas": [
+            "Bb",
+            "D",
+            "F",
+            "Ab"
+          ],
+          "classes": [
+            10,
+            2,
+            5,
+            8
+          ]
+        },
+        {
+          "cifra": "Cm7",
+          "notas": [
+            "C",
+            "Eb",
+            "G",
+            "Bb"
+          ],
+          "classes": [
+            0,
+            3,
+            7,
+            10
+          ]
+        },
+        {
+          "cifra": "Dm7(b5)",
+          "notas": [
+            "D",
+            "F",
+            "Ab",
+            "C"
+          ],
+          "classes": [
+            2,
+            5,
+            8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "pc": 3,
+      "campo": "minor",
+      "seletor": "Eb / D# (Mib / Ré#)",
+      "titulo_v20": "Mib Menor Natural (Eb)",
+      "notas_v20": [
+        "Eb",
+        "F",
+        "Gb",
+        "Ab",
+        "Bb",
+        "Cb",
+        "Db"
+      ],
+      "titulo_proposto": "Mi♭ menor natural (Eb)",
+      "notas_propostas": [
+        "Eb",
+        "F",
+        "Gb",
+        "Ab",
+        "Bb",
+        "Cb",
+        "Db"
+      ],
+      "triades": [
+        {
+          "cifra": "Ebm",
+          "notas": [
+            "Eb",
+            "Gb",
+            "Bb"
+          ],
+          "classes": [
+            3,
+            6,
+            10
+          ]
+        },
+        {
+          "cifra": "F°",
+          "notas": [
+            "F",
+            "Ab",
+            "Cb"
+          ],
+          "classes": [
+            5,
+            8,
+            11
+          ]
+        },
+        {
+          "cifra": "Gb",
+          "notas": [
+            "Gb",
+            "Bb",
+            "Db"
+          ],
+          "classes": [
+            6,
+            10,
+            1
+          ]
+        },
+        {
+          "cifra": "Abm",
+          "notas": [
+            "Ab",
+            "Cb",
+            "Eb"
+          ],
+          "classes": [
+            8,
+            11,
+            3
+          ]
+        },
+        {
+          "cifra": "Bbm",
+          "notas": [
+            "Bb",
+            "Db",
+            "F"
+          ],
+          "classes": [
+            10,
+            1,
+            5
+          ]
+        },
+        {
+          "cifra": "Cb",
+          "notas": [
+            "Cb",
+            "Eb",
+            "Gb"
+          ],
+          "classes": [
+            11,
+            3,
+            6
+          ]
+        },
+        {
+          "cifra": "Db",
+          "notas": [
+            "Db",
+            "F",
+            "Ab"
+          ],
+          "classes": [
+            1,
+            5,
+            8
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "Ebm7",
+          "notas": [
+            "Eb",
+            "Gb",
+            "Bb",
+            "Db"
+          ],
+          "classes": [
+            3,
+            6,
+            10,
+            1
+          ]
+        },
+        {
+          "cifra": "Fm7(b5)",
+          "notas": [
+            "F",
+            "Ab",
+            "Cb",
+            "Eb"
+          ],
+          "classes": [
+            5,
+            8,
+            11,
+            3
+          ]
+        },
+        {
+          "cifra": "Gb7M",
+          "notas": [
+            "Gb",
+            "Bb",
+            "Db",
+            "F"
+          ],
+          "classes": [
+            6,
+            10,
+            1,
+            5
+          ]
+        },
+        {
+          "cifra": "Abm7",
+          "notas": [
+            "Ab",
+            "Cb",
+            "Eb",
+            "Gb"
+          ],
+          "classes": [
+            8,
+            11,
+            3,
+            6
+          ]
+        },
+        {
+          "cifra": "Bbm7",
+          "notas": [
+            "Bb",
+            "Db",
+            "F",
+            "Ab"
+          ],
+          "classes": [
+            10,
+            1,
+            5,
+            8
+          ]
+        },
+        {
+          "cifra": "Cb7M",
+          "notas": [
+            "Cb",
+            "Eb",
+            "Gb",
+            "Bb"
+          ],
+          "classes": [
+            11,
+            3,
+            6,
+            10
+          ]
+        },
+        {
+          "cifra": "Db7",
+          "notas": [
+            "Db",
+            "F",
+            "Ab",
+            "Cb"
+          ],
+          "classes": [
+            1,
+            5,
+            8,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "pc": 4,
+      "campo": "major",
+      "seletor": "E (Mi)",
+      "titulo_v20": "Mi Maior (E)",
+      "notas_v20": [
+        "E",
+        "F#",
+        "G#",
+        "A",
+        "B",
+        "C#",
+        "D#"
+      ],
+      "titulo_proposto": "Mi maior (E)",
+      "notas_propostas": [
+        "E",
+        "F#",
+        "G#",
+        "A",
+        "B",
+        "C#",
+        "D#"
+      ],
+      "triades": [
+        {
+          "cifra": "E",
+          "notas": [
+            "E",
+            "G#",
+            "B"
+          ],
+          "classes": [
+            4,
+            8,
+            11
+          ]
+        },
+        {
+          "cifra": "F#m",
+          "notas": [
+            "F#",
+            "A",
+            "C#"
+          ],
+          "classes": [
+            6,
+            9,
+            1
+          ]
+        },
+        {
+          "cifra": "G#m",
+          "notas": [
+            "G#",
+            "B",
+            "D#"
+          ],
+          "classes": [
+            8,
+            11,
+            3
+          ]
+        },
+        {
+          "cifra": "A",
+          "notas": [
+            "A",
+            "C#",
+            "E"
+          ],
+          "classes": [
+            9,
+            1,
+            4
+          ]
+        },
+        {
+          "cifra": "B",
+          "notas": [
+            "B",
+            "D#",
+            "F#"
+          ],
+          "classes": [
+            11,
+            3,
+            6
+          ]
+        },
+        {
+          "cifra": "C#m",
+          "notas": [
+            "C#",
+            "E",
+            "G#"
+          ],
+          "classes": [
+            1,
+            4,
+            8
+          ]
+        },
+        {
+          "cifra": "D#°",
+          "notas": [
+            "D#",
+            "F#",
+            "A"
+          ],
+          "classes": [
+            3,
+            6,
+            9
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "E7M",
+          "notas": [
+            "E",
+            "G#",
+            "B",
+            "D#"
+          ],
+          "classes": [
+            4,
+            8,
+            11,
+            3
+          ]
+        },
+        {
+          "cifra": "F#m7",
+          "notas": [
+            "F#",
+            "A",
+            "C#",
+            "E"
+          ],
+          "classes": [
+            6,
+            9,
+            1,
+            4
+          ]
+        },
+        {
+          "cifra": "G#m7",
+          "notas": [
+            "G#",
+            "B",
+            "D#",
+            "F#"
+          ],
+          "classes": [
+            8,
+            11,
+            3,
+            6
+          ]
+        },
+        {
+          "cifra": "A7M",
+          "notas": [
+            "A",
+            "C#",
+            "E",
+            "G#"
+          ],
+          "classes": [
+            9,
+            1,
+            4,
+            8
+          ]
+        },
+        {
+          "cifra": "B7",
+          "notas": [
+            "B",
+            "D#",
+            "F#",
+            "A"
+          ],
+          "classes": [
+            11,
+            3,
+            6,
+            9
+          ]
+        },
+        {
+          "cifra": "C#m7",
+          "notas": [
+            "C#",
+            "E",
+            "G#",
+            "B"
+          ],
+          "classes": [
+            1,
+            4,
+            8,
+            11
+          ]
+        },
+        {
+          "cifra": "D#m7(b5)",
+          "notas": [
+            "D#",
+            "F#",
+            "A",
+            "C#"
+          ],
+          "classes": [
+            3,
+            6,
+            9,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "pc": 4,
+      "campo": "minor",
+      "seletor": "E (Mi)",
+      "titulo_v20": "Mi Menor Natural (E)",
+      "notas_v20": [
+        "E",
+        "F#",
+        "G",
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "titulo_proposto": "Mi menor natural (E)",
+      "notas_propostas": [
+        "E",
+        "F#",
+        "G",
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "triades": [
+        {
+          "cifra": "Em",
+          "notas": [
+            "E",
+            "G",
+            "B"
+          ],
+          "classes": [
+            4,
+            7,
+            11
+          ]
+        },
+        {
+          "cifra": "F#°",
+          "notas": [
+            "F#",
+            "A",
+            "C"
+          ],
+          "classes": [
+            6,
+            9,
+            0
+          ]
+        },
+        {
+          "cifra": "G",
+          "notas": [
+            "G",
+            "B",
+            "D"
+          ],
+          "classes": [
+            7,
+            11,
+            2
+          ]
+        },
+        {
+          "cifra": "Am",
+          "notas": [
+            "A",
+            "C",
+            "E"
+          ],
+          "classes": [
+            9,
+            0,
+            4
+          ]
+        },
+        {
+          "cifra": "Bm",
+          "notas": [
+            "B",
+            "D",
+            "F#"
+          ],
+          "classes": [
+            11,
+            2,
+            6
+          ]
+        },
+        {
+          "cifra": "C",
+          "notas": [
+            "C",
+            "E",
+            "G"
+          ],
+          "classes": [
+            0,
+            4,
+            7
+          ]
+        },
+        {
+          "cifra": "D",
+          "notas": [
+            "D",
+            "F#",
+            "A"
+          ],
+          "classes": [
+            2,
+            6,
+            9
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "Em7",
+          "notas": [
+            "E",
+            "G",
+            "B",
+            "D"
+          ],
+          "classes": [
+            4,
+            7,
+            11,
+            2
+          ]
+        },
+        {
+          "cifra": "F#m7(b5)",
+          "notas": [
+            "F#",
+            "A",
+            "C",
+            "E"
+          ],
+          "classes": [
+            6,
+            9,
+            0,
+            4
+          ]
+        },
+        {
+          "cifra": "G7M",
+          "notas": [
+            "G",
+            "B",
+            "D",
+            "F#"
+          ],
+          "classes": [
+            7,
+            11,
+            2,
+            6
+          ]
+        },
+        {
+          "cifra": "Am7",
+          "notas": [
+            "A",
+            "C",
+            "E",
+            "G"
+          ],
+          "classes": [
+            9,
+            0,
+            4,
+            7
+          ]
+        },
+        {
+          "cifra": "Bm7",
+          "notas": [
+            "B",
+            "D",
+            "F#",
+            "A"
+          ],
+          "classes": [
+            11,
+            2,
+            6,
+            9
+          ]
+        },
+        {
+          "cifra": "C7M",
+          "notas": [
+            "C",
+            "E",
+            "G",
+            "B"
+          ],
+          "classes": [
+            0,
+            4,
+            7,
+            11
+          ]
+        },
+        {
+          "cifra": "D7",
+          "notas": [
+            "D",
+            "F#",
+            "A",
+            "C"
+          ],
+          "classes": [
+            2,
+            6,
+            9,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "pc": 5,
+      "campo": "major",
+      "seletor": "F (Fá)",
+      "titulo_v20": "Fá Maior (F)",
+      "notas_v20": [
+        "F",
+        "G",
+        "A",
+        "Bb",
+        "C",
+        "D",
+        "E"
+      ],
+      "titulo_proposto": "Fá maior (F)",
+      "notas_propostas": [
+        "F",
+        "G",
+        "A",
+        "Bb",
+        "C",
+        "D",
+        "E"
+      ],
+      "triades": [
+        {
+          "cifra": "F",
+          "notas": [
+            "F",
+            "A",
+            "C"
+          ],
+          "classes": [
+            5,
+            9,
+            0
+          ]
+        },
+        {
+          "cifra": "Gm",
+          "notas": [
+            "G",
+            "Bb",
+            "D"
+          ],
+          "classes": [
+            7,
+            10,
+            2
+          ]
+        },
+        {
+          "cifra": "Am",
+          "notas": [
+            "A",
+            "C",
+            "E"
+          ],
+          "classes": [
+            9,
+            0,
+            4
+          ]
+        },
+        {
+          "cifra": "Bb",
+          "notas": [
+            "Bb",
+            "D",
+            "F"
+          ],
+          "classes": [
+            10,
+            2,
+            5
+          ]
+        },
+        {
+          "cifra": "C",
+          "notas": [
+            "C",
+            "E",
+            "G"
+          ],
+          "classes": [
+            0,
+            4,
+            7
+          ]
+        },
+        {
+          "cifra": "Dm",
+          "notas": [
+            "D",
+            "F",
+            "A"
+          ],
+          "classes": [
+            2,
+            5,
+            9
+          ]
+        },
+        {
+          "cifra": "E°",
+          "notas": [
+            "E",
+            "G",
+            "Bb"
+          ],
+          "classes": [
+            4,
+            7,
+            10
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "F7M",
+          "notas": [
+            "F",
+            "A",
+            "C",
+            "E"
+          ],
+          "classes": [
+            5,
+            9,
+            0,
+            4
+          ]
+        },
+        {
+          "cifra": "Gm7",
+          "notas": [
+            "G",
+            "Bb",
+            "D",
+            "F"
+          ],
+          "classes": [
+            7,
+            10,
+            2,
+            5
+          ]
+        },
+        {
+          "cifra": "Am7",
+          "notas": [
+            "A",
+            "C",
+            "E",
+            "G"
+          ],
+          "classes": [
+            9,
+            0,
+            4,
+            7
+          ]
+        },
+        {
+          "cifra": "Bb7M",
+          "notas": [
+            "Bb",
+            "D",
+            "F",
+            "A"
+          ],
+          "classes": [
+            10,
+            2,
+            5,
+            9
+          ]
+        },
+        {
+          "cifra": "C7",
+          "notas": [
+            "C",
+            "E",
+            "G",
+            "Bb"
+          ],
+          "classes": [
+            0,
+            4,
+            7,
+            10
+          ]
+        },
+        {
+          "cifra": "Dm7",
+          "notas": [
+            "D",
+            "F",
+            "A",
+            "C"
+          ],
+          "classes": [
+            2,
+            5,
+            9,
+            0
+          ]
+        },
+        {
+          "cifra": "Em7(b5)",
+          "notas": [
+            "E",
+            "G",
+            "Bb",
+            "D"
+          ],
+          "classes": [
+            4,
+            7,
+            10,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "pc": 5,
+      "campo": "minor",
+      "seletor": "F (Fá)",
+      "titulo_v20": "Fá Menor Natural (F)",
+      "notas_v20": [
+        "F",
+        "G",
+        "Ab",
+        "Bb",
+        "C",
+        "Db",
+        "Eb"
+      ],
+      "titulo_proposto": "Fá menor natural (F)",
+      "notas_propostas": [
+        "F",
+        "G",
+        "Ab",
+        "Bb",
+        "C",
+        "Db",
+        "Eb"
+      ],
+      "triades": [
+        {
+          "cifra": "Fm",
+          "notas": [
+            "F",
+            "Ab",
+            "C"
+          ],
+          "classes": [
+            5,
+            8,
+            0
+          ]
+        },
+        {
+          "cifra": "G°",
+          "notas": [
+            "G",
+            "Bb",
+            "Db"
+          ],
+          "classes": [
+            7,
+            10,
+            1
+          ]
+        },
+        {
+          "cifra": "Ab",
+          "notas": [
+            "Ab",
+            "C",
+            "Eb"
+          ],
+          "classes": [
+            8,
+            0,
+            3
+          ]
+        },
+        {
+          "cifra": "Bbm",
+          "notas": [
+            "Bb",
+            "Db",
+            "F"
+          ],
+          "classes": [
+            10,
+            1,
+            5
+          ]
+        },
+        {
+          "cifra": "Cm",
+          "notas": [
+            "C",
+            "Eb",
+            "G"
+          ],
+          "classes": [
+            0,
+            3,
+            7
+          ]
+        },
+        {
+          "cifra": "Db",
+          "notas": [
+            "Db",
+            "F",
+            "Ab"
+          ],
+          "classes": [
+            1,
+            5,
+            8
+          ]
+        },
+        {
+          "cifra": "Eb",
+          "notas": [
+            "Eb",
+            "G",
+            "Bb"
+          ],
+          "classes": [
+            3,
+            7,
+            10
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "Fm7",
+          "notas": [
+            "F",
+            "Ab",
+            "C",
+            "Eb"
+          ],
+          "classes": [
+            5,
+            8,
+            0,
+            3
+          ]
+        },
+        {
+          "cifra": "Gm7(b5)",
+          "notas": [
+            "G",
+            "Bb",
+            "Db",
+            "F"
+          ],
+          "classes": [
+            7,
+            10,
+            1,
+            5
+          ]
+        },
+        {
+          "cifra": "Ab7M",
+          "notas": [
+            "Ab",
+            "C",
+            "Eb",
+            "G"
+          ],
+          "classes": [
+            8,
+            0,
+            3,
+            7
+          ]
+        },
+        {
+          "cifra": "Bbm7",
+          "notas": [
+            "Bb",
+            "Db",
+            "F",
+            "Ab"
+          ],
+          "classes": [
+            10,
+            1,
+            5,
+            8
+          ]
+        },
+        {
+          "cifra": "Cm7",
+          "notas": [
+            "C",
+            "Eb",
+            "G",
+            "Bb"
+          ],
+          "classes": [
+            0,
+            3,
+            7,
+            10
+          ]
+        },
+        {
+          "cifra": "Db7M",
+          "notas": [
+            "Db",
+            "F",
+            "Ab",
+            "C"
+          ],
+          "classes": [
+            1,
+            5,
+            8,
+            0
+          ]
+        },
+        {
+          "cifra": "Eb7",
+          "notas": [
+            "Eb",
+            "G",
+            "Bb",
+            "Db"
+          ],
+          "classes": [
+            3,
+            7,
+            10,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "pc": 6,
+      "campo": "major",
+      "seletor": "F# / Gb (Fá# / Solb)",
+      "titulo_v20": "Fá# Maior (F#)",
+      "notas_v20": [
+        "F#",
+        "G#",
+        "A#",
+        "B",
+        "C#",
+        "D#",
+        "E#"
+      ],
+      "titulo_proposto": "Fá♯ maior (F#)",
+      "notas_propostas": [
+        "F#",
+        "G#",
+        "A#",
+        "B",
+        "C#",
+        "D#",
+        "E#"
+      ],
+      "triades": [
+        {
+          "cifra": "F#",
+          "notas": [
+            "F#",
+            "A#",
+            "C#"
+          ],
+          "classes": [
+            6,
+            10,
+            1
+          ]
+        },
+        {
+          "cifra": "G#m",
+          "notas": [
+            "G#",
+            "B",
+            "D#"
+          ],
+          "classes": [
+            8,
+            11,
+            3
+          ]
+        },
+        {
+          "cifra": "A#m",
+          "notas": [
+            "A#",
+            "C#",
+            "E#"
+          ],
+          "classes": [
+            10,
+            1,
+            5
+          ]
+        },
+        {
+          "cifra": "B",
+          "notas": [
+            "B",
+            "D#",
+            "F#"
+          ],
+          "classes": [
+            11,
+            3,
+            6
+          ]
+        },
+        {
+          "cifra": "C#",
+          "notas": [
+            "C#",
+            "E#",
+            "G#"
+          ],
+          "classes": [
+            1,
+            5,
+            8
+          ]
+        },
+        {
+          "cifra": "D#m",
+          "notas": [
+            "D#",
+            "F#",
+            "A#"
+          ],
+          "classes": [
+            3,
+            6,
+            10
+          ]
+        },
+        {
+          "cifra": "E#°",
+          "notas": [
+            "E#",
+            "G#",
+            "B"
+          ],
+          "classes": [
+            5,
+            8,
+            11
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "F#7M",
+          "notas": [
+            "F#",
+            "A#",
+            "C#",
+            "E#"
+          ],
+          "classes": [
+            6,
+            10,
+            1,
+            5
+          ]
+        },
+        {
+          "cifra": "G#m7",
+          "notas": [
+            "G#",
+            "B",
+            "D#",
+            "F#"
+          ],
+          "classes": [
+            8,
+            11,
+            3,
+            6
+          ]
+        },
+        {
+          "cifra": "A#m7",
+          "notas": [
+            "A#",
+            "C#",
+            "E#",
+            "G#"
+          ],
+          "classes": [
+            10,
+            1,
+            5,
+            8
+          ]
+        },
+        {
+          "cifra": "B7M",
+          "notas": [
+            "B",
+            "D#",
+            "F#",
+            "A#"
+          ],
+          "classes": [
+            11,
+            3,
+            6,
+            10
+          ]
+        },
+        {
+          "cifra": "C#7",
+          "notas": [
+            "C#",
+            "E#",
+            "G#",
+            "B"
+          ],
+          "classes": [
+            1,
+            5,
+            8,
+            11
+          ]
+        },
+        {
+          "cifra": "D#m7",
+          "notas": [
+            "D#",
+            "F#",
+            "A#",
+            "C#"
+          ],
+          "classes": [
+            3,
+            6,
+            10,
+            1
+          ]
+        },
+        {
+          "cifra": "E#m7(b5)",
+          "notas": [
+            "E#",
+            "G#",
+            "B",
+            "D#"
+          ],
+          "classes": [
+            5,
+            8,
+            11,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "pc": 6,
+      "campo": "minor",
+      "seletor": "F# / Gb (Fá# / Solb)",
+      "titulo_v20": "Fá# Menor Natural (F#)",
+      "notas_v20": [
+        "F#",
+        "G#",
+        "A",
+        "B",
+        "C#",
+        "D",
+        "E"
+      ],
+      "titulo_proposto": "Fá♯ menor natural (F#)",
+      "notas_propostas": [
+        "F#",
+        "G#",
+        "A",
+        "B",
+        "C#",
+        "D",
+        "E"
+      ],
+      "triades": [
+        {
+          "cifra": "F#m",
+          "notas": [
+            "F#",
+            "A",
+            "C#"
+          ],
+          "classes": [
+            6,
+            9,
+            1
+          ]
+        },
+        {
+          "cifra": "G#°",
+          "notas": [
+            "G#",
+            "B",
+            "D"
+          ],
+          "classes": [
+            8,
+            11,
+            2
+          ]
+        },
+        {
+          "cifra": "A",
+          "notas": [
+            "A",
+            "C#",
+            "E"
+          ],
+          "classes": [
+            9,
+            1,
+            4
+          ]
+        },
+        {
+          "cifra": "Bm",
+          "notas": [
+            "B",
+            "D",
+            "F#"
+          ],
+          "classes": [
+            11,
+            2,
+            6
+          ]
+        },
+        {
+          "cifra": "C#m",
+          "notas": [
+            "C#",
+            "E",
+            "G#"
+          ],
+          "classes": [
+            1,
+            4,
+            8
+          ]
+        },
+        {
+          "cifra": "D",
+          "notas": [
+            "D",
+            "F#",
+            "A"
+          ],
+          "classes": [
+            2,
+            6,
+            9
+          ]
+        },
+        {
+          "cifra": "E",
+          "notas": [
+            "E",
+            "G#",
+            "B"
+          ],
+          "classes": [
+            4,
+            8,
+            11
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "F#m7",
+          "notas": [
+            "F#",
+            "A",
+            "C#",
+            "E"
+          ],
+          "classes": [
+            6,
+            9,
+            1,
+            4
+          ]
+        },
+        {
+          "cifra": "G#m7(b5)",
+          "notas": [
+            "G#",
+            "B",
+            "D",
+            "F#"
+          ],
+          "classes": [
+            8,
+            11,
+            2,
+            6
+          ]
+        },
+        {
+          "cifra": "A7M",
+          "notas": [
+            "A",
+            "C#",
+            "E",
+            "G#"
+          ],
+          "classes": [
+            9,
+            1,
+            4,
+            8
+          ]
+        },
+        {
+          "cifra": "Bm7",
+          "notas": [
+            "B",
+            "D",
+            "F#",
+            "A"
+          ],
+          "classes": [
+            11,
+            2,
+            6,
+            9
+          ]
+        },
+        {
+          "cifra": "C#m7",
+          "notas": [
+            "C#",
+            "E",
+            "G#",
+            "B"
+          ],
+          "classes": [
+            1,
+            4,
+            8,
+            11
+          ]
+        },
+        {
+          "cifra": "D7M",
+          "notas": [
+            "D",
+            "F#",
+            "A",
+            "C#"
+          ],
+          "classes": [
+            2,
+            6,
+            9,
+            1
+          ]
+        },
+        {
+          "cifra": "E7",
+          "notas": [
+            "E",
+            "G#",
+            "B",
+            "D"
+          ],
+          "classes": [
+            4,
+            8,
+            11,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "pc": 7,
+      "campo": "major",
+      "seletor": "G (Sol)",
+      "titulo_v20": "Sol Maior (G)",
+      "notas_v20": [
+        "G",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F#"
+      ],
+      "titulo_proposto": "Sol maior (G)",
+      "notas_propostas": [
+        "G",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F#"
+      ],
+      "triades": [
+        {
+          "cifra": "G",
+          "notas": [
+            "G",
+            "B",
+            "D"
+          ],
+          "classes": [
+            7,
+            11,
+            2
+          ]
+        },
+        {
+          "cifra": "Am",
+          "notas": [
+            "A",
+            "C",
+            "E"
+          ],
+          "classes": [
+            9,
+            0,
+            4
+          ]
+        },
+        {
+          "cifra": "Bm",
+          "notas": [
+            "B",
+            "D",
+            "F#"
+          ],
+          "classes": [
+            11,
+            2,
+            6
+          ]
+        },
+        {
+          "cifra": "C",
+          "notas": [
+            "C",
+            "E",
+            "G"
+          ],
+          "classes": [
+            0,
+            4,
+            7
+          ]
+        },
+        {
+          "cifra": "D",
+          "notas": [
+            "D",
+            "F#",
+            "A"
+          ],
+          "classes": [
+            2,
+            6,
+            9
+          ]
+        },
+        {
+          "cifra": "Em",
+          "notas": [
+            "E",
+            "G",
+            "B"
+          ],
+          "classes": [
+            4,
+            7,
+            11
+          ]
+        },
+        {
+          "cifra": "F#°",
+          "notas": [
+            "F#",
+            "A",
+            "C"
+          ],
+          "classes": [
+            6,
+            9,
+            0
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "G7M",
+          "notas": [
+            "G",
+            "B",
+            "D",
+            "F#"
+          ],
+          "classes": [
+            7,
+            11,
+            2,
+            6
+          ]
+        },
+        {
+          "cifra": "Am7",
+          "notas": [
+            "A",
+            "C",
+            "E",
+            "G"
+          ],
+          "classes": [
+            9,
+            0,
+            4,
+            7
+          ]
+        },
+        {
+          "cifra": "Bm7",
+          "notas": [
+            "B",
+            "D",
+            "F#",
+            "A"
+          ],
+          "classes": [
+            11,
+            2,
+            6,
+            9
+          ]
+        },
+        {
+          "cifra": "C7M",
+          "notas": [
+            "C",
+            "E",
+            "G",
+            "B"
+          ],
+          "classes": [
+            0,
+            4,
+            7,
+            11
+          ]
+        },
+        {
+          "cifra": "D7",
+          "notas": [
+            "D",
+            "F#",
+            "A",
+            "C"
+          ],
+          "classes": [
+            2,
+            6,
+            9,
+            0
+          ]
+        },
+        {
+          "cifra": "Em7",
+          "notas": [
+            "E",
+            "G",
+            "B",
+            "D"
+          ],
+          "classes": [
+            4,
+            7,
+            11,
+            2
+          ]
+        },
+        {
+          "cifra": "F#m7(b5)",
+          "notas": [
+            "F#",
+            "A",
+            "C",
+            "E"
+          ],
+          "classes": [
+            6,
+            9,
+            0,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "pc": 7,
+      "campo": "minor",
+      "seletor": "G (Sol)",
+      "titulo_v20": "Sol Menor Natural (G)",
+      "notas_v20": [
+        "G",
+        "A",
+        "Bb",
+        "C",
+        "D",
+        "Eb",
+        "F"
+      ],
+      "titulo_proposto": "Sol menor natural (G)",
+      "notas_propostas": [
+        "G",
+        "A",
+        "Bb",
+        "C",
+        "D",
+        "Eb",
+        "F"
+      ],
+      "triades": [
+        {
+          "cifra": "Gm",
+          "notas": [
+            "G",
+            "Bb",
+            "D"
+          ],
+          "classes": [
+            7,
+            10,
+            2
+          ]
+        },
+        {
+          "cifra": "A°",
+          "notas": [
+            "A",
+            "C",
+            "Eb"
+          ],
+          "classes": [
+            9,
+            0,
+            3
+          ]
+        },
+        {
+          "cifra": "Bb",
+          "notas": [
+            "Bb",
+            "D",
+            "F"
+          ],
+          "classes": [
+            10,
+            2,
+            5
+          ]
+        },
+        {
+          "cifra": "Cm",
+          "notas": [
+            "C",
+            "Eb",
+            "G"
+          ],
+          "classes": [
+            0,
+            3,
+            7
+          ]
+        },
+        {
+          "cifra": "Dm",
+          "notas": [
+            "D",
+            "F",
+            "A"
+          ],
+          "classes": [
+            2,
+            5,
+            9
+          ]
+        },
+        {
+          "cifra": "Eb",
+          "notas": [
+            "Eb",
+            "G",
+            "Bb"
+          ],
+          "classes": [
+            3,
+            7,
+            10
+          ]
+        },
+        {
+          "cifra": "F",
+          "notas": [
+            "F",
+            "A",
+            "C"
+          ],
+          "classes": [
+            5,
+            9,
+            0
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "Gm7",
+          "notas": [
+            "G",
+            "Bb",
+            "D",
+            "F"
+          ],
+          "classes": [
+            7,
+            10,
+            2,
+            5
+          ]
+        },
+        {
+          "cifra": "Am7(b5)",
+          "notas": [
+            "A",
+            "C",
+            "Eb",
+            "G"
+          ],
+          "classes": [
+            9,
+            0,
+            3,
+            7
+          ]
+        },
+        {
+          "cifra": "Bb7M",
+          "notas": [
+            "Bb",
+            "D",
+            "F",
+            "A"
+          ],
+          "classes": [
+            10,
+            2,
+            5,
+            9
+          ]
+        },
+        {
+          "cifra": "Cm7",
+          "notas": [
+            "C",
+            "Eb",
+            "G",
+            "Bb"
+          ],
+          "classes": [
+            0,
+            3,
+            7,
+            10
+          ]
+        },
+        {
+          "cifra": "Dm7",
+          "notas": [
+            "D",
+            "F",
+            "A",
+            "C"
+          ],
+          "classes": [
+            2,
+            5,
+            9,
+            0
+          ]
+        },
+        {
+          "cifra": "Eb7M",
+          "notas": [
+            "Eb",
+            "G",
+            "Bb",
+            "D"
+          ],
+          "classes": [
+            3,
+            7,
+            10,
+            2
+          ]
+        },
+        {
+          "cifra": "F7",
+          "notas": [
+            "F",
+            "A",
+            "C",
+            "Eb"
+          ],
+          "classes": [
+            5,
+            9,
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "pc": 8,
+      "campo": "major",
+      "seletor": "Ab / G# (Láb / Sol#)",
+      "titulo_v20": "Láb Maior (Ab)",
+      "notas_v20": [
+        "Ab",
+        "Bb",
+        "C",
+        "Db",
+        "Eb",
+        "F",
+        "G"
+      ],
+      "titulo_proposto": "Lá♭ maior (Ab)",
+      "notas_propostas": [
+        "Ab",
+        "Bb",
+        "C",
+        "Db",
+        "Eb",
+        "F",
+        "G"
+      ],
+      "triades": [
+        {
+          "cifra": "Ab",
+          "notas": [
+            "Ab",
+            "C",
+            "Eb"
+          ],
+          "classes": [
+            8,
+            0,
+            3
+          ]
+        },
+        {
+          "cifra": "Bbm",
+          "notas": [
+            "Bb",
+            "Db",
+            "F"
+          ],
+          "classes": [
+            10,
+            1,
+            5
+          ]
+        },
+        {
+          "cifra": "Cm",
+          "notas": [
+            "C",
+            "Eb",
+            "G"
+          ],
+          "classes": [
+            0,
+            3,
+            7
+          ]
+        },
+        {
+          "cifra": "Db",
+          "notas": [
+            "Db",
+            "F",
+            "Ab"
+          ],
+          "classes": [
+            1,
+            5,
+            8
+          ]
+        },
+        {
+          "cifra": "Eb",
+          "notas": [
+            "Eb",
+            "G",
+            "Bb"
+          ],
+          "classes": [
+            3,
+            7,
+            10
+          ]
+        },
+        {
+          "cifra": "Fm",
+          "notas": [
+            "F",
+            "Ab",
+            "C"
+          ],
+          "classes": [
+            5,
+            8,
+            0
+          ]
+        },
+        {
+          "cifra": "G°",
+          "notas": [
+            "G",
+            "Bb",
+            "Db"
+          ],
+          "classes": [
+            7,
+            10,
+            1
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "Ab7M",
+          "notas": [
+            "Ab",
+            "C",
+            "Eb",
+            "G"
+          ],
+          "classes": [
+            8,
+            0,
+            3,
+            7
+          ]
+        },
+        {
+          "cifra": "Bbm7",
+          "notas": [
+            "Bb",
+            "Db",
+            "F",
+            "Ab"
+          ],
+          "classes": [
+            10,
+            1,
+            5,
+            8
+          ]
+        },
+        {
+          "cifra": "Cm7",
+          "notas": [
+            "C",
+            "Eb",
+            "G",
+            "Bb"
+          ],
+          "classes": [
+            0,
+            3,
+            7,
+            10
+          ]
+        },
+        {
+          "cifra": "Db7M",
+          "notas": [
+            "Db",
+            "F",
+            "Ab",
+            "C"
+          ],
+          "classes": [
+            1,
+            5,
+            8,
+            0
+          ]
+        },
+        {
+          "cifra": "Eb7",
+          "notas": [
+            "Eb",
+            "G",
+            "Bb",
+            "Db"
+          ],
+          "classes": [
+            3,
+            7,
+            10,
+            1
+          ]
+        },
+        {
+          "cifra": "Fm7",
+          "notas": [
+            "F",
+            "Ab",
+            "C",
+            "Eb"
+          ],
+          "classes": [
+            5,
+            8,
+            0,
+            3
+          ]
+        },
+        {
+          "cifra": "Gm7(b5)",
+          "notas": [
+            "G",
+            "Bb",
+            "Db",
+            "F"
+          ],
+          "classes": [
+            7,
+            10,
+            1,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "pc": 8,
+      "campo": "minor",
+      "seletor": "Ab / G# (Láb / Sol#)",
+      "titulo_v20": "Láb Menor Natural (Ab)",
+      "notas_v20": [
+        "Ab",
+        "Bb",
+        "Cb",
+        "Db",
+        "Eb",
+        "Fb",
+        "Gb"
+      ],
+      "titulo_proposto": "Sol♯ menor natural (G#)",
+      "notas_propostas": [
+        "G#",
+        "A#",
+        "B",
+        "C#",
+        "D#",
+        "E",
+        "F#"
+      ],
+      "triades": [
+        {
+          "cifra": "G#m",
+          "notas": [
+            "G#",
+            "B",
+            "D#"
+          ],
+          "classes": [
+            8,
+            11,
+            3
+          ]
+        },
+        {
+          "cifra": "A#°",
+          "notas": [
+            "A#",
+            "C#",
+            "E"
+          ],
+          "classes": [
+            10,
+            1,
+            4
+          ]
+        },
+        {
+          "cifra": "B",
+          "notas": [
+            "B",
+            "D#",
+            "F#"
+          ],
+          "classes": [
+            11,
+            3,
+            6
+          ]
+        },
+        {
+          "cifra": "C#m",
+          "notas": [
+            "C#",
+            "E",
+            "G#"
+          ],
+          "classes": [
+            1,
+            4,
+            8
+          ]
+        },
+        {
+          "cifra": "D#m",
+          "notas": [
+            "D#",
+            "F#",
+            "A#"
+          ],
+          "classes": [
+            3,
+            6,
+            10
+          ]
+        },
+        {
+          "cifra": "E",
+          "notas": [
+            "E",
+            "G#",
+            "B"
+          ],
+          "classes": [
+            4,
+            8,
+            11
+          ]
+        },
+        {
+          "cifra": "F#",
+          "notas": [
+            "F#",
+            "A#",
+            "C#"
+          ],
+          "classes": [
+            6,
+            10,
+            1
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "G#m7",
+          "notas": [
+            "G#",
+            "B",
+            "D#",
+            "F#"
+          ],
+          "classes": [
+            8,
+            11,
+            3,
+            6
+          ]
+        },
+        {
+          "cifra": "A#m7(b5)",
+          "notas": [
+            "A#",
+            "C#",
+            "E",
+            "G#"
+          ],
+          "classes": [
+            10,
+            1,
+            4,
+            8
+          ]
+        },
+        {
+          "cifra": "B7M",
+          "notas": [
+            "B",
+            "D#",
+            "F#",
+            "A#"
+          ],
+          "classes": [
+            11,
+            3,
+            6,
+            10
+          ]
+        },
+        {
+          "cifra": "C#m7",
+          "notas": [
+            "C#",
+            "E",
+            "G#",
+            "B"
+          ],
+          "classes": [
+            1,
+            4,
+            8,
+            11
+          ]
+        },
+        {
+          "cifra": "D#m7",
+          "notas": [
+            "D#",
+            "F#",
+            "A#",
+            "C#"
+          ],
+          "classes": [
+            3,
+            6,
+            10,
+            1
+          ]
+        },
+        {
+          "cifra": "E7M",
+          "notas": [
+            "E",
+            "G#",
+            "B",
+            "D#"
+          ],
+          "classes": [
+            4,
+            8,
+            11,
+            3
+          ]
+        },
+        {
+          "cifra": "F#7",
+          "notas": [
+            "F#",
+            "A#",
+            "C#",
+            "E"
+          ],
+          "classes": [
+            6,
+            10,
+            1,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "pc": 9,
+      "campo": "major",
+      "seletor": "A (Lá)",
+      "titulo_v20": "Lá Maior (A)",
+      "notas_v20": [
+        "A",
+        "B",
+        "C#",
+        "D",
+        "E",
+        "F#",
+        "G#"
+      ],
+      "titulo_proposto": "Lá maior (A)",
+      "notas_propostas": [
+        "A",
+        "B",
+        "C#",
+        "D",
+        "E",
+        "F#",
+        "G#"
+      ],
+      "triades": [
+        {
+          "cifra": "A",
+          "notas": [
+            "A",
+            "C#",
+            "E"
+          ],
+          "classes": [
+            9,
+            1,
+            4
+          ]
+        },
+        {
+          "cifra": "Bm",
+          "notas": [
+            "B",
+            "D",
+            "F#"
+          ],
+          "classes": [
+            11,
+            2,
+            6
+          ]
+        },
+        {
+          "cifra": "C#m",
+          "notas": [
+            "C#",
+            "E",
+            "G#"
+          ],
+          "classes": [
+            1,
+            4,
+            8
+          ]
+        },
+        {
+          "cifra": "D",
+          "notas": [
+            "D",
+            "F#",
+            "A"
+          ],
+          "classes": [
+            2,
+            6,
+            9
+          ]
+        },
+        {
+          "cifra": "E",
+          "notas": [
+            "E",
+            "G#",
+            "B"
+          ],
+          "classes": [
+            4,
+            8,
+            11
+          ]
+        },
+        {
+          "cifra": "F#m",
+          "notas": [
+            "F#",
+            "A",
+            "C#"
+          ],
+          "classes": [
+            6,
+            9,
+            1
+          ]
+        },
+        {
+          "cifra": "G#°",
+          "notas": [
+            "G#",
+            "B",
+            "D"
+          ],
+          "classes": [
+            8,
+            11,
+            2
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "A7M",
+          "notas": [
+            "A",
+            "C#",
+            "E",
+            "G#"
+          ],
+          "classes": [
+            9,
+            1,
+            4,
+            8
+          ]
+        },
+        {
+          "cifra": "Bm7",
+          "notas": [
+            "B",
+            "D",
+            "F#",
+            "A"
+          ],
+          "classes": [
+            11,
+            2,
+            6,
+            9
+          ]
+        },
+        {
+          "cifra": "C#m7",
+          "notas": [
+            "C#",
+            "E",
+            "G#",
+            "B"
+          ],
+          "classes": [
+            1,
+            4,
+            8,
+            11
+          ]
+        },
+        {
+          "cifra": "D7M",
+          "notas": [
+            "D",
+            "F#",
+            "A",
+            "C#"
+          ],
+          "classes": [
+            2,
+            6,
+            9,
+            1
+          ]
+        },
+        {
+          "cifra": "E7",
+          "notas": [
+            "E",
+            "G#",
+            "B",
+            "D"
+          ],
+          "classes": [
+            4,
+            8,
+            11,
+            2
+          ]
+        },
+        {
+          "cifra": "F#m7",
+          "notas": [
+            "F#",
+            "A",
+            "C#",
+            "E"
+          ],
+          "classes": [
+            6,
+            9,
+            1,
+            4
+          ]
+        },
+        {
+          "cifra": "G#m7(b5)",
+          "notas": [
+            "G#",
+            "B",
+            "D",
+            "F#"
+          ],
+          "classes": [
+            8,
+            11,
+            2,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "pc": 9,
+      "campo": "minor",
+      "seletor": "A (Lá)",
+      "titulo_v20": "Lá Menor Natural (A)",
+      "notas_v20": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "titulo_proposto": "Lá menor natural (A)",
+      "notas_propostas": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "triades": [
+        {
+          "cifra": "Am",
+          "notas": [
+            "A",
+            "C",
+            "E"
+          ],
+          "classes": [
+            9,
+            0,
+            4
+          ]
+        },
+        {
+          "cifra": "B°",
+          "notas": [
+            "B",
+            "D",
+            "F"
+          ],
+          "classes": [
+            11,
+            2,
+            5
+          ]
+        },
+        {
+          "cifra": "C",
+          "notas": [
+            "C",
+            "E",
+            "G"
+          ],
+          "classes": [
+            0,
+            4,
+            7
+          ]
+        },
+        {
+          "cifra": "Dm",
+          "notas": [
+            "D",
+            "F",
+            "A"
+          ],
+          "classes": [
+            2,
+            5,
+            9
+          ]
+        },
+        {
+          "cifra": "Em",
+          "notas": [
+            "E",
+            "G",
+            "B"
+          ],
+          "classes": [
+            4,
+            7,
+            11
+          ]
+        },
+        {
+          "cifra": "F",
+          "notas": [
+            "F",
+            "A",
+            "C"
+          ],
+          "classes": [
+            5,
+            9,
+            0
+          ]
+        },
+        {
+          "cifra": "G",
+          "notas": [
+            "G",
+            "B",
+            "D"
+          ],
+          "classes": [
+            7,
+            11,
+            2
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "Am7",
+          "notas": [
+            "A",
+            "C",
+            "E",
+            "G"
+          ],
+          "classes": [
+            9,
+            0,
+            4,
+            7
+          ]
+        },
+        {
+          "cifra": "Bm7(b5)",
+          "notas": [
+            "B",
+            "D",
+            "F",
+            "A"
+          ],
+          "classes": [
+            11,
+            2,
+            5,
+            9
+          ]
+        },
+        {
+          "cifra": "C7M",
+          "notas": [
+            "C",
+            "E",
+            "G",
+            "B"
+          ],
+          "classes": [
+            0,
+            4,
+            7,
+            11
+          ]
+        },
+        {
+          "cifra": "Dm7",
+          "notas": [
+            "D",
+            "F",
+            "A",
+            "C"
+          ],
+          "classes": [
+            2,
+            5,
+            9,
+            0
+          ]
+        },
+        {
+          "cifra": "Em7",
+          "notas": [
+            "E",
+            "G",
+            "B",
+            "D"
+          ],
+          "classes": [
+            4,
+            7,
+            11,
+            2
+          ]
+        },
+        {
+          "cifra": "F7M",
+          "notas": [
+            "F",
+            "A",
+            "C",
+            "E"
+          ],
+          "classes": [
+            5,
+            9,
+            0,
+            4
+          ]
+        },
+        {
+          "cifra": "G7",
+          "notas": [
+            "G",
+            "B",
+            "D",
+            "F"
+          ],
+          "classes": [
+            7,
+            11,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "pc": 10,
+      "campo": "major",
+      "seletor": "Bb / A# (Sib / Lá#)",
+      "titulo_v20": "Sib Maior (Bb)",
+      "notas_v20": [
+        "Bb",
+        "C",
+        "D",
+        "Eb",
+        "F",
+        "G",
+        "A"
+      ],
+      "titulo_proposto": "Si♭ maior (Bb)",
+      "notas_propostas": [
+        "Bb",
+        "C",
+        "D",
+        "Eb",
+        "F",
+        "G",
+        "A"
+      ],
+      "triades": [
+        {
+          "cifra": "Bb",
+          "notas": [
+            "Bb",
+            "D",
+            "F"
+          ],
+          "classes": [
+            10,
+            2,
+            5
+          ]
+        },
+        {
+          "cifra": "Cm",
+          "notas": [
+            "C",
+            "Eb",
+            "G"
+          ],
+          "classes": [
+            0,
+            3,
+            7
+          ]
+        },
+        {
+          "cifra": "Dm",
+          "notas": [
+            "D",
+            "F",
+            "A"
+          ],
+          "classes": [
+            2,
+            5,
+            9
+          ]
+        },
+        {
+          "cifra": "Eb",
+          "notas": [
+            "Eb",
+            "G",
+            "Bb"
+          ],
+          "classes": [
+            3,
+            7,
+            10
+          ]
+        },
+        {
+          "cifra": "F",
+          "notas": [
+            "F",
+            "A",
+            "C"
+          ],
+          "classes": [
+            5,
+            9,
+            0
+          ]
+        },
+        {
+          "cifra": "Gm",
+          "notas": [
+            "G",
+            "Bb",
+            "D"
+          ],
+          "classes": [
+            7,
+            10,
+            2
+          ]
+        },
+        {
+          "cifra": "A°",
+          "notas": [
+            "A",
+            "C",
+            "Eb"
+          ],
+          "classes": [
+            9,
+            0,
+            3
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "Bb7M",
+          "notas": [
+            "Bb",
+            "D",
+            "F",
+            "A"
+          ],
+          "classes": [
+            10,
+            2,
+            5,
+            9
+          ]
+        },
+        {
+          "cifra": "Cm7",
+          "notas": [
+            "C",
+            "Eb",
+            "G",
+            "Bb"
+          ],
+          "classes": [
+            0,
+            3,
+            7,
+            10
+          ]
+        },
+        {
+          "cifra": "Dm7",
+          "notas": [
+            "D",
+            "F",
+            "A",
+            "C"
+          ],
+          "classes": [
+            2,
+            5,
+            9,
+            0
+          ]
+        },
+        {
+          "cifra": "Eb7M",
+          "notas": [
+            "Eb",
+            "G",
+            "Bb",
+            "D"
+          ],
+          "classes": [
+            3,
+            7,
+            10,
+            2
+          ]
+        },
+        {
+          "cifra": "F7",
+          "notas": [
+            "F",
+            "A",
+            "C",
+            "Eb"
+          ],
+          "classes": [
+            5,
+            9,
+            0,
+            3
+          ]
+        },
+        {
+          "cifra": "Gm7",
+          "notas": [
+            "G",
+            "Bb",
+            "D",
+            "F"
+          ],
+          "classes": [
+            7,
+            10,
+            2,
+            5
+          ]
+        },
+        {
+          "cifra": "Am7(b5)",
+          "notas": [
+            "A",
+            "C",
+            "Eb",
+            "G"
+          ],
+          "classes": [
+            9,
+            0,
+            3,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "pc": 10,
+      "campo": "minor",
+      "seletor": "Bb / A# (Sib / Lá#)",
+      "titulo_v20": "Sib Menor Natural (Bb)",
+      "notas_v20": [
+        "Bb",
+        "C",
+        "Db",
+        "Eb",
+        "F",
+        "Gb",
+        "Ab"
+      ],
+      "titulo_proposto": "Si♭ menor natural (Bb)",
+      "notas_propostas": [
+        "Bb",
+        "C",
+        "Db",
+        "Eb",
+        "F",
+        "Gb",
+        "Ab"
+      ],
+      "triades": [
+        {
+          "cifra": "Bbm",
+          "notas": [
+            "Bb",
+            "Db",
+            "F"
+          ],
+          "classes": [
+            10,
+            1,
+            5
+          ]
+        },
+        {
+          "cifra": "C°",
+          "notas": [
+            "C",
+            "Eb",
+            "Gb"
+          ],
+          "classes": [
+            0,
+            3,
+            6
+          ]
+        },
+        {
+          "cifra": "Db",
+          "notas": [
+            "Db",
+            "F",
+            "Ab"
+          ],
+          "classes": [
+            1,
+            5,
+            8
+          ]
+        },
+        {
+          "cifra": "Ebm",
+          "notas": [
+            "Eb",
+            "Gb",
+            "Bb"
+          ],
+          "classes": [
+            3,
+            6,
+            10
+          ]
+        },
+        {
+          "cifra": "Fm",
+          "notas": [
+            "F",
+            "Ab",
+            "C"
+          ],
+          "classes": [
+            5,
+            8,
+            0
+          ]
+        },
+        {
+          "cifra": "Gb",
+          "notas": [
+            "Gb",
+            "Bb",
+            "Db"
+          ],
+          "classes": [
+            6,
+            10,
+            1
+          ]
+        },
+        {
+          "cifra": "Ab",
+          "notas": [
+            "Ab",
+            "C",
+            "Eb"
+          ],
+          "classes": [
+            8,
+            0,
+            3
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "Bbm7",
+          "notas": [
+            "Bb",
+            "Db",
+            "F",
+            "Ab"
+          ],
+          "classes": [
+            10,
+            1,
+            5,
+            8
+          ]
+        },
+        {
+          "cifra": "Cm7(b5)",
+          "notas": [
+            "C",
+            "Eb",
+            "Gb",
+            "Bb"
+          ],
+          "classes": [
+            0,
+            3,
+            6,
+            10
+          ]
+        },
+        {
+          "cifra": "Db7M",
+          "notas": [
+            "Db",
+            "F",
+            "Ab",
+            "C"
+          ],
+          "classes": [
+            1,
+            5,
+            8,
+            0
+          ]
+        },
+        {
+          "cifra": "Ebm7",
+          "notas": [
+            "Eb",
+            "Gb",
+            "Bb",
+            "Db"
+          ],
+          "classes": [
+            3,
+            6,
+            10,
+            1
+          ]
+        },
+        {
+          "cifra": "Fm7",
+          "notas": [
+            "F",
+            "Ab",
+            "C",
+            "Eb"
+          ],
+          "classes": [
+            5,
+            8,
+            0,
+            3
+          ]
+        },
+        {
+          "cifra": "Gb7M",
+          "notas": [
+            "Gb",
+            "Bb",
+            "Db",
+            "F"
+          ],
+          "classes": [
+            6,
+            10,
+            1,
+            5
+          ]
+        },
+        {
+          "cifra": "Ab7",
+          "notas": [
+            "Ab",
+            "C",
+            "Eb",
+            "Gb"
+          ],
+          "classes": [
+            8,
+            0,
+            3,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "pc": 11,
+      "campo": "major",
+      "seletor": "B (Si)",
+      "titulo_v20": "Si Maior (B)",
+      "notas_v20": [
+        "B",
+        "C#",
+        "D#",
+        "E",
+        "F#",
+        "G#",
+        "A#"
+      ],
+      "titulo_proposto": "Si maior (B)",
+      "notas_propostas": [
+        "B",
+        "C#",
+        "D#",
+        "E",
+        "F#",
+        "G#",
+        "A#"
+      ],
+      "triades": [
+        {
+          "cifra": "B",
+          "notas": [
+            "B",
+            "D#",
+            "F#"
+          ],
+          "classes": [
+            11,
+            3,
+            6
+          ]
+        },
+        {
+          "cifra": "C#m",
+          "notas": [
+            "C#",
+            "E",
+            "G#"
+          ],
+          "classes": [
+            1,
+            4,
+            8
+          ]
+        },
+        {
+          "cifra": "D#m",
+          "notas": [
+            "D#",
+            "F#",
+            "A#"
+          ],
+          "classes": [
+            3,
+            6,
+            10
+          ]
+        },
+        {
+          "cifra": "E",
+          "notas": [
+            "E",
+            "G#",
+            "B"
+          ],
+          "classes": [
+            4,
+            8,
+            11
+          ]
+        },
+        {
+          "cifra": "F#",
+          "notas": [
+            "F#",
+            "A#",
+            "C#"
+          ],
+          "classes": [
+            6,
+            10,
+            1
+          ]
+        },
+        {
+          "cifra": "G#m",
+          "notas": [
+            "G#",
+            "B",
+            "D#"
+          ],
+          "classes": [
+            8,
+            11,
+            3
+          ]
+        },
+        {
+          "cifra": "A#°",
+          "notas": [
+            "A#",
+            "C#",
+            "E"
+          ],
+          "classes": [
+            10,
+            1,
+            4
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "B7M",
+          "notas": [
+            "B",
+            "D#",
+            "F#",
+            "A#"
+          ],
+          "classes": [
+            11,
+            3,
+            6,
+            10
+          ]
+        },
+        {
+          "cifra": "C#m7",
+          "notas": [
+            "C#",
+            "E",
+            "G#",
+            "B"
+          ],
+          "classes": [
+            1,
+            4,
+            8,
+            11
+          ]
+        },
+        {
+          "cifra": "D#m7",
+          "notas": [
+            "D#",
+            "F#",
+            "A#",
+            "C#"
+          ],
+          "classes": [
+            3,
+            6,
+            10,
+            1
+          ]
+        },
+        {
+          "cifra": "E7M",
+          "notas": [
+            "E",
+            "G#",
+            "B",
+            "D#"
+          ],
+          "classes": [
+            4,
+            8,
+            11,
+            3
+          ]
+        },
+        {
+          "cifra": "F#7",
+          "notas": [
+            "F#",
+            "A#",
+            "C#",
+            "E"
+          ],
+          "classes": [
+            6,
+            10,
+            1,
+            4
+          ]
+        },
+        {
+          "cifra": "G#m7",
+          "notas": [
+            "G#",
+            "B",
+            "D#",
+            "F#"
+          ],
+          "classes": [
+            8,
+            11,
+            3,
+            6
+          ]
+        },
+        {
+          "cifra": "A#m7(b5)",
+          "notas": [
+            "A#",
+            "C#",
+            "E",
+            "G#"
+          ],
+          "classes": [
+            10,
+            1,
+            4,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "pc": 11,
+      "campo": "minor",
+      "seletor": "B (Si)",
+      "titulo_v20": "Si Menor Natural (B)",
+      "notas_v20": [
+        "B",
+        "C#",
+        "D",
+        "E",
+        "F#",
+        "G",
+        "A"
+      ],
+      "titulo_proposto": "Si menor natural (B)",
+      "notas_propostas": [
+        "B",
+        "C#",
+        "D",
+        "E",
+        "F#",
+        "G",
+        "A"
+      ],
+      "triades": [
+        {
+          "cifra": "Bm",
+          "notas": [
+            "B",
+            "D",
+            "F#"
+          ],
+          "classes": [
+            11,
+            2,
+            6
+          ]
+        },
+        {
+          "cifra": "C#°",
+          "notas": [
+            "C#",
+            "E",
+            "G"
+          ],
+          "classes": [
+            1,
+            4,
+            7
+          ]
+        },
+        {
+          "cifra": "D",
+          "notas": [
+            "D",
+            "F#",
+            "A"
+          ],
+          "classes": [
+            2,
+            6,
+            9
+          ]
+        },
+        {
+          "cifra": "Em",
+          "notas": [
+            "E",
+            "G",
+            "B"
+          ],
+          "classes": [
+            4,
+            7,
+            11
+          ]
+        },
+        {
+          "cifra": "F#m",
+          "notas": [
+            "F#",
+            "A",
+            "C#"
+          ],
+          "classes": [
+            6,
+            9,
+            1
+          ]
+        },
+        {
+          "cifra": "G",
+          "notas": [
+            "G",
+            "B",
+            "D"
+          ],
+          "classes": [
+            7,
+            11,
+            2
+          ]
+        },
+        {
+          "cifra": "A",
+          "notas": [
+            "A",
+            "C#",
+            "E"
+          ],
+          "classes": [
+            9,
+            1,
+            4
+          ]
+        }
+      ],
+      "tetrades": [
+        {
+          "cifra": "Bm7",
+          "notas": [
+            "B",
+            "D",
+            "F#",
+            "A"
+          ],
+          "classes": [
+            11,
+            2,
+            6,
+            9
+          ]
+        },
+        {
+          "cifra": "C#m7(b5)",
+          "notas": [
+            "C#",
+            "E",
+            "G",
+            "B"
+          ],
+          "classes": [
+            1,
+            4,
+            7,
+            11
+          ]
+        },
+        {
+          "cifra": "D7M",
+          "notas": [
+            "D",
+            "F#",
+            "A",
+            "C#"
+          ],
+          "classes": [
+            2,
+            6,
+            9,
+            1
+          ]
+        },
+        {
+          "cifra": "Em7",
+          "notas": [
+            "E",
+            "G",
+            "B",
+            "D"
+          ],
+          "classes": [
+            4,
+            7,
+            11,
+            2
+          ]
+        },
+        {
+          "cifra": "F#m7",
+          "notas": [
+            "F#",
+            "A",
+            "C#",
+            "E"
+          ],
+          "classes": [
+            6,
+            9,
+            1,
+            4
+          ]
+        },
+        {
+          "cifra": "G7M",
+          "notas": [
+            "G",
+            "B",
+            "D",
+            "F#"
+          ],
+          "classes": [
+            7,
+            11,
+            2,
+            6
+          ]
+        },
+        {
+          "cifra": "A7",
+          "notas": [
+            "A",
+            "C#",
+            "E",
+            "G"
+          ],
+          "classes": [
+            9,
+            1,
+            4,
+            7
+          ]
+        }
+      ]
+    }
+  ],
+  "escalas": [
+    {
+      "pc": 0,
+      "escala": "major",
+      "grafia_v20": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "A",
+        "B"
+      ],
+      "grafia_proposta": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "pc": 0,
+      "escala": "minor",
+      "grafia_v20": [
+        "C",
+        "D",
+        "Eb",
+        "F",
+        "G",
+        "Ab",
+        "Bb"
+      ],
+      "grafia_proposta": [
+        "C",
+        "D",
+        "Eb",
+        "F",
+        "G",
+        "Ab",
+        "Bb"
+      ]
+    },
+    {
+      "pc": 0,
+      "escala": "penta_minor",
+      "grafia_v20": [
+        "C",
+        "Eb",
+        "F",
+        "G",
+        "Bb"
+      ],
+      "grafia_proposta": [
+        "C",
+        "Eb",
+        "F",
+        "G",
+        "Bb"
+      ]
+    },
+    {
+      "pc": 0,
+      "escala": "penta_major",
+      "grafia_v20": [
+        "C",
+        "D",
+        "E",
+        "G",
+        "A"
+      ],
+      "grafia_proposta": [
+        "C",
+        "D",
+        "E",
+        "G",
+        "A"
+      ]
+    },
+    {
+      "pc": 0,
+      "escala": "blues",
+      "grafia_v20": [
+        "C",
+        "Eb",
+        "F",
+        "Gb",
+        "G",
+        "Bb"
+      ],
+      "grafia_proposta": [
+        "C",
+        "Eb",
+        "F",
+        "Gb",
+        "G",
+        "Bb"
+      ]
+    },
+    {
+      "pc": 0,
+      "escala": "dorian",
+      "grafia_v20": [
+        "C",
+        "D",
+        "Eb",
+        "F",
+        "G",
+        "A",
+        "Bb"
+      ],
+      "grafia_proposta": [
+        "C",
+        "D",
+        "Eb",
+        "F",
+        "G",
+        "A",
+        "Bb"
+      ]
+    },
+    {
+      "pc": 0,
+      "escala": "mixolydian",
+      "grafia_v20": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "A",
+        "Bb"
+      ],
+      "grafia_proposta": [
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "A",
+        "Bb"
+      ]
+    },
+    {
+      "pc": 0,
+      "escala": "harmonic_minor",
+      "grafia_v20": [
+        "C",
+        "D",
+        "Eb",
+        "F",
+        "G",
+        "Ab",
+        "B"
+      ],
+      "grafia_proposta": [
+        "C",
+        "D",
+        "Eb",
+        "F",
+        "G",
+        "Ab",
+        "B"
+      ]
+    },
+    {
+      "pc": 0,
+      "escala": "arp_maj7",
+      "grafia_v20": [
+        "C",
+        "E",
+        "G",
+        "B"
+      ],
+      "grafia_proposta": [
+        "C",
+        "E",
+        "G",
+        "B"
+      ]
+    },
+    {
+      "pc": 0,
+      "escala": "arp_min7",
+      "grafia_v20": [
+        "C",
+        "Eb",
+        "G",
+        "Bb"
+      ],
+      "grafia_proposta": [
+        "C",
+        "Eb",
+        "G",
+        "Bb"
+      ]
+    },
+    {
+      "pc": 1,
+      "escala": "major",
+      "grafia_v20": [
+        "Db",
+        "Eb",
+        "F",
+        "Gb",
+        "Ab",
+        "Bb",
+        "C"
+      ],
+      "grafia_proposta": [
+        "Db",
+        "Eb",
+        "F",
+        "Gb",
+        "Ab",
+        "Bb",
+        "C"
+      ]
+    },
+    {
+      "pc": 1,
+      "escala": "minor",
+      "grafia_v20": [
+        "Db",
+        "Eb",
+        "Fb",
+        "Gb",
+        "Ab",
+        "Bbb",
+        "Cb"
+      ],
+      "grafia_proposta": [
+        "C#",
+        "D#",
+        "E",
+        "F#",
+        "G#",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "pc": 1,
+      "escala": "penta_minor",
+      "grafia_v20": [
+        "Db",
+        "Fb",
+        "Gb",
+        "Ab",
+        "Cb"
+      ],
+      "grafia_proposta": [
+        "C#",
+        "E",
+        "F#",
+        "G#",
+        "B"
+      ]
+    },
+    {
+      "pc": 1,
+      "escala": "penta_major",
+      "grafia_v20": [
+        "Db",
+        "Eb",
+        "F",
+        "Ab",
+        "Bb"
+      ],
+      "grafia_proposta": [
+        "Db",
+        "Eb",
+        "F",
+        "Ab",
+        "Bb"
+      ]
+    },
+    {
+      "pc": 1,
+      "escala": "blues",
+      "grafia_v20": [
+        "Db",
+        "Fb",
+        "Gb",
+        "Abb",
+        "Ab",
+        "Cb"
+      ],
+      "grafia_proposta": [
+        "C#",
+        "E",
+        "F#",
+        "G",
+        "G#",
+        "B"
+      ]
+    },
+    {
+      "pc": 1,
+      "escala": "dorian",
+      "grafia_v20": [
+        "Db",
+        "Eb",
+        "Fb",
+        "Gb",
+        "Ab",
+        "Bb",
+        "Cb"
+      ],
+      "grafia_proposta": [
+        "C#",
+        "D#",
+        "E",
+        "F#",
+        "G#",
+        "A#",
+        "B"
+      ]
+    },
+    {
+      "pc": 1,
+      "escala": "mixolydian",
+      "grafia_v20": [
+        "Db",
+        "Eb",
+        "F",
+        "Gb",
+        "Ab",
+        "Bb",
+        "Cb"
+      ],
+      "grafia_proposta": [
+        "Db",
+        "Eb",
+        "F",
+        "Gb",
+        "Ab",
+        "Bb",
+        "Cb"
+      ]
+    },
+    {
+      "pc": 1,
+      "escala": "harmonic_minor",
+      "grafia_v20": [
+        "Db",
+        "Eb",
+        "Fb",
+        "Gb",
+        "Ab",
+        "Bbb",
+        "C"
+      ],
+      "grafia_proposta": [
+        "C#",
+        "D#",
+        "E",
+        "F#",
+        "G#",
+        "A",
+        "B#"
+      ]
+    },
+    {
+      "pc": 1,
+      "escala": "arp_maj7",
+      "grafia_v20": [
+        "Db",
+        "F",
+        "Ab",
+        "C"
+      ],
+      "grafia_proposta": [
+        "Db",
+        "F",
+        "Ab",
+        "C"
+      ]
+    },
+    {
+      "pc": 1,
+      "escala": "arp_min7",
+      "grafia_v20": [
+        "Db",
+        "Fb",
+        "Ab",
+        "Cb"
+      ],
+      "grafia_proposta": [
+        "C#",
+        "E",
+        "G#",
+        "B"
+      ]
+    },
+    {
+      "pc": 2,
+      "escala": "major",
+      "grafia_v20": [
+        "D",
+        "E",
+        "F#",
+        "G",
+        "A",
+        "B",
+        "C#"
+      ],
+      "grafia_proposta": [
+        "D",
+        "E",
+        "F#",
+        "G",
+        "A",
+        "B",
+        "C#"
+      ]
+    },
+    {
+      "pc": 2,
+      "escala": "minor",
+      "grafia_v20": [
+        "D",
+        "E",
+        "F",
+        "G",
+        "A",
+        "Bb",
+        "C"
+      ],
+      "grafia_proposta": [
+        "D",
+        "E",
+        "F",
+        "G",
+        "A",
+        "Bb",
+        "C"
+      ]
+    },
+    {
+      "pc": 2,
+      "escala": "penta_minor",
+      "grafia_v20": [
+        "D",
+        "F",
+        "G",
+        "A",
+        "C"
+      ],
+      "grafia_proposta": [
+        "D",
+        "F",
+        "G",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "pc": 2,
+      "escala": "penta_major",
+      "grafia_v20": [
+        "D",
+        "E",
+        "F#",
+        "A",
+        "B"
+      ],
+      "grafia_proposta": [
+        "D",
+        "E",
+        "F#",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "pc": 2,
+      "escala": "blues",
+      "grafia_v20": [
+        "D",
+        "F",
+        "G",
+        "Ab",
+        "A",
+        "C"
+      ],
+      "grafia_proposta": [
+        "D",
+        "F",
+        "G",
+        "Ab",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "pc": 2,
+      "escala": "dorian",
+      "grafia_v20": [
+        "D",
+        "E",
+        "F",
+        "G",
+        "A",
+        "B",
+        "C"
+      ],
+      "grafia_proposta": [
+        "D",
+        "E",
+        "F",
+        "G",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "pc": 2,
+      "escala": "mixolydian",
+      "grafia_v20": [
+        "D",
+        "E",
+        "F#",
+        "G",
+        "A",
+        "B",
+        "C"
+      ],
+      "grafia_proposta": [
+        "D",
+        "E",
+        "F#",
+        "G",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "pc": 2,
+      "escala": "harmonic_minor",
+      "grafia_v20": [
+        "D",
+        "E",
+        "F",
+        "G",
+        "A",
+        "Bb",
+        "C#"
+      ],
+      "grafia_proposta": [
+        "D",
+        "E",
+        "F",
+        "G",
+        "A",
+        "Bb",
+        "C#"
+      ]
+    },
+    {
+      "pc": 2,
+      "escala": "arp_maj7",
+      "grafia_v20": [
+        "D",
+        "F#",
+        "A",
+        "C#"
+      ],
+      "grafia_proposta": [
+        "D",
+        "F#",
+        "A",
+        "C#"
+      ]
+    },
+    {
+      "pc": 2,
+      "escala": "arp_min7",
+      "grafia_v20": [
+        "D",
+        "F",
+        "A",
+        "C"
+      ],
+      "grafia_proposta": [
+        "D",
+        "F",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "pc": 3,
+      "escala": "major",
+      "grafia_v20": [
+        "Eb",
+        "F",
+        "G",
+        "Ab",
+        "Bb",
+        "C",
+        "D"
+      ],
+      "grafia_proposta": [
+        "Eb",
+        "F",
+        "G",
+        "Ab",
+        "Bb",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "pc": 3,
+      "escala": "minor",
+      "grafia_v20": [
+        "Eb",
+        "F",
+        "Gb",
+        "Ab",
+        "Bb",
+        "Cb",
+        "Db"
+      ],
+      "grafia_proposta": [
+        "Eb",
+        "F",
+        "Gb",
+        "Ab",
+        "Bb",
+        "Cb",
+        "Db"
+      ]
+    },
+    {
+      "pc": 3,
+      "escala": "penta_minor",
+      "grafia_v20": [
+        "Eb",
+        "Gb",
+        "Ab",
+        "Bb",
+        "Db"
+      ],
+      "grafia_proposta": [
+        "Eb",
+        "Gb",
+        "Ab",
+        "Bb",
+        "Db"
+      ]
+    },
+    {
+      "pc": 3,
+      "escala": "penta_major",
+      "grafia_v20": [
+        "Eb",
+        "F",
+        "G",
+        "Bb",
+        "C"
+      ],
+      "grafia_proposta": [
+        "Eb",
+        "F",
+        "G",
+        "Bb",
+        "C"
+      ]
+    },
+    {
+      "pc": 3,
+      "escala": "blues",
+      "grafia_v20": [
+        "Eb",
+        "Gb",
+        "Ab",
+        "Bbb",
+        "Bb",
+        "Db"
+      ],
+      "grafia_proposta": [
+        "Eb",
+        "Gb",
+        "Ab",
+        "Bbb",
+        "Bb",
+        "Db"
+      ]
+    },
+    {
+      "pc": 3,
+      "escala": "dorian",
+      "grafia_v20": [
+        "Eb",
+        "F",
+        "Gb",
+        "Ab",
+        "Bb",
+        "C",
+        "Db"
+      ],
+      "grafia_proposta": [
+        "Eb",
+        "F",
+        "Gb",
+        "Ab",
+        "Bb",
+        "C",
+        "Db"
+      ]
+    },
+    {
+      "pc": 3,
+      "escala": "mixolydian",
+      "grafia_v20": [
+        "Eb",
+        "F",
+        "G",
+        "Ab",
+        "Bb",
+        "C",
+        "Db"
+      ],
+      "grafia_proposta": [
+        "Eb",
+        "F",
+        "G",
+        "Ab",
+        "Bb",
+        "C",
+        "Db"
+      ]
+    },
+    {
+      "pc": 3,
+      "escala": "harmonic_minor",
+      "grafia_v20": [
+        "Eb",
+        "F",
+        "Gb",
+        "Ab",
+        "Bb",
+        "Cb",
+        "D"
+      ],
+      "grafia_proposta": [
+        "Eb",
+        "F",
+        "Gb",
+        "Ab",
+        "Bb",
+        "Cb",
+        "D"
+      ]
+    },
+    {
+      "pc": 3,
+      "escala": "arp_maj7",
+      "grafia_v20": [
+        "Eb",
+        "G",
+        "Bb",
+        "D"
+      ],
+      "grafia_proposta": [
+        "Eb",
+        "G",
+        "Bb",
+        "D"
+      ]
+    },
+    {
+      "pc": 3,
+      "escala": "arp_min7",
+      "grafia_v20": [
+        "Eb",
+        "Gb",
+        "Bb",
+        "Db"
+      ],
+      "grafia_proposta": [
+        "Eb",
+        "Gb",
+        "Bb",
+        "Db"
+      ]
+    },
+    {
+      "pc": 4,
+      "escala": "major",
+      "grafia_v20": [
+        "E",
+        "F#",
+        "G#",
+        "A",
+        "B",
+        "C#",
+        "D#"
+      ],
+      "grafia_proposta": [
+        "E",
+        "F#",
+        "G#",
+        "A",
+        "B",
+        "C#",
+        "D#"
+      ]
+    },
+    {
+      "pc": 4,
+      "escala": "minor",
+      "grafia_v20": [
+        "E",
+        "F#",
+        "G",
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "grafia_proposta": [
+        "E",
+        "F#",
+        "G",
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "pc": 4,
+      "escala": "penta_minor",
+      "grafia_v20": [
+        "E",
+        "G",
+        "A",
+        "B",
+        "D"
+      ],
+      "grafia_proposta": [
+        "E",
+        "G",
+        "A",
+        "B",
+        "D"
+      ]
+    },
+    {
+      "pc": 4,
+      "escala": "penta_major",
+      "grafia_v20": [
+        "E",
+        "F#",
+        "G#",
+        "B",
+        "C#"
+      ],
+      "grafia_proposta": [
+        "E",
+        "F#",
+        "G#",
+        "B",
+        "C#"
+      ]
+    },
+    {
+      "pc": 4,
+      "escala": "blues",
+      "grafia_v20": [
+        "E",
+        "G",
+        "A",
+        "Bb",
+        "B",
+        "D"
+      ],
+      "grafia_proposta": [
+        "E",
+        "G",
+        "A",
+        "Bb",
+        "B",
+        "D"
+      ]
+    },
+    {
+      "pc": 4,
+      "escala": "dorian",
+      "grafia_v20": [
+        "E",
+        "F#",
+        "G",
+        "A",
+        "B",
+        "C#",
+        "D"
+      ],
+      "grafia_proposta": [
+        "E",
+        "F#",
+        "G",
+        "A",
+        "B",
+        "C#",
+        "D"
+      ]
+    },
+    {
+      "pc": 4,
+      "escala": "mixolydian",
+      "grafia_v20": [
+        "E",
+        "F#",
+        "G#",
+        "A",
+        "B",
+        "C#",
+        "D"
+      ],
+      "grafia_proposta": [
+        "E",
+        "F#",
+        "G#",
+        "A",
+        "B",
+        "C#",
+        "D"
+      ]
+    },
+    {
+      "pc": 4,
+      "escala": "harmonic_minor",
+      "grafia_v20": [
+        "E",
+        "F#",
+        "G",
+        "A",
+        "B",
+        "C",
+        "D#"
+      ],
+      "grafia_proposta": [
+        "E",
+        "F#",
+        "G",
+        "A",
+        "B",
+        "C",
+        "D#"
+      ]
+    },
+    {
+      "pc": 4,
+      "escala": "arp_maj7",
+      "grafia_v20": [
+        "E",
+        "G#",
+        "B",
+        "D#"
+      ],
+      "grafia_proposta": [
+        "E",
+        "G#",
+        "B",
+        "D#"
+      ]
+    },
+    {
+      "pc": 4,
+      "escala": "arp_min7",
+      "grafia_v20": [
+        "E",
+        "G",
+        "B",
+        "D"
+      ],
+      "grafia_proposta": [
+        "E",
+        "G",
+        "B",
+        "D"
+      ]
+    },
+    {
+      "pc": 5,
+      "escala": "major",
+      "grafia_v20": [
+        "F",
+        "G",
+        "A",
+        "Bb",
+        "C",
+        "D",
+        "E"
+      ],
+      "grafia_proposta": [
+        "F",
+        "G",
+        "A",
+        "Bb",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "pc": 5,
+      "escala": "minor",
+      "grafia_v20": [
+        "F",
+        "G",
+        "Ab",
+        "Bb",
+        "C",
+        "Db",
+        "Eb"
+      ],
+      "grafia_proposta": [
+        "F",
+        "G",
+        "Ab",
+        "Bb",
+        "C",
+        "Db",
+        "Eb"
+      ]
+    },
+    {
+      "pc": 5,
+      "escala": "penta_minor",
+      "grafia_v20": [
+        "F",
+        "Ab",
+        "Bb",
+        "C",
+        "Eb"
+      ],
+      "grafia_proposta": [
+        "F",
+        "Ab",
+        "Bb",
+        "C",
+        "Eb"
+      ]
+    },
+    {
+      "pc": 5,
+      "escala": "penta_major",
+      "grafia_v20": [
+        "F",
+        "G",
+        "A",
+        "C",
+        "D"
+      ],
+      "grafia_proposta": [
+        "F",
+        "G",
+        "A",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "pc": 5,
+      "escala": "blues",
+      "grafia_v20": [
+        "F",
+        "Ab",
+        "Bb",
+        "Cb",
+        "C",
+        "Eb"
+      ],
+      "grafia_proposta": [
+        "F",
+        "Ab",
+        "Bb",
+        "Cb",
+        "C",
+        "Eb"
+      ]
+    },
+    {
+      "pc": 5,
+      "escala": "dorian",
+      "grafia_v20": [
+        "F",
+        "G",
+        "Ab",
+        "Bb",
+        "C",
+        "D",
+        "Eb"
+      ],
+      "grafia_proposta": [
+        "F",
+        "G",
+        "Ab",
+        "Bb",
+        "C",
+        "D",
+        "Eb"
+      ]
+    },
+    {
+      "pc": 5,
+      "escala": "mixolydian",
+      "grafia_v20": [
+        "F",
+        "G",
+        "A",
+        "Bb",
+        "C",
+        "D",
+        "Eb"
+      ],
+      "grafia_proposta": [
+        "F",
+        "G",
+        "A",
+        "Bb",
+        "C",
+        "D",
+        "Eb"
+      ]
+    },
+    {
+      "pc": 5,
+      "escala": "harmonic_minor",
+      "grafia_v20": [
+        "F",
+        "G",
+        "Ab",
+        "Bb",
+        "C",
+        "Db",
+        "E"
+      ],
+      "grafia_proposta": [
+        "F",
+        "G",
+        "Ab",
+        "Bb",
+        "C",
+        "Db",
+        "E"
+      ]
+    },
+    {
+      "pc": 5,
+      "escala": "arp_maj7",
+      "grafia_v20": [
+        "F",
+        "A",
+        "C",
+        "E"
+      ],
+      "grafia_proposta": [
+        "F",
+        "A",
+        "C",
+        "E"
+      ]
+    },
+    {
+      "pc": 5,
+      "escala": "arp_min7",
+      "grafia_v20": [
+        "F",
+        "Ab",
+        "C",
+        "Eb"
+      ],
+      "grafia_proposta": [
+        "F",
+        "Ab",
+        "C",
+        "Eb"
+      ]
+    },
+    {
+      "pc": 6,
+      "escala": "major",
+      "grafia_v20": [
+        "F#",
+        "G#",
+        "A#",
+        "B",
+        "C#",
+        "D#",
+        "E#"
+      ],
+      "grafia_proposta": [
+        "F#",
+        "G#",
+        "A#",
+        "B",
+        "C#",
+        "D#",
+        "E#"
+      ]
+    },
+    {
+      "pc": 6,
+      "escala": "minor",
+      "grafia_v20": [
+        "F#",
+        "G#",
+        "A",
+        "B",
+        "C#",
+        "D",
+        "E"
+      ],
+      "grafia_proposta": [
+        "F#",
+        "G#",
+        "A",
+        "B",
+        "C#",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "pc": 6,
+      "escala": "penta_minor",
+      "grafia_v20": [
+        "F#",
+        "A",
+        "B",
+        "C#",
+        "E"
+      ],
+      "grafia_proposta": [
+        "F#",
+        "A",
+        "B",
+        "C#",
+        "E"
+      ]
+    },
+    {
+      "pc": 6,
+      "escala": "penta_major",
+      "grafia_v20": [
+        "F#",
+        "G#",
+        "A#",
+        "C#",
+        "D#"
+      ],
+      "grafia_proposta": [
+        "F#",
+        "G#",
+        "A#",
+        "C#",
+        "D#"
+      ]
+    },
+    {
+      "pc": 6,
+      "escala": "blues",
+      "grafia_v20": [
+        "F#",
+        "A",
+        "B",
+        "C",
+        "C#",
+        "E"
+      ],
+      "grafia_proposta": [
+        "F#",
+        "A",
+        "B",
+        "C",
+        "C#",
+        "E"
+      ]
+    },
+    {
+      "pc": 6,
+      "escala": "dorian",
+      "grafia_v20": [
+        "F#",
+        "G#",
+        "A",
+        "B",
+        "C#",
+        "D#",
+        "E"
+      ],
+      "grafia_proposta": [
+        "F#",
+        "G#",
+        "A",
+        "B",
+        "C#",
+        "D#",
+        "E"
+      ]
+    },
+    {
+      "pc": 6,
+      "escala": "mixolydian",
+      "grafia_v20": [
+        "F#",
+        "G#",
+        "A#",
+        "B",
+        "C#",
+        "D#",
+        "E"
+      ],
+      "grafia_proposta": [
+        "F#",
+        "G#",
+        "A#",
+        "B",
+        "C#",
+        "D#",
+        "E"
+      ]
+    },
+    {
+      "pc": 6,
+      "escala": "harmonic_minor",
+      "grafia_v20": [
+        "F#",
+        "G#",
+        "A",
+        "B",
+        "C#",
+        "D",
+        "E#"
+      ],
+      "grafia_proposta": [
+        "F#",
+        "G#",
+        "A",
+        "B",
+        "C#",
+        "D",
+        "E#"
+      ]
+    },
+    {
+      "pc": 6,
+      "escala": "arp_maj7",
+      "grafia_v20": [
+        "F#",
+        "A#",
+        "C#",
+        "E#"
+      ],
+      "grafia_proposta": [
+        "F#",
+        "A#",
+        "C#",
+        "E#"
+      ]
+    },
+    {
+      "pc": 6,
+      "escala": "arp_min7",
+      "grafia_v20": [
+        "F#",
+        "A",
+        "C#",
+        "E"
+      ],
+      "grafia_proposta": [
+        "F#",
+        "A",
+        "C#",
+        "E"
+      ]
+    },
+    {
+      "pc": 7,
+      "escala": "major",
+      "grafia_v20": [
+        "G",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F#"
+      ],
+      "grafia_proposta": [
+        "G",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F#"
+      ]
+    },
+    {
+      "pc": 7,
+      "escala": "minor",
+      "grafia_v20": [
+        "G",
+        "A",
+        "Bb",
+        "C",
+        "D",
+        "Eb",
+        "F"
+      ],
+      "grafia_proposta": [
+        "G",
+        "A",
+        "Bb",
+        "C",
+        "D",
+        "Eb",
+        "F"
+      ]
+    },
+    {
+      "pc": 7,
+      "escala": "penta_minor",
+      "grafia_v20": [
+        "G",
+        "Bb",
+        "C",
+        "D",
+        "F"
+      ],
+      "grafia_proposta": [
+        "G",
+        "Bb",
+        "C",
+        "D",
+        "F"
+      ]
+    },
+    {
+      "pc": 7,
+      "escala": "penta_major",
+      "grafia_v20": [
+        "G",
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "grafia_proposta": [
+        "G",
+        "A",
+        "B",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "pc": 7,
+      "escala": "blues",
+      "grafia_v20": [
+        "G",
+        "Bb",
+        "C",
+        "Db",
+        "D",
+        "F"
+      ],
+      "grafia_proposta": [
+        "G",
+        "Bb",
+        "C",
+        "Db",
+        "D",
+        "F"
+      ]
+    },
+    {
+      "pc": 7,
+      "escala": "dorian",
+      "grafia_v20": [
+        "G",
+        "A",
+        "Bb",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "grafia_proposta": [
+        "G",
+        "A",
+        "Bb",
+        "C",
+        "D",
+        "E",
+        "F"
+      ]
+    },
+    {
+      "pc": 7,
+      "escala": "mixolydian",
+      "grafia_v20": [
+        "G",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "grafia_proposta": [
+        "G",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ]
+    },
+    {
+      "pc": 7,
+      "escala": "harmonic_minor",
+      "grafia_v20": [
+        "G",
+        "A",
+        "Bb",
+        "C",
+        "D",
+        "Eb",
+        "F#"
+      ],
+      "grafia_proposta": [
+        "G",
+        "A",
+        "Bb",
+        "C",
+        "D",
+        "Eb",
+        "F#"
+      ]
+    },
+    {
+      "pc": 7,
+      "escala": "arp_maj7",
+      "grafia_v20": [
+        "G",
+        "B",
+        "D",
+        "F#"
+      ],
+      "grafia_proposta": [
+        "G",
+        "B",
+        "D",
+        "F#"
+      ]
+    },
+    {
+      "pc": 7,
+      "escala": "arp_min7",
+      "grafia_v20": [
+        "G",
+        "Bb",
+        "D",
+        "F"
+      ],
+      "grafia_proposta": [
+        "G",
+        "Bb",
+        "D",
+        "F"
+      ]
+    },
+    {
+      "pc": 8,
+      "escala": "major",
+      "grafia_v20": [
+        "Ab",
+        "Bb",
+        "C",
+        "Db",
+        "Eb",
+        "F",
+        "G"
+      ],
+      "grafia_proposta": [
+        "Ab",
+        "Bb",
+        "C",
+        "Db",
+        "Eb",
+        "F",
+        "G"
+      ]
+    },
+    {
+      "pc": 8,
+      "escala": "minor",
+      "grafia_v20": [
+        "Ab",
+        "Bb",
+        "Cb",
+        "Db",
+        "Eb",
+        "Fb",
+        "Gb"
+      ],
+      "grafia_proposta": [
+        "G#",
+        "A#",
+        "B",
+        "C#",
+        "D#",
+        "E",
+        "F#"
+      ]
+    },
+    {
+      "pc": 8,
+      "escala": "penta_minor",
+      "grafia_v20": [
+        "Ab",
+        "Cb",
+        "Db",
+        "Eb",
+        "Gb"
+      ],
+      "grafia_proposta": [
+        "G#",
+        "B",
+        "C#",
+        "D#",
+        "F#"
+      ]
+    },
+    {
+      "pc": 8,
+      "escala": "penta_major",
+      "grafia_v20": [
+        "Ab",
+        "Bb",
+        "C",
+        "Eb",
+        "F"
+      ],
+      "grafia_proposta": [
+        "Ab",
+        "Bb",
+        "C",
+        "Eb",
+        "F"
+      ]
+    },
+    {
+      "pc": 8,
+      "escala": "blues",
+      "grafia_v20": [
+        "Ab",
+        "Cb",
+        "Db",
+        "Ebb",
+        "Eb",
+        "Gb"
+      ],
+      "grafia_proposta": [
+        "G#",
+        "B",
+        "C#",
+        "D",
+        "D#",
+        "F#"
+      ]
+    },
+    {
+      "pc": 8,
+      "escala": "dorian",
+      "grafia_v20": [
+        "Ab",
+        "Bb",
+        "Cb",
+        "Db",
+        "Eb",
+        "F",
+        "Gb"
+      ],
+      "grafia_proposta": [
+        "G#",
+        "A#",
+        "B",
+        "C#",
+        "D#",
+        "E#",
+        "F#"
+      ]
+    },
+    {
+      "pc": 8,
+      "escala": "mixolydian",
+      "grafia_v20": [
+        "Ab",
+        "Bb",
+        "C",
+        "Db",
+        "Eb",
+        "F",
+        "Gb"
+      ],
+      "grafia_proposta": [
+        "Ab",
+        "Bb",
+        "C",
+        "Db",
+        "Eb",
+        "F",
+        "Gb"
+      ]
+    },
+    {
+      "pc": 8,
+      "escala": "harmonic_minor",
+      "grafia_v20": [
+        "Ab",
+        "Bb",
+        "Cb",
+        "Db",
+        "Eb",
+        "Fb",
+        "G"
+      ],
+      "grafia_proposta": [
+        "G#",
+        "A#",
+        "B",
+        "C#",
+        "D#",
+        "E",
+        "F##"
+      ]
+    },
+    {
+      "pc": 8,
+      "escala": "arp_maj7",
+      "grafia_v20": [
+        "Ab",
+        "C",
+        "Eb",
+        "G"
+      ],
+      "grafia_proposta": [
+        "Ab",
+        "C",
+        "Eb",
+        "G"
+      ]
+    },
+    {
+      "pc": 8,
+      "escala": "arp_min7",
+      "grafia_v20": [
+        "Ab",
+        "Cb",
+        "Eb",
+        "Gb"
+      ],
+      "grafia_proposta": [
+        "G#",
+        "B",
+        "D#",
+        "F#"
+      ]
+    },
+    {
+      "pc": 9,
+      "escala": "major",
+      "grafia_v20": [
+        "A",
+        "B",
+        "C#",
+        "D",
+        "E",
+        "F#",
+        "G#"
+      ],
+      "grafia_proposta": [
+        "A",
+        "B",
+        "C#",
+        "D",
+        "E",
+        "F#",
+        "G#"
+      ]
+    },
+    {
+      "pc": 9,
+      "escala": "minor",
+      "grafia_v20": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "grafia_proposta": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ]
+    },
+    {
+      "pc": 9,
+      "escala": "penta_minor",
+      "grafia_v20": [
+        "A",
+        "C",
+        "D",
+        "E",
+        "G"
+      ],
+      "grafia_proposta": [
+        "A",
+        "C",
+        "D",
+        "E",
+        "G"
+      ]
+    },
+    {
+      "pc": 9,
+      "escala": "penta_major",
+      "grafia_v20": [
+        "A",
+        "B",
+        "C#",
+        "E",
+        "F#"
+      ],
+      "grafia_proposta": [
+        "A",
+        "B",
+        "C#",
+        "E",
+        "F#"
+      ]
+    },
+    {
+      "pc": 9,
+      "escala": "blues",
+      "grafia_v20": [
+        "A",
+        "C",
+        "D",
+        "Eb",
+        "E",
+        "G"
+      ],
+      "grafia_proposta": [
+        "A",
+        "C",
+        "D",
+        "Eb",
+        "E",
+        "G"
+      ]
+    },
+    {
+      "pc": 9,
+      "escala": "dorian",
+      "grafia_v20": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F#",
+        "G"
+      ],
+      "grafia_proposta": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F#",
+        "G"
+      ]
+    },
+    {
+      "pc": 9,
+      "escala": "mixolydian",
+      "grafia_v20": [
+        "A",
+        "B",
+        "C#",
+        "D",
+        "E",
+        "F#",
+        "G"
+      ],
+      "grafia_proposta": [
+        "A",
+        "B",
+        "C#",
+        "D",
+        "E",
+        "F#",
+        "G"
+      ]
+    },
+    {
+      "pc": 9,
+      "escala": "harmonic_minor",
+      "grafia_v20": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G#"
+      ],
+      "grafia_proposta": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G#"
+      ]
+    },
+    {
+      "pc": 9,
+      "escala": "arp_maj7",
+      "grafia_v20": [
+        "A",
+        "C#",
+        "E",
+        "G#"
+      ],
+      "grafia_proposta": [
+        "A",
+        "C#",
+        "E",
+        "G#"
+      ]
+    },
+    {
+      "pc": 9,
+      "escala": "arp_min7",
+      "grafia_v20": [
+        "A",
+        "C",
+        "E",
+        "G"
+      ],
+      "grafia_proposta": [
+        "A",
+        "C",
+        "E",
+        "G"
+      ]
+    },
+    {
+      "pc": 10,
+      "escala": "major",
+      "grafia_v20": [
+        "Bb",
+        "C",
+        "D",
+        "Eb",
+        "F",
+        "G",
+        "A"
+      ],
+      "grafia_proposta": [
+        "Bb",
+        "C",
+        "D",
+        "Eb",
+        "F",
+        "G",
+        "A"
+      ]
+    },
+    {
+      "pc": 10,
+      "escala": "minor",
+      "grafia_v20": [
+        "Bb",
+        "C",
+        "Db",
+        "Eb",
+        "F",
+        "Gb",
+        "Ab"
+      ],
+      "grafia_proposta": [
+        "Bb",
+        "C",
+        "Db",
+        "Eb",
+        "F",
+        "Gb",
+        "Ab"
+      ]
+    },
+    {
+      "pc": 10,
+      "escala": "penta_minor",
+      "grafia_v20": [
+        "Bb",
+        "Db",
+        "Eb",
+        "F",
+        "Ab"
+      ],
+      "grafia_proposta": [
+        "Bb",
+        "Db",
+        "Eb",
+        "F",
+        "Ab"
+      ]
+    },
+    {
+      "pc": 10,
+      "escala": "penta_major",
+      "grafia_v20": [
+        "Bb",
+        "C",
+        "D",
+        "F",
+        "G"
+      ],
+      "grafia_proposta": [
+        "Bb",
+        "C",
+        "D",
+        "F",
+        "G"
+      ]
+    },
+    {
+      "pc": 10,
+      "escala": "blues",
+      "grafia_v20": [
+        "Bb",
+        "Db",
+        "Eb",
+        "Fb",
+        "F",
+        "Ab"
+      ],
+      "grafia_proposta": [
+        "Bb",
+        "Db",
+        "Eb",
+        "Fb",
+        "F",
+        "Ab"
+      ]
+    },
+    {
+      "pc": 10,
+      "escala": "dorian",
+      "grafia_v20": [
+        "Bb",
+        "C",
+        "Db",
+        "Eb",
+        "F",
+        "G",
+        "Ab"
+      ],
+      "grafia_proposta": [
+        "Bb",
+        "C",
+        "Db",
+        "Eb",
+        "F",
+        "G",
+        "Ab"
+      ]
+    },
+    {
+      "pc": 10,
+      "escala": "mixolydian",
+      "grafia_v20": [
+        "Bb",
+        "C",
+        "D",
+        "Eb",
+        "F",
+        "G",
+        "Ab"
+      ],
+      "grafia_proposta": [
+        "Bb",
+        "C",
+        "D",
+        "Eb",
+        "F",
+        "G",
+        "Ab"
+      ]
+    },
+    {
+      "pc": 10,
+      "escala": "harmonic_minor",
+      "grafia_v20": [
+        "Bb",
+        "C",
+        "Db",
+        "Eb",
+        "F",
+        "Gb",
+        "A"
+      ],
+      "grafia_proposta": [
+        "Bb",
+        "C",
+        "Db",
+        "Eb",
+        "F",
+        "Gb",
+        "A"
+      ]
+    },
+    {
+      "pc": 10,
+      "escala": "arp_maj7",
+      "grafia_v20": [
+        "Bb",
+        "D",
+        "F",
+        "A"
+      ],
+      "grafia_proposta": [
+        "Bb",
+        "D",
+        "F",
+        "A"
+      ]
+    },
+    {
+      "pc": 10,
+      "escala": "arp_min7",
+      "grafia_v20": [
+        "Bb",
+        "Db",
+        "F",
+        "Ab"
+      ],
+      "grafia_proposta": [
+        "Bb",
+        "Db",
+        "F",
+        "Ab"
+      ]
+    },
+    {
+      "pc": 11,
+      "escala": "major",
+      "grafia_v20": [
+        "B",
+        "C#",
+        "D#",
+        "E",
+        "F#",
+        "G#",
+        "A#"
+      ],
+      "grafia_proposta": [
+        "B",
+        "C#",
+        "D#",
+        "E",
+        "F#",
+        "G#",
+        "A#"
+      ]
+    },
+    {
+      "pc": 11,
+      "escala": "minor",
+      "grafia_v20": [
+        "B",
+        "C#",
+        "D",
+        "E",
+        "F#",
+        "G",
+        "A"
+      ],
+      "grafia_proposta": [
+        "B",
+        "C#",
+        "D",
+        "E",
+        "F#",
+        "G",
+        "A"
+      ]
+    },
+    {
+      "pc": 11,
+      "escala": "penta_minor",
+      "grafia_v20": [
+        "B",
+        "D",
+        "E",
+        "F#",
+        "A"
+      ],
+      "grafia_proposta": [
+        "B",
+        "D",
+        "E",
+        "F#",
+        "A"
+      ]
+    },
+    {
+      "pc": 11,
+      "escala": "penta_major",
+      "grafia_v20": [
+        "B",
+        "C#",
+        "D#",
+        "F#",
+        "G#"
+      ],
+      "grafia_proposta": [
+        "B",
+        "C#",
+        "D#",
+        "F#",
+        "G#"
+      ]
+    },
+    {
+      "pc": 11,
+      "escala": "blues",
+      "grafia_v20": [
+        "B",
+        "D",
+        "E",
+        "F",
+        "F#",
+        "A"
+      ],
+      "grafia_proposta": [
+        "B",
+        "D",
+        "E",
+        "F",
+        "F#",
+        "A"
+      ]
+    },
+    {
+      "pc": 11,
+      "escala": "dorian",
+      "grafia_v20": [
+        "B",
+        "C#",
+        "D",
+        "E",
+        "F#",
+        "G#",
+        "A"
+      ],
+      "grafia_proposta": [
+        "B",
+        "C#",
+        "D",
+        "E",
+        "F#",
+        "G#",
+        "A"
+      ]
+    },
+    {
+      "pc": 11,
+      "escala": "mixolydian",
+      "grafia_v20": [
+        "B",
+        "C#",
+        "D#",
+        "E",
+        "F#",
+        "G#",
+        "A"
+      ],
+      "grafia_proposta": [
+        "B",
+        "C#",
+        "D#",
+        "E",
+        "F#",
+        "G#",
+        "A"
+      ]
+    },
+    {
+      "pc": 11,
+      "escala": "harmonic_minor",
+      "grafia_v20": [
+        "B",
+        "C#",
+        "D",
+        "E",
+        "F#",
+        "G",
+        "A#"
+      ],
+      "grafia_proposta": [
+        "B",
+        "C#",
+        "D",
+        "E",
+        "F#",
+        "G",
+        "A#"
+      ]
+    },
+    {
+      "pc": 11,
+      "escala": "arp_maj7",
+      "grafia_v20": [
+        "B",
+        "D#",
+        "F#",
+        "A#"
+      ],
+      "grafia_proposta": [
+        "B",
+        "D#",
+        "F#",
+        "A#"
+      ]
+    },
+    {
+      "pc": 11,
+      "escala": "arp_min7",
+      "grafia_v20": [
+        "B",
+        "D",
+        "F#",
+        "A"
+      ],
+      "grafia_proposta": [
+        "B",
+        "D",
+        "F#",
+        "A"
+      ]
+    }
+  ],
+  "divergencias_oitava": [
+    {
+      "tonica": "Db",
+      "campo": "minor",
+      "cifra": "Fb",
+      "instrumento": "piano_bloco",
+      "midi": [
+        52,
+        64,
+        68,
+        71
+      ],
+      "observado": [
+        "Fb3",
+        "Fb4",
+        "Ab4",
+        "Cb4"
+      ],
+      "esperado": [
+        "Fb3",
+        "Fb4",
+        "Ab4",
+        "Cb5"
+      ]
+    },
+    {
+      "tonica": "Db",
+      "campo": "minor",
+      "cifra": "Fb",
+      "instrumento": "nylon_batida",
+      "midi": [
+        40,
+        47,
+        52,
+        56,
+        59,
+        64
+      ],
+      "observado": [
+        "Fb2",
+        "Cb2",
+        "Fb3",
+        "Ab3",
+        "Cb3",
+        "Fb4"
+      ],
+      "esperado": [
+        "Fb2",
+        "Cb3",
+        "Fb3",
+        "Ab3",
+        "Cb4",
+        "Fb4"
+      ]
+    },
+    {
+      "tonica": "Db",
+      "campo": "minor",
+      "cifra": "Abm",
+      "instrumento": "piano_bloco",
+      "midi": [
+        56,
+        68,
+        71,
+        75
+      ],
+      "observado": [
+        "Ab3",
+        "Ab4",
+        "Cb4",
+        "Eb5"
+      ],
+      "esperado": [
+        "Ab3",
+        "Ab4",
+        "Cb5",
+        "Eb5"
+      ]
+    },
+    {
+      "tonica": "Db",
+      "campo": "minor",
+      "cifra": "Abm",
+      "instrumento": "nylon_batida",
+      "midi": [
+        44,
+        51,
+        56,
+        59,
+        63,
+        68
+      ],
+      "observado": [
+        "Ab2",
+        "Eb3",
+        "Ab3",
+        "Cb3",
+        "Eb4",
+        "Ab4"
+      ],
+      "esperado": [
+        "Ab2",
+        "Eb3",
+        "Ab3",
+        "Cb4",
+        "Eb4",
+        "Ab4"
+      ]
+    },
+    {
+      "tonica": "Db",
+      "campo": "minor",
+      "cifra": "Cb",
+      "instrumento": "piano_bloco",
+      "midi": [
+        59,
+        66,
+        71,
+        75
+      ],
+      "observado": [
+        "Cb3",
+        "Gb4",
+        "Cb4",
+        "Eb5"
+      ],
+      "esperado": [
+        "Cb4",
+        "Gb4",
+        "Cb5",
+        "Eb5"
+      ]
+    },
+    {
+      "tonica": "Db",
+      "campo": "minor",
+      "cifra": "Cb",
+      "instrumento": "nylon_batida",
+      "midi": [
+        47,
+        54,
+        59,
+        63,
+        66,
+        71
+      ],
+      "observado": [
+        "Cb2",
+        "Gb3",
+        "Cb3",
+        "Eb4",
+        "Gb4",
+        "Cb4"
+      ],
+      "esperado": [
+        "Cb3",
+        "Gb3",
+        "Cb4",
+        "Eb4",
+        "Gb4",
+        "Cb5"
+      ]
+    },
+    {
+      "tonica": "Db",
+      "campo": "minor",
+      "cifra": "Dbm7",
+      "instrumento": "piano_bloco",
+      "midi": [
+        49,
+        61,
+        64,
+        68,
+        71
+      ],
+      "observado": [
+        "Db3",
+        "Db4",
+        "Fb4",
+        "Ab4",
+        "Cb4"
+      ],
+      "esperado": [
+        "Db3",
+        "Db4",
+        "Fb4",
+        "Ab4",
+        "Cb5"
+      ]
+    },
+    {
+      "tonica": "Db",
+      "campo": "minor",
+      "cifra": "Dbm7",
+      "instrumento": "nylon_batida",
+      "midi": [
+        49,
+        56,
+        59,
+        64,
+        68,
+        73
+      ],
+      "observado": [
+        "Db3",
+        "Ab3",
+        "Cb3",
+        "Fb4",
+        "Ab4",
+        "Db5"
+      ],
+      "esperado": [
+        "Db3",
+        "Ab3",
+        "Cb4",
+        "Fb4",
+        "Ab4",
+        "Db5"
+      ]
+    },
+    {
+      "tonica": "Db",
+      "campo": "minor",
+      "cifra": "Fb7M",
+      "instrumento": "piano_bloco",
+      "midi": [
+        52,
+        64,
+        68,
+        71,
+        75
+      ],
+      "observado": [
+        "Fb3",
+        "Fb4",
+        "Ab4",
+        "Cb4",
+        "Eb5"
+      ],
+      "esperado": [
+        "Fb3",
+        "Fb4",
+        "Ab4",
+        "Cb5",
+        "Eb5"
+      ]
+    },
+    {
+      "tonica": "Db",
+      "campo": "minor",
+      "cifra": "Fb7M",
+      "instrumento": "nylon_batida",
+      "midi": [
+        40,
+        47,
+        51,
+        56,
+        59,
+        64
+      ],
+      "observado": [
+        "Fb2",
+        "Cb2",
+        "Eb3",
+        "Ab3",
+        "Cb3",
+        "Fb4"
+      ],
+      "esperado": [
+        "Fb2",
+        "Cb3",
+        "Eb3",
+        "Ab3",
+        "Cb4",
+        "Fb4"
+      ]
+    },
+    {
+      "tonica": "Db",
+      "campo": "minor",
+      "cifra": "Abm7",
+      "instrumento": "piano_bloco",
+      "midi": [
+        56,
+        66,
+        68,
+        71,
+        75
+      ],
+      "observado": [
+        "Ab3",
+        "Gb4",
+        "Ab4",
+        "Cb4",
+        "Eb5"
+      ],
+      "esperado": [
+        "Ab3",
+        "Gb4",
+        "Ab4",
+        "Cb5",
+        "Eb5"
+      ]
+    },
+    {
+      "tonica": "Db",
+      "campo": "minor",
+      "cifra": "Abm7",
+      "instrumento": "nylon_batida",
+      "midi": [
+        44,
+        51,
+        54,
+        59,
+        63,
+        68
+      ],
+      "observado": [
+        "Ab2",
+        "Eb3",
+        "Gb3",
+        "Cb3",
+        "Eb4",
+        "Ab4"
+      ],
+      "esperado": [
+        "Ab2",
+        "Eb3",
+        "Gb3",
+        "Cb4",
+        "Eb4",
+        "Ab4"
+      ]
+    },
+    {
+      "tonica": "Db",
+      "campo": "minor",
+      "cifra": "Cb7",
+      "instrumento": "piano_bloco",
+      "midi": [
+        59,
+        66,
+        69,
+        71,
+        75
+      ],
+      "observado": [
+        "Cb3",
+        "Gb4",
+        "Bbb4",
+        "Cb4",
+        "Eb5"
+      ],
+      "esperado": [
+        "Cb4",
+        "Gb4",
+        "Bbb4",
+        "Cb5",
+        "Eb5"
+      ]
+    },
+    {
+      "tonica": "Db",
+      "campo": "minor",
+      "cifra": "Cb7",
+      "instrumento": "nylon_batida",
+      "midi": [
+        47,
+        54,
+        57,
+        63,
+        66,
+        71
+      ],
+      "observado": [
+        "Cb2",
+        "Gb3",
+        "Bbb3",
+        "Eb4",
+        "Gb4",
+        "Cb4"
+      ],
+      "esperado": [
+        "Cb3",
+        "Gb3",
+        "Bbb3",
+        "Eb4",
+        "Gb4",
+        "Cb5"
+      ]
+    },
+    {
+      "tonica": "Eb",
+      "campo": "minor",
+      "cifra": "F°",
+      "instrumento": "piano_bloco",
+      "midi": [
+        53,
+        65,
+        68,
+        71
+      ],
+      "observado": [
+        "F3",
+        "F4",
+        "Ab4",
+        "Cb4"
+      ],
+      "esperado": [
+        "F3",
+        "F4",
+        "Ab4",
+        "Cb5"
+      ]
+    },
+    {
+      "tonica": "Eb",
+      "campo": "minor",
+      "cifra": "F°",
+      "instrumento": "nylon_batida",
+      "midi": [
+        41,
+        47,
+        53,
+        56
+      ],
+      "observado": [
+        "F2",
+        "Cb2",
+        "F3",
+        "Ab3"
+      ],
+      "esperado": [
+        "F2",
+        "Cb3",
+        "F3",
+        "Ab3"
+      ]
+    },
+    {
+      "tonica": "Eb",
+      "campo": "minor",
+      "cifra": "Abm",
+      "instrumento": "piano_bloco",
+      "midi": [
+        56,
+        68,
+        71,
+        75
+      ],
+      "observado": [
+        "Ab3",
+        "Ab4",
+        "Cb4",
+        "Eb5"
+      ],
+      "esperado": [
+        "Ab3",
+        "Ab4",
+        "Cb5",
+        "Eb5"
+      ]
+    },
+    {
+      "tonica": "Eb",
+      "campo": "minor",
+      "cifra": "Abm",
+      "instrumento": "nylon_batida",
+      "midi": [
+        44,
+        51,
+        56,
+        59,
+        63,
+        68
+      ],
+      "observado": [
+        "Ab2",
+        "Eb3",
+        "Ab3",
+        "Cb3",
+        "Eb4",
+        "Ab4"
+      ],
+      "esperado": [
+        "Ab2",
+        "Eb3",
+        "Ab3",
+        "Cb4",
+        "Eb4",
+        "Ab4"
+      ]
+    },
+    {
+      "tonica": "Eb",
+      "campo": "minor",
+      "cifra": "Cb",
+      "instrumento": "piano_bloco",
+      "midi": [
+        59,
+        66,
+        71,
+        75
+      ],
+      "observado": [
+        "Cb3",
+        "Gb4",
+        "Cb4",
+        "Eb5"
+      ],
+      "esperado": [
+        "Cb4",
+        "Gb4",
+        "Cb5",
+        "Eb5"
+      ]
+    },
+    {
+      "tonica": "Eb",
+      "campo": "minor",
+      "cifra": "Cb",
+      "instrumento": "nylon_batida",
+      "midi": [
+        47,
+        54,
+        59,
+        63,
+        66,
+        71
+      ],
+      "observado": [
+        "Cb2",
+        "Gb3",
+        "Cb3",
+        "Eb4",
+        "Gb4",
+        "Cb4"
+      ],
+      "esperado": [
+        "Cb3",
+        "Gb3",
+        "Cb4",
+        "Eb4",
+        "Gb4",
+        "Cb5"
+      ]
+    },
+    {
+      "tonica": "Eb",
+      "campo": "minor",
+      "cifra": "Fm7(b5)",
+      "instrumento": "piano_bloco",
+      "midi": [
+        53,
+        65,
+        68,
+        71,
+        75
+      ],
+      "observado": [
+        "F3",
+        "F4",
+        "Ab4",
+        "Cb4",
+        "Eb5"
+      ],
+      "esperado": [
+        "F3",
+        "F4",
+        "Ab4",
+        "Cb5",
+        "Eb5"
+      ]
+    },
+    {
+      "tonica": "Eb",
+      "campo": "minor",
+      "cifra": "Fm7(b5)",
+      "instrumento": "nylon_batida",
+      "midi": [
+        41,
+        47,
+        51,
+        56
+      ],
+      "observado": [
+        "F2",
+        "Cb2",
+        "Eb3",
+        "Ab3"
+      ],
+      "esperado": [
+        "F2",
+        "Cb3",
+        "Eb3",
+        "Ab3"
+      ]
+    },
+    {
+      "tonica": "Eb",
+      "campo": "minor",
+      "cifra": "Abm7",
+      "instrumento": "piano_bloco",
+      "midi": [
+        56,
+        66,
+        68,
+        71,
+        75
+      ],
+      "observado": [
+        "Ab3",
+        "Gb4",
+        "Ab4",
+        "Cb4",
+        "Eb5"
+      ],
+      "esperado": [
+        "Ab3",
+        "Gb4",
+        "Ab4",
+        "Cb5",
+        "Eb5"
+      ]
+    },
+    {
+      "tonica": "Eb",
+      "campo": "minor",
+      "cifra": "Abm7",
+      "instrumento": "nylon_batida",
+      "midi": [
+        44,
+        51,
+        54,
+        59,
+        63,
+        68
+      ],
+      "observado": [
+        "Ab2",
+        "Eb3",
+        "Gb3",
+        "Cb3",
+        "Eb4",
+        "Ab4"
+      ],
+      "esperado": [
+        "Ab2",
+        "Eb3",
+        "Gb3",
+        "Cb4",
+        "Eb4",
+        "Ab4"
+      ]
+    },
+    {
+      "tonica": "Eb",
+      "campo": "minor",
+      "cifra": "Cb7M",
+      "instrumento": "piano_bloco",
+      "midi": [
+        59,
+        66,
+        70,
+        71,
+        75
+      ],
+      "observado": [
+        "Cb3",
+        "Gb4",
+        "Bb4",
+        "Cb4",
+        "Eb5"
+      ],
+      "esperado": [
+        "Cb4",
+        "Gb4",
+        "Bb4",
+        "Cb5",
+        "Eb5"
+      ]
+    },
+    {
+      "tonica": "Eb",
+      "campo": "minor",
+      "cifra": "Cb7M",
+      "instrumento": "nylon_batida",
+      "midi": [
+        47,
+        54,
+        58,
+        63,
+        66,
+        71
+      ],
+      "observado": [
+        "Cb2",
+        "Gb3",
+        "Bb3",
+        "Eb4",
+        "Gb4",
+        "Cb4"
+      ],
+      "esperado": [
+        "Cb3",
+        "Gb3",
+        "Bb3",
+        "Eb4",
+        "Gb4",
+        "Cb5"
+      ]
+    },
+    {
+      "tonica": "Eb",
+      "campo": "minor",
+      "cifra": "Db7",
+      "instrumento": "piano_bloco",
+      "midi": [
+        49,
+        61,
+        65,
+        68,
+        71
+      ],
+      "observado": [
+        "Db3",
+        "Db4",
+        "F4",
+        "Ab4",
+        "Cb4"
+      ],
+      "esperado": [
+        "Db3",
+        "Db4",
+        "F4",
+        "Ab4",
+        "Cb5"
+      ]
+    },
+    {
+      "tonica": "Eb",
+      "campo": "minor",
+      "cifra": "Db7",
+      "instrumento": "nylon_batida",
+      "midi": [
+        49,
+        56,
+        59,
+        65,
+        68,
+        73
+      ],
+      "observado": [
+        "Db3",
+        "Ab3",
+        "Cb3",
+        "F4",
+        "Ab4",
+        "Db5"
+      ],
+      "esperado": [
+        "Db3",
+        "Ab3",
+        "Cb4",
+        "F4",
+        "Ab4",
+        "Db5"
+      ]
+    },
+    {
+      "tonica": "Ab",
+      "campo": "minor",
+      "cifra": "Abm",
+      "instrumento": "piano_bloco",
+      "midi": [
+        56,
+        68,
+        71,
+        75
+      ],
+      "observado": [
+        "Ab3",
+        "Ab4",
+        "Cb4",
+        "Eb5"
+      ],
+      "esperado": [
+        "Ab3",
+        "Ab4",
+        "Cb5",
+        "Eb5"
+      ]
+    },
+    {
+      "tonica": "Ab",
+      "campo": "minor",
+      "cifra": "Abm",
+      "instrumento": "nylon_batida",
+      "midi": [
+        44,
+        51,
+        56,
+        59,
+        63,
+        68
+      ],
+      "observado": [
+        "Ab2",
+        "Eb3",
+        "Ab3",
+        "Cb3",
+        "Eb4",
+        "Ab4"
+      ],
+      "esperado": [
+        "Ab2",
+        "Eb3",
+        "Ab3",
+        "Cb4",
+        "Eb4",
+        "Ab4"
+      ]
+    },
+    {
+      "tonica": "Ab",
+      "campo": "minor",
+      "cifra": "Cb",
+      "instrumento": "piano_bloco",
+      "midi": [
+        59,
+        66,
+        71,
+        75
+      ],
+      "observado": [
+        "Cb3",
+        "Gb4",
+        "Cb4",
+        "Eb5"
+      ],
+      "esperado": [
+        "Cb4",
+        "Gb4",
+        "Cb5",
+        "Eb5"
+      ]
+    },
+    {
+      "tonica": "Ab",
+      "campo": "minor",
+      "cifra": "Cb",
+      "instrumento": "nylon_batida",
+      "midi": [
+        47,
+        54,
+        59,
+        63,
+        66,
+        71
+      ],
+      "observado": [
+        "Cb2",
+        "Gb3",
+        "Cb3",
+        "Eb4",
+        "Gb4",
+        "Cb4"
+      ],
+      "esperado": [
+        "Cb3",
+        "Gb3",
+        "Cb4",
+        "Eb4",
+        "Gb4",
+        "Cb5"
+      ]
+    },
+    {
+      "tonica": "Ab",
+      "campo": "minor",
+      "cifra": "Fb",
+      "instrumento": "piano_bloco",
+      "midi": [
+        52,
+        64,
+        68,
+        71
+      ],
+      "observado": [
+        "Fb3",
+        "Fb4",
+        "Ab4",
+        "Cb4"
+      ],
+      "esperado": [
+        "Fb3",
+        "Fb4",
+        "Ab4",
+        "Cb5"
+      ]
+    },
+    {
+      "tonica": "Ab",
+      "campo": "minor",
+      "cifra": "Fb",
+      "instrumento": "nylon_batida",
+      "midi": [
+        40,
+        47,
+        52,
+        56,
+        59,
+        64
+      ],
+      "observado": [
+        "Fb2",
+        "Cb2",
+        "Fb3",
+        "Ab3",
+        "Cb3",
+        "Fb4"
+      ],
+      "esperado": [
+        "Fb2",
+        "Cb3",
+        "Fb3",
+        "Ab3",
+        "Cb4",
+        "Fb4"
+      ]
+    },
+    {
+      "tonica": "Ab",
+      "campo": "minor",
+      "cifra": "Abm7",
+      "instrumento": "piano_bloco",
+      "midi": [
+        56,
+        66,
+        68,
+        71,
+        75
+      ],
+      "observado": [
+        "Ab3",
+        "Gb4",
+        "Ab4",
+        "Cb4",
+        "Eb5"
+      ],
+      "esperado": [
+        "Ab3",
+        "Gb4",
+        "Ab4",
+        "Cb5",
+        "Eb5"
+      ]
+    },
+    {
+      "tonica": "Ab",
+      "campo": "minor",
+      "cifra": "Abm7",
+      "instrumento": "nylon_batida",
+      "midi": [
+        44,
+        51,
+        54,
+        59,
+        63,
+        68
+      ],
+      "observado": [
+        "Ab2",
+        "Eb3",
+        "Gb3",
+        "Cb3",
+        "Eb4",
+        "Ab4"
+      ],
+      "esperado": [
+        "Ab2",
+        "Eb3",
+        "Gb3",
+        "Cb4",
+        "Eb4",
+        "Ab4"
+      ]
+    },
+    {
+      "tonica": "Ab",
+      "campo": "minor",
+      "cifra": "Cb7M",
+      "instrumento": "piano_bloco",
+      "midi": [
+        59,
+        66,
+        70,
+        71,
+        75
+      ],
+      "observado": [
+        "Cb3",
+        "Gb4",
+        "Bb4",
+        "Cb4",
+        "Eb5"
+      ],
+      "esperado": [
+        "Cb4",
+        "Gb4",
+        "Bb4",
+        "Cb5",
+        "Eb5"
+      ]
+    },
+    {
+      "tonica": "Ab",
+      "campo": "minor",
+      "cifra": "Cb7M",
+      "instrumento": "nylon_batida",
+      "midi": [
+        47,
+        54,
+        58,
+        63,
+        66,
+        71
+      ],
+      "observado": [
+        "Cb2",
+        "Gb3",
+        "Bb3",
+        "Eb4",
+        "Gb4",
+        "Cb4"
+      ],
+      "esperado": [
+        "Cb3",
+        "Gb3",
+        "Bb3",
+        "Eb4",
+        "Gb4",
+        "Cb5"
+      ]
+    },
+    {
+      "tonica": "Ab",
+      "campo": "minor",
+      "cifra": "Dbm7",
+      "instrumento": "piano_bloco",
+      "midi": [
+        49,
+        61,
+        64,
+        68,
+        71
+      ],
+      "observado": [
+        "Db3",
+        "Db4",
+        "Fb4",
+        "Ab4",
+        "Cb4"
+      ],
+      "esperado": [
+        "Db3",
+        "Db4",
+        "Fb4",
+        "Ab4",
+        "Cb5"
+      ]
+    },
+    {
+      "tonica": "Ab",
+      "campo": "minor",
+      "cifra": "Dbm7",
+      "instrumento": "nylon_batida",
+      "midi": [
+        49,
+        56,
+        59,
+        64,
+        68,
+        73
+      ],
+      "observado": [
+        "Db3",
+        "Ab3",
+        "Cb3",
+        "Fb4",
+        "Ab4",
+        "Db5"
+      ],
+      "esperado": [
+        "Db3",
+        "Ab3",
+        "Cb4",
+        "Fb4",
+        "Ab4",
+        "Db5"
+      ]
+    },
+    {
+      "tonica": "Ab",
+      "campo": "minor",
+      "cifra": "Fb7M",
+      "instrumento": "piano_bloco",
+      "midi": [
+        52,
+        64,
+        68,
+        71,
+        75
+      ],
+      "observado": [
+        "Fb3",
+        "Fb4",
+        "Ab4",
+        "Cb4",
+        "Eb5"
+      ],
+      "esperado": [
+        "Fb3",
+        "Fb4",
+        "Ab4",
+        "Cb5",
+        "Eb5"
+      ]
+    },
+    {
+      "tonica": "Ab",
+      "campo": "minor",
+      "cifra": "Fb7M",
+      "instrumento": "nylon_batida",
+      "midi": [
+        40,
+        47,
+        51,
+        56,
+        59,
+        64
+      ],
+      "observado": [
+        "Fb2",
+        "Cb2",
+        "Eb3",
+        "Ab3",
+        "Cb3",
+        "Fb4"
+      ],
+      "esperado": [
+        "Fb2",
+        "Cb3",
+        "Eb3",
+        "Ab3",
+        "Cb4",
+        "Fb4"
+      ]
+    }
+  ],
+  "divergencias_baixo": [
+    {
+      "tonica": "Db",
+      "campo": "minor",
+      "cifra": "Fb",
+      "observado": "Fb2 ↔ Cb2 (5ª justa)",
+      "esperado": [
+        "Fb2",
+        "Cb3"
+      ]
+    },
+    {
+      "tonica": "Db",
+      "campo": "minor",
+      "cifra": "Cb",
+      "observado": "Cb2 ↔ Gb3 (5ª justa)",
+      "esperado": [
+        "Cb3",
+        "Gb3"
+      ]
+    },
+    {
+      "tonica": "Db",
+      "campo": "minor",
+      "cifra": "Fb7M",
+      "observado": "Fb2 ↔ Cb2 (5ª justa)",
+      "esperado": [
+        "Fb2",
+        "Cb3"
+      ]
+    },
+    {
+      "tonica": "Db",
+      "campo": "minor",
+      "cifra": "Cb7",
+      "observado": "Cb2 ↔ Gb3 (5ª justa)",
+      "esperado": [
+        "Cb3",
+        "Gb3"
+      ]
+    },
+    {
+      "tonica": "Eb",
+      "campo": "minor",
+      "cifra": "F°",
+      "observado": "F2 ↔ Cb2 (5ª diminuta)",
+      "esperado": [
+        "F2",
+        "Cb3"
+      ]
+    },
+    {
+      "tonica": "Eb",
+      "campo": "minor",
+      "cifra": "Cb",
+      "observado": "Cb2 ↔ Gb3 (5ª justa)",
+      "esperado": [
+        "Cb3",
+        "Gb3"
+      ]
+    },
+    {
+      "tonica": "Eb",
+      "campo": "minor",
+      "cifra": "Fm7(b5)",
+      "observado": "F2 ↔ Cb2 (5ª diminuta)",
+      "esperado": [
+        "F2",
+        "Cb3"
+      ]
+    },
+    {
+      "tonica": "Eb",
+      "campo": "minor",
+      "cifra": "Cb7M",
+      "observado": "Cb2 ↔ Gb3 (5ª justa)",
+      "esperado": [
+        "Cb3",
+        "Gb3"
+      ]
+    },
+    {
+      "tonica": "Ab",
+      "campo": "minor",
+      "cifra": "Cb",
+      "observado": "Cb2 ↔ Gb3 (5ª justa)",
+      "esperado": [
+        "Cb3",
+        "Gb3"
+      ]
+    },
+    {
+      "tonica": "Ab",
+      "campo": "minor",
+      "cifra": "Fb",
+      "observado": "Fb2 ↔ Cb2 (5ª justa)",
+      "esperado": [
+        "Fb2",
+        "Cb3"
+      ]
+    },
+    {
+      "tonica": "Ab",
+      "campo": "minor",
+      "cifra": "Cb7M",
+      "observado": "Cb2 ↔ Gb3 (5ª justa)",
+      "esperado": [
+        "Cb3",
+        "Gb3"
+      ]
+    },
+    {
+      "tonica": "Ab",
+      "campo": "minor",
+      "cifra": "Fb7M",
+      "observado": "Fb2 ↔ Cb2 (5ª justa)",
+      "esperado": [
+        "Fb2",
+        "Cb3"
+      ]
+    }
+  ],
+  "repeticoes_dedo": [
+    {
+      "pc": 0,
+      "escala": "harmonic_minor",
+      "forma": "A"
+    },
+    {
+      "pc": 0,
+      "escala": "harmonic_minor",
+      "forma": "E"
+    },
+    {
+      "pc": 1,
+      "escala": "harmonic_minor",
+      "forma": "A"
+    },
+    {
+      "pc": 1,
+      "escala": "harmonic_minor",
+      "forma": "E"
+    },
+    {
+      "pc": 2,
+      "escala": "blues",
+      "forma": "C"
+    },
+    {
+      "pc": 2,
+      "escala": "harmonic_minor",
+      "forma": "A"
+    },
+    {
+      "pc": 2,
+      "escala": "harmonic_minor",
+      "forma": "E"
+    },
+    {
+      "pc": 3,
+      "escala": "blues",
+      "forma": "C"
+    },
+    {
+      "pc": 3,
+      "escala": "harmonic_minor",
+      "forma": "A"
+    },
+    {
+      "pc": 3,
+      "escala": "harmonic_minor",
+      "forma": "E"
+    },
+    {
+      "pc": 4,
+      "escala": "blues",
+      "forma": "C"
+    },
+    {
+      "pc": 4,
+      "escala": "harmonic_minor",
+      "forma": "A"
+    },
+    {
+      "pc": 5,
+      "escala": "blues",
+      "forma": "C"
+    },
+    {
+      "pc": 5,
+      "escala": "harmonic_minor",
+      "forma": "A"
+    },
+    {
+      "pc": 6,
+      "escala": "blues",
+      "forma": "C"
+    },
+    {
+      "pc": 6,
+      "escala": "harmonic_minor",
+      "forma": "A"
+    },
+    {
+      "pc": 6,
+      "escala": "harmonic_minor",
+      "forma": "E"
+    },
+    {
+      "pc": 7,
+      "escala": "blues",
+      "forma": "C"
+    },
+    {
+      "pc": 7,
+      "escala": "harmonic_minor",
+      "forma": "A"
+    },
+    {
+      "pc": 7,
+      "escala": "harmonic_minor",
+      "forma": "E"
+    },
+    {
+      "pc": 8,
+      "escala": "blues",
+      "forma": "C"
+    },
+    {
+      "pc": 8,
+      "escala": "harmonic_minor",
+      "forma": "A"
+    },
+    {
+      "pc": 8,
+      "escala": "harmonic_minor",
+      "forma": "E"
+    },
+    {
+      "pc": 9,
+      "escala": "blues",
+      "forma": "C"
+    },
+    {
+      "pc": 9,
+      "escala": "harmonic_minor",
+      "forma": "E"
+    },
+    {
+      "pc": 10,
+      "escala": "blues",
+      "forma": "C"
+    },
+    {
+      "pc": 10,
+      "escala": "harmonic_minor",
+      "forma": "E"
+    },
+    {
+      "pc": 11,
+      "escala": "blues",
+      "forma": "C"
+    },
+    {
+      "pc": 11,
+      "escala": "harmonic_minor",
+      "forma": "A"
+    },
+    {
+      "pc": 11,
+      "escala": "harmonic_minor",
+      "forma": "E"
+    }
+  ]
+}

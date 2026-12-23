@@ -2,9 +2,11 @@
 
 Área de estudo de guitarra e violão do Mosaic Tone Lab. O músico poderá relacionar o que toca no braço às notas da escala e aos acordes da base.
 
-## Primeiro registro · 22 de dezembro de 2026
+## Estado em 23 de dezembro de 2026
 
-A V20 e o Estúdio de Solos são protótipos independentes. O fundador incluiu no escopo o player de tablaturas com avanço, repetição de trechos e velocidade ajustável. A integração continua pendente. As primeiras missões estão definidas e os pareceres ainda precisam ser produzidos.
+A V20 e o Estúdio de Solos são protótipos independentes. O fundador incluiu no escopo o player de tablaturas com avanço, repetição de trechos e velocidade ajustável. A integração continua pendente. A Direção recebeu o diagnóstico musical e os ensaios de áudio. A entrega de Engenharia está pendente.
+
+**[Consolidação da V21 e encaminhamento a EI-01](DE-01/Consolidacao-V21.md)** · Dois defeitos reproduzidos na V20, critérios de aceite e documentação dos agentes.
 
 - [Diretriz de registro no Git e responsabilidades](AGENTS.md)
 - [Direção Executiva, aula piloto e Anexo A sobre o player](Braco_Livre_DE01_Direcao_Executiva_v1.0.md)

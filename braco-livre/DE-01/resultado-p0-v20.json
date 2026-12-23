@@ -1,0 +1,29 @@
+[
+  {
+    "bpm": 60,
+    "base": 60,
+    "escala": 1060,
+    "clique": 1060,
+    "atraso_ms": 1000,
+    "rotulo": "Cb3 – Gb4 – Cb4 – Eb5",
+    "esperado": "Cb4 – Gb4 – Cb5 – Eb5"
+  },
+  {
+    "bpm": 100,
+    "base": 60,
+    "escala": 660,
+    "clique": 660,
+    "atraso_ms": 600,
+    "rotulo": "Cb3 – Gb4 – Cb4 – Eb5",
+    "esperado": "Cb4 – Gb4 – Cb5 – Eb5"
+  },
+  {
+    "bpm": 200,
+    "base": 60,
+    "escala": 360,
+    "clique": 360,
+    "atraso_ms": 300,
+    "rotulo": "Cb3 – Gb4 – Cb4 – Eb5",
+    "esperado": "Cb4 – Gb4 – Cb5 – Eb5"
+  }
+]
