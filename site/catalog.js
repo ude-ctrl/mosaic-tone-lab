@@ -325,6 +325,10 @@ function presetPage(p) {
     eyebrow(p.tone_category + " / v" + p.version),
     el("h1", {}, p.name),
     para(p.role),
+    link(
+      "Praticar com este timbre no PraticLab",
+      "./braco-livre/praticlab/?" + new URLSearchParams({ id: p.id, timbre: p.name }),
+    ),
     el(
       "p",
       { class: "note" },

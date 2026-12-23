@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#191d1c">
+<title>PraticLab · Estúdio de guitarra</title>
+<link rel="stylesheet" href="../../site/catalog.css">
+<link rel="stylesheet" href="praticlab.css">
+</head>
+<body>
+<a class="skip" href="#content">Pular para o treino</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="#content"><span class="mark" aria-hidden="true">≋</span> PraticLab</a>
+    <nav aria-label="Principal"><a href="#content" aria-current="page">Estúdio</a><a id="catalogLink" href="../../#/timbres">Tone Lab</a></nav>
+    <button class="connect" id="connect"><i class="led"></i><span id="connection">Conectar instrumento</span><i data-icon="plug"></i></button>
+  </div>
+</header>
+<main id="content" tabindex="-1">
+  <div class="top">
+    <div><p class="eyebrow">Guitarra &nbsp;/&nbsp; Afinação padrão</p><h1>Estúdio de prática</h1></div>
+    <div class="modes" role="group" aria-label="Modo de estudo">
+      <button data-mode="learn" aria-pressed="true"><i data-icon="book"></i>Aprender</button>
+      <button data-mode="pace" aria-pressed="false"><i data-icon="metro"></i>Evoluir</button>
+      <button data-mode="game" aria-pressed="false"><i data-icon="bolt"></i>Desafio</button>
+    </div>
+  </div>
+  <div id="preset" hidden><span></span> · Selecione o timbre no equipamento.</div>
+  <div class="desk">
+    <div class="settings">
+      <label>Tom<select id="root"></select></label>
+      <label>Exercício<select id="lesson"><option value="penta">Pentatônica menor</option><option value="major">Escala maior</option><option value="minor">Menor natural</option><option value="third">Terças dos acordes</option></select></label>
+      <label>Direção<select id="direction"><option value="up">Subindo</option><option value="down">Descendo</option><option value="both">Ida e volta</option></select></label>
+      <div class="tempo"><span>Andamento</span><div><button id="slower" aria-label="Reduzir 5 BPM">−</button><label><input id="bpm" aria-label="Batidas por minuto" type="number" min="40" max="180" step="1" value="60"> BPM</label><button id="faster" aria-label="Aumentar 5 BPM">+</button></div></div>
+    </div>
+    <div class="sheet">
+      <div class="caption"><div class="legend"><span><i></i>Alvo</span><span><i></i>Tônica</span><span><i></i>Notas</span></div>
+        <button id="labels" class="quiet"><i data-icon="swap"></i><span>Mostrar graus</span></button>
+      </div>
+      <div id="neck" aria-label="Braço interativo, da primeira à sexta corda"></div>
+      <div class="rail"><div id="steps" aria-label="Sequência do exercício"></div><span id="pos"></span></div>
+    </div>
+    <div class="transport">
+      <div class="group"><button id="reset" class="icon" title="Recomeçar" aria-label="Recomeçar"><i data-icon="reset"></i></button><button id="prev" class="icon" aria-label="Nota anterior" title="Nota anterior"><i data-icon="prev"></i></button>
+      <button id="play"><i data-icon="play"></i><span>Ouvir sequência</span></button>
+      <button id="next" class="icon" aria-label="Próxima nota" title="Próxima nota"><i data-icon="next"></i></button></div>
+      <div class="group"><button id="loop" class="quiet" aria-pressed="false"><i data-icon="loop"></i>Repetir</button><button id="click" class="quiet" aria-pressed="true"><i data-icon="metro"></i>Metrônomo</button></div>
+    </div>
+  </div>
+  <div class="lower">
+    <div class="mission">
+      <div class="target"><span id="target"></span><button id="listen" aria-label="Ouvir a nota alvo" title="Ouvir a nota alvo"><i data-icon="volume"></i></button></div>
+      <div class="advice"><div class="eyebrow" id="task"></div><h2 id="clue"></h2><p id="tip"></p></div>
+    </div>
+    <div class="feedback"><div class="meta"><span id="source">Braço virtual</span><span id="score">0 acertos</span></div>
+      <div id="message" role="status"></div><div class="progress"><div id="progress"></div></div>
+    </div>
+  </div>
+  <div id="help"><details><summary>Como treinar neste modo</summary><p id="explain"></p><p>Em Aprender, use as setas do teclado para avançar e voltar. Com o foco no fundo da página, a barra de espaço aciona o botão principal. A digitação é uma sugestão. O áudio identifica a altura e a oitava, sem distinguir posições equivalentes.</p></details>
+  <details><summary>Conexão, privacidade e limites</summary><p>Para guitarra ou violão, use a entrada de áudio do computador ou de uma interface. Na MOSAIC, conecte o USB de dados, desligue Loopback e escolha um timbre limpo. Use fones. Para MIDI, use um dispositivo que envie notas. Não são enviados comandos à pedaleira.</p><p>O sinal é analisado no seu aparelho, sem gravação ou envio. Ao ocultar a página, a entrada é desligada. Os recordes e ajustes ficam neste navegador. Em caso de bloqueio, abra a página diretamente no Chrome ou Edge em contexto seguro e confira as permissões.</p><button class="quiet" id="clear">Limpar recordes deste navegador</button></details></div>
+</main>
+<footer>PraticLab <span>Estúdio experimental · versão 0.1</span></footer>
+<div id="overlay" hidden>
+  <div role="dialog" aria-modal="true" aria-labelledby="dialogTitle" id="panel">
+    <div class="line"><h2 id="dialogTitle">Entrada do instrumento</h2><button class="icon" id="close" aria-label="Fechar">✕</button></div>
+    <div class="modes" role="group" aria-label="Tipo de entrada"><button data-input="audio" aria-pressed="true"><i data-icon="wave"></i>Áudio</button><button data-input="midi" aria-pressed="false"><i data-icon="keys"></i>MIDI</button></div>
+    <p id="how"></p>
+    <label>Dispositivo<select id="devices" disabled><option>Autorize para listar entradas</option></select></label>
+    <div id="audioFields">
+      <label>Canal<select id="channel"><option value="0">1 · Esquerdo ou mono</option><option value="1">2 · Direito</option></select></label>
+      <label>Sensibilidade<select id="gate"><option value="0.012">Baixa</option><option value="0.005" selected>Normal</option><option value="0.002">Alta</option></select></label>
+    </div>
+    <div class="meter"><div class="meta"><span id="reading">Aguardando sinal</span><b id="pitch">—</b></div><div class="progress"><div id="level"></div></div></div>
+    <p id="notice" role="status"></p>
+    <div class="actions"><button id="allow">Ativar áudio</button><button class="quiet" id="off" hidden>Desconectar</button></div>
+    <small>Processamento local. Sem gravação ou envio de áudio.</small>
+  </div>
+</div>
+<script src="engine.js"></script>
+<script src="praticlab.js"></script>
+</body>
+</html>

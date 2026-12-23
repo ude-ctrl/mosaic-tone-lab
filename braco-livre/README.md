@@ -1,10 +1,12 @@
 # Braço Livre
 
-Protótipo de estudo de guitarra e violão para a plataforma universal que reunirá Tone Lab e Pratic Lab. O músico poderá relacionar o que toca no braço às notas da escala e aos acordes da base.
+Protótipo de estudo de guitarra e violão para a plataforma universal que reunirá Tone Lab e PraticLab. O músico poderá relacionar o que toca no braço às notas da escala e aos acordes da base.
 
 ## Prioridade de desenvolvimento · 23/12/2026
 
-O fundador definiu o **PraticLab** como primeira frente de desenvolvimento. O foco inicial é quem quer aprender, brincar com desafios ou tocar por hobby. O Tone Lab continua na visão da plataforma. A integração entre as duas áreas virá depois.
+O fundador definiu o **PraticLab** como primeira frente de desenvolvimento. Os três pilares são **aprender a tocar, evoluir musicalmente e se divertir com a guitarra**. A navegação entre o catálogo e o estúdio está em teste na branch de desenvolvimento. A seleção de timbre na pedaleira continua manual.
+
+**[PL-001 · Estúdio de prática](PL-001/README.md)** · [Código da página](praticlab/index.html), exercícios em 12 tons, desafios, entrada de áudio e MIDI experimental. A validação com hardware e a publicação seguem pendentes.
 
 ## Estado em 23 de dezembro de 2026
 
@@ -20,7 +22,7 @@ A V20 e o Estúdio de Solos são protótipos independentes. O fundador incluiu n
 
 ## Direção aprovada para a unificação
 
-- [Um site para escolher o timbre e praticar](DE-01/Unificacao.md) · Tone Lab e Pratic Lab são os nomes preferidos das áreas. FretLab é a preferência inicial para a plataforma. A marca pública segue em avaliação.
+- [Um site para escolher o timbre e praticar](DE-01/Unificacao.md) · Tone Lab e PraticLab são os nomes preferidos das áreas. FretLab é a preferência inicial para a plataforma. A marca pública segue em avaliação.
 
 ## Estudo de viabilidade
 
