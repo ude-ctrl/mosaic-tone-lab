@@ -14,6 +14,10 @@ A V20 e o Estúdio de Solos são protótipos independentes. O fundador incluiu n
 - [EI-001 · Arquitetura e integração](Braco_Livre_EI01_Contexto_v1.0.md)
 - [SD-001 · Áudio e sincronismo](Braco_Livre_SD01_Contexto_v1.0.md)
 
+## Estudo de viabilidade
+
+- [Prática com guitarra e comparação de timbres](DE-01/Pratica-com-guitarra.md) · proposta de leitura de notas pelo áudio da interface, ainda sem implementação.
+
 ## Engenharia · EI-001
 
 - [Parecer e integração](EI-001/EI-001_Integracao.md) · causas, correções experimentais, relógio, dados e sequência proposta.
