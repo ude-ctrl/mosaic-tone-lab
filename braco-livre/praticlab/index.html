@@ -84,7 +84,7 @@
 </main>
 <dialog id="help"><div class="line"><h2>Como treinar</h2><button id="dismiss" aria-label="Fechar">×</button></div>
 <p id="explain"></p>
-<p>Na pista, cada linha é uma corda e o número indica a casa. A linha de cima é a corda mais fina. Clique no braço ou conecte seu instrumento. No áudio, use fones e toque uma nota de cada vez. A entrada reconhece altura e oitava, sem distinguir posições equivalentes.</p>
+<p>Na pista, cada linha é uma corda e o número indica a casa. A linha de cima é a corda mais fina. Clique no braço ou conecte seu instrumento. No áudio, use fones e toque uma nota de cada vez. A entrada mede altura e oitava. A posição no braço é uma sugestão. O campo Áudio mantém a última nota avaliada. Para conferir o sinal, abra Áudio conectado e use o teste das cordas soltas.</p>
 <p>Use as setas do teclado para navegar. Espaço inicia ou para o treino quando o foco está no fundo da página. Os recordes ficam neste navegador.</p>
 <button id="clear">Apagar recordes</button></dialog>
 <dialog id="overlay" aria-labelledby="dialogTitle"><div  aria-labelledby="dialogTitle" id="panel">
@@ -97,6 +97,15 @@
       <label>Sensibilidade<select id="gate"><option value="0.012">Baixa</option><option value="0.005" selected>Normal</option><option value="0.002">Alta</option></select></label>
     </div>
     <div class="meter"><div class="meta"><span id="reading">Aguardando sinal</span><b id="pitch">—</b></div><div class="progress"><div id="level"></div></div></div>
+    <div id="diagnostics" hidden>
+      <div class="line"><button id="calibrate">Medir ruído</button><span id="volume">—</span></div>
+      <p id="calText" role="status"></p><small id="floor"></small>
+      <div class="line"><b>Cordas soltas</b><b id="countStrings">0 / 6</b></div>
+      <p>Toque da mais grossa à mais fina, abafando a anterior. Cada marca indica uma altura reconhecida.</p>
+      <div id="openStrings"></div>
+      <div class="line"><small>Últimas notas</small><button id="resetStrings">Reiniciar teste</button></div>
+      <div id="heard"></div>
+    </div>
     <p id="notice" role="status"></p>
     <div class="actions"><button id="allow">Ativar áudio</button><button class="quiet" id="off" hidden>Desconectar</button></div>
     <small>Processamento local. Sem gravação ou envio de áudio.</small>
@@ -104,6 +113,8 @@
 </dialog>
 <script src="engine.js"></script>
 <script src="tab.js"></script>
+<script src="guitar.js"></script>
+<script src="diagnostics.js"></script>
 <script src="devices.js"></script>
 <script src="praticlab.js"></script>
 </body></html>

@@ -3,7 +3,7 @@ const root=path.resolve(__dirname,'../..');
 const out=path.resolve(process.argv[2]||'dist');
 const app=path.join(root,'braco-livre/praticlab');
 for(const d of ['site','data'])fs.mkdirSync(path.join(out,d),{recursive:true});
-for(const f of ['devices.js','engine.js','index.html','praticlab.css','praticlab.js','tab.js']){
+for(const f of ['guitar.js','capture.js','diagnostics.js','devices.js','engine.js','index.html','praticlab.css','praticlab.js','tab.js']){
  const body=fs.readFileSync(path.join(app,f),'utf8').replaceAll('../../site/','./site/').replaceAll('../../data/','./data/');
  fs.writeFileSync(path.join(out,f),body);
 }

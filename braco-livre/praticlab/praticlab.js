@@ -202,12 +202,16 @@
     if(game()){gem.textContent=n.f;gem.style.top=(n.s+.5)*100/6+'%'}
     gem.classList.remove('hit','miss');gem.classList.add(ok?'hit':'miss');
     const expected=document.querySelector('[data-key="'+n.s+'-'+n.f+'"]');
-    const played=b||document.querySelector('.cell[data-midi="'+m+'"]');
+    // A single pitch may occur on multiple strings. Never imply that the
+    // audio interface has located the player's fretting hand.
+    const played=b||null;
     if(ok||mode!=='learn'||!played)flash(expected.firstChild,ok);
     if(played&&expected!==played&&(!ok||b))flash(played.firstChild,ok);
     const actual=m===null?'—':Lab.name(m);
     $('actual').textContent=actual;
-    msg(ok?'Acertou · '+actual:(m===null?'Passou':'Você tocou '+actual)+' · '+(mode==='learn'?'Tente ':'Alvo ')+label(n),ok?'good':'bad');
+    const octave=!ok&&m!==null&&(m-n.midi)%12===0;
+    const reason=octave?' · Outra oitava. ': ' · ';
+    msg(ok?'Acertou · '+actual:(m===null?'Passou':'Ouvi '+actual)+reason+(mode==='learn'?'Tente ':'Alvo ')+Lab.name(n.midi),ok?'good':'bad');
     return ok;
   }
   function finish(){

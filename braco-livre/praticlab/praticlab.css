@@ -171,3 +171,21 @@ textarea{resize:vertical;font:15px/1.45 var(--mono);min-height:320px;border-radi
  #rail{height:150px}.strings,.wood{grid-template-rows:repeat(6,29px)}
  .dot{height:25px;width:25px}.boardhead{margin-top:2px}
 }
+#overlay{width:min(510px,95%);max-height:94dvh;padding:0 22px 20px}
+#panel{gap:12px}
+#panel>.line:first-child{position:sticky;top:0;z-index:2;background:var(--panel);padding:16px 0 9px;border-bottom:1px solid var(--line)}
+#panel #reading{font-size:14px}
+#panel #pitch{white-space:nowrap;font-size:14px}
+#diagnostics{display:grid;gap:8px}
+#diagnostics .line{flex-wrap:wrap}
+#diagnostics #volume,#diagnostics #countStrings{font:600 14px var(--mono);color:var(--gold)}
+#diagnostics #floor:empty{display:none}
+#diagnostics #calText,#diagnostics p,#diagnostics #floor,#panel #notice{font-size:14px;margin:0}
+#diagnostics #floor{color:var(--green)}
+#diagnostics .line:nth-of-type(2){border-top:1px solid var(--line);margin-top:5px;padding-top:13px}
+#openStrings{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+#openStrings div{border-radius:7px;background:#111617;border:1px solid #394144;padding:9px 0;text-align:center;color:var(--soft);font:600 14px var(--mono)}
+#openStrings .matched{background:#14392b;border-color:#529985;color:var(--green)}
+#heard{font-size:14px;line-height:1.6;color:var(--gold)}
+#resetStrings{font-size:13px;min-height:32px;padding:4px 9px}
+@media(max-width:450px){#overlay{padding-inline:14px}#panel .meta{flex-wrap:wrap;gap:5px}#openStrings div{font-size:12px}}

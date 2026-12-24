@@ -1,7 +1,12 @@
 'use strict';
 function installDevices({$,input,stop,msg,audio,update}){
   let ctx,source='',tab='audio',stream,analyser,frame,access,port,src,split,epoch=0,working=false;
-  function refresh(){update(source)}
+  const diag=diagnostics($);
+  let capture,moduleReady,analysisId=0;
+  function refresh(){
+    $('diagnostics').hidden=source!=='audio';
+    update(source);
+  }
   // A entrada não é ligada à saída e os dados de execução não são gravados.
   const notice=s=>$('notice').textContent=s;
   function setDevices(...rows){$('devices').textContent='';$('devices').append(...rows)}
@@ -11,11 +16,17 @@ function installDevices({$,input,stop,msg,audio,update}){
     $('reading').textContent=label;$('pitch').textContent=note;
     $('level').style.width=Math.min(100,Math.max(0,value*100))+'%';
   }
-  function clean(){
+  function stopAnalysis(){
+    analysisId++;diag.clear();
     if(frame)cancelAnimationFrame(frame);
+    if(capture){capture.port.onmessage=null;capture.port.close();capture.disconnect();capture=null}
     if(src)src.disconnect();
     if(split)split.disconnect();
     if(analyser)analyser.disconnect();
+    frame=split=analyser=null;
+  }
+  function clean(){
+    stopAnalysis();
     if(stream)stream.getTracks().forEach(t=>{t.onended=null;t.stop()});
     if(port){port.onmidimessage=null;try{port.close().catch(()=>{})}catch{}}
     if(access)access.onstatechange=null;
@@ -39,31 +50,49 @@ function installDevices({$,input,stop,msg,audio,update}){
     if(!source&&!working)notice('');
   }
   function analyse(){
-    if(frame)cancelAnimationFrame(frame);
-    if(split)split.disconnect();
-    if(analyser)analyser.disconnect();
-    const rate=ctx.sampleRate;
-    analyser=ctx.createAnalyser();analyser.fftSize=rate>96000?8192:rate>48000?4096:2048;
-    split=ctx.createChannelSplitter(2);src.disconnect();src.connect(split);
-    split.connect(analyser,Number($('channel').value));
-    const buffer=new Float32Array(analyser.fftSize),buf=buffer.subarray(-Math.ceil(rate*.040));
-    const detect=Lab.detector(rate),attack=Lab.tracker(true);
-    let prev=-100;
-    function tick(now){
-      if(!stream)return;
-      frame=requestAnimationFrame(tick);
-      if(now-prev<9)return;
-      prev=now;
-      analyser.getFloatTimeDomainData(buffer);
-      let rms=0;for(const v of buf)rms+=v*v;
-      rms=Math.sqrt(rms/buf.length);
-      const quiet=rms<Number($('gate').value),p=quiet?null:detect(buf);
-      const note=attack(p,quiet,now,rms);
-      const display=p?Lab.name(p.midi)+' · '+(p.cents>=0?'+':'')+p.cents+' ¢':'—';
-      meter(quiet?'Sem sinal':p?'Nota detectada':'Sinal indefinido',display,Math.sqrt(rms)*2.6);
-      if(note!==null)input(note);
+    stopAnalysis();
+    const id=analysisId,rate=ctx.sampleRate;
+    const windowSize=Math.ceil(rate*.048),wave=new Float32Array(windowSize);
+    const listen=Guitar.create(rate);
+    split=ctx.createChannelSplitter(2);src.connect(split);
+    const channel=Number($('channel').value);
+    $('actual').textContent='—';
+    function accept(now){
+      const result=listen(wave,now,diag.gate());
+      diag.sample(result,now);
+      if(result.event&&!$('overlay').open)input(result.event.midi);
     }
-    frame=requestAnimationFrame(tick);
+    function fallback(){
+      if(id!==analysisId)return;
+      analyser=ctx.createAnalyser();
+      analyser.fftSize=2**Math.ceil(Math.log2(windowSize));
+      const data=new Float32Array(analyser.fftSize);
+      split.connect(analyser,channel);
+      let prev=-100;
+      function tick(now){
+        if(id!==analysisId)return;
+        frame=requestAnimationFrame(tick);
+        if(now-prev<9)return;
+        prev=now;
+        analyser.getFloatTimeDomainData(data);
+        wave.set(data.subarray(-windowSize));accept(now);
+      }
+      frame=requestAnimationFrame(tick);
+    }
+    if(!ctx.audioWorklet||typeof AudioWorkletNode==='undefined'){fallback();return}
+    moduleReady??=ctx.audioWorklet.addModule('capture.js');
+    moduleReady.then(()=>{
+      if(id!==analysisId)return;
+      capture=new AudioWorkletNode(ctx,'guitar-capture',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});
+      capture.port.onmessage=({data:{block,time}})=>{
+        if(id!==analysisId)return;
+        wave.copyWithin(0,block.length);wave.set(block,wave.length-block.length);
+        // Discard a stale backlog after a long UI pause.
+        if(ctx.currentTime*1000-time<140)accept(time);
+      };
+      capture.onprocessorerror=()=>{if(id===analysisId){capture.disconnect();fallback()}};
+      split.connect(capture,channel);capture.connect(ctx.destination);
+    }).catch(fallback);
   }
   async function enableAudio(id=''){
     if(!navigator.mediaDevices?.getUserMedia){notice('Áudio indisponível. Abra diretamente no Chrome ou Edge em HTTPS ou localhost.');return}
@@ -87,7 +116,7 @@ function installDevices({$,input,stop,msg,audio,update}){
       $('channel').value='0';$('channel').options[1].disabled=info.channelCount===1;
       src=ac.createMediaStreamSource(s);analyse();source='audio';$('off').hidden=false;
       $('allow').hidden=true;busy(false);refresh();
-      notice('Toque uma nota. Confira o nível e feche esta janela para treinar.');msg('Áudio ativo. Toque o alvo.');
+      notice('Confira as notas e feche o painel para treinar.');msg('Áudio ativo. Toque o alvo.');
     }catch(err){
       if(token!==epoch)return;
       disconnect(err.name==='NotAllowedError'?'Acesso negado. Libere o microfone nas permissões do site.':err.name==='NotFoundError'?'Entrada não encontrada. Confira o cabo e tente novamente.':'Falha na entrada. Confira o dispositivo, permissões e outros aplicativos.');
@@ -128,7 +157,7 @@ function installDevices({$,input,stop,msg,audio,update}){
   };
   function close(){
     if(working||(!source&&access))disconnect('Entrada cancelada.');
-    $('overlay').close();$('connect').focus();
+    diag.cancel();$('actual').textContent='—';$('overlay').close();$('connect').focus();
   }
   $('close').onclick=close;
   $('overlay').oncancel=e=>{e.preventDefault();close()};
