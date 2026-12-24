@@ -6,6 +6,8 @@ Protótipo de estudo de guitarra e violão para a plataforma universal que reuni
 
 O fundador definiu o **PraticLab** como primeira frente de desenvolvimento. Os três pilares são **aprender a tocar, evoluir musicalmente e se divertir com a guitarra**. A navegação entre o catálogo e o estúdio está em teste na branch de desenvolvimento. A seleção de timbre na pedaleira continua manual.
 
+**[PL-003 · Notas inesperadas com a MOSAIC](PL-003/README.md)** · Parecer SD-002 revisado. Investigação de áudio e engenharia em branch separada. A pista e o site privado da PL-002 ficam preservados.
+
 **[PL-002 · Pista e Tirador de Solo](PL-002/README.md)** · Revisão atual do [PraticLab](praticlab/index.html). Feedback visual para braço, áudio e MIDI. O estudo por trechos parte de tablaturas coladas. Inclui preparação do site e ensaios de resposta. O teste com a interface física e a publicação pública seguem pendentes.
 
 **[PL-001 · Estúdio de prática](PL-001/README.md)** · [Código da página](praticlab/index.html), exercícios em 12 tons, desafios, entrada de áudio e MIDI experimental. A validação com hardware e a publicação seguem pendentes.
